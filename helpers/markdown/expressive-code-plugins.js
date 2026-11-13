@@ -1,6 +1,6 @@
 // @ts-check
 
-import { definePlugin } from "@expressive-code/core";
+import { definePlugin } from "astro-expressive-code";
 
 export const addClassnamesPlugin = () => {
   return definePlugin({
@@ -15,7 +15,6 @@ export const addClassnamesPlugin = () => {
           .filter((m) => m.startsWith("cn-"));
         if (cnMeta.length > 0) {
           renderData.blockAst.properties.className = [
-            // @ts-expect-error -- we know this is an array
             ...(renderData.blockAst.properties.className || []),
             ...cnMeta,
           ];

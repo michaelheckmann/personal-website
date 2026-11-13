@@ -5,6 +5,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "clear-cache": "rm -rf -- .wrangler/state/v3/cache node_modules/.astro/assets",
     "build": "astro build",
     "preview": "astro build && wrangler pages dev",
     "deploy": "astro build && wrangler pages deploy",

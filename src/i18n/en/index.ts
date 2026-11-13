@@ -65,6 +65,14 @@ const en = {
     next: "Next",
     previousPage: "Go to previous page",
     nextPage: "Go to next page",
+    colorSwatches: {
+      orange: "Orange",
+      lilac: "Lilac",
+      defaultLabel: "{0:string} · Default",
+      p3Label: "{0:string} · Display P3",
+      caption:
+        "The Display P3 swatches use the default colors on standard-gamut screens.",
+    },
   },
 } satisfies BaseTranslation;
 

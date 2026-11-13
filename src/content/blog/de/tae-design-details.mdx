@@ -1,0 +1,191 @@
+---
+title: "Details, die man auf der Website vom Tanz Atelier Erding leicht übersieht"
+description: "Ein paar Details, an denen ich bei der Website für eine neue Tanzschule in Erding gefeilt habe und die Tools, die ich mir dafür von Codex habe bauen lassen."
+pubDate: "Nov 13 2026"
+cover: "../assets/tae-design-details/hero.webp"
+coverAlt: "Nahaufnahme der Startseite vom Tanz Atelier Erding mit einem Foto von zwei Tanzenden in einem Rahmen mit abgeschrägten Ecken."
+colors: ["#7D9686", "#D3ACEE"]
+tags: ["Design", "Development", "Web"]
+reference: "tae-design-details"
+---
+
+import ColorSwatches from "@/components/blog-posts/tae-design-details/color-swatches.astro";
+import BlogVideo from "@/components/blog-video.astro";
+
+# Details, die man auf der Website vom Tanz Atelier Erding leicht übersieht
+
+Vor Kurzem habe ich die Website für das Tanz Atelier Erding gebaut, eine neue Tanzschule in Erding. Beim Design und bei der Umsetzung hat mir besonders Spaß gemacht, mich in die Details zu vertiefen und an all den Dingen zu feilen, die einem beim ersten Besuch leicht entgehen. Trotzdem machen sie sich im Gesamteindruck bemerkbar. Der Zickzack-Rand im Footer zum Beispiel endet immer an einer Spitze oder in einem Tal und schließt sauber mit dem Fensterrand ab. In diesem Post möchte ich ein paar meiner liebsten Design- und Engineering-Details vorstellen.
+
+Die Website ist unter [https://tanzatelier-erding.de](https://tanzatelier-erding.de) online.
+
+![Die Startseite vom Tanz Atelier Erding, bei der sechs Tanzfotos die Überschrift einrahmen](../assets/tae-design-details/website.webp)
+
+## Die Fotos auf der Startseite
+
+In den Brand Guidelines gibt es eine Grafik, bei der große Buchstaben um die obere linke und die untere rechte Ecke eines Fotos laufen. Die Idee hat mich inspiriert und ich habe sie für den Hero-Bereich der Startseite neu interpretiert. Dort rahmen sechs Fotos den Inhalt in der Mitte ein.
+
+![Brand-Artwork, bei dem Buchstaben ein Tanzfoto umrahmen, daneben die Collage der Website, die die Überschrift mit Fotos einrahmt](../assets/tae-design-details/frame-and-composition.webp)
+
+Damit alles genau passt, war mir klar, dass ich Position und Größe jedes Fotos bei verschiedenen Bildschirmbreiten oft anpassen muss. Deshalb habe ich mir von Codex einen kleinen Editor bauen lassen, der die Startseite in einem iframe lädt. So kann ich die Vorschau in der Größe verändern und sehe direkt, wie sich die Collage verändert, während ich die einzelnen Fotos anpasse. Wenn alles da sitzt, wo ich es haben will, kopiere ich die Werte einfach zurück ins Projekt.
+
+Mit diesem kleinen Tool ging die Arbeit tausendmal leichter von der Hand und hat ehrlich gesagt auch viel mehr Spaß gemacht. Es fühlte sich eher so an, als würde ich in einem Design-Tool Frames herumschieben, als CSS-Werte zu ändern.
+
+<BlogVideo
+  src="https://player.mediadelivery.net/play/800263/500e61cf-d4f9-41c9-8d2a-e40f74e66b59"
+  title="Die Collage der Startseite in der Hero Workbench anpassen"
+  videoAspectRatio="1642 / 1080"
+  fit="cover"
+/>
+
+Außerdem habe ich eine Image Workbench gebaut, mit der ich festlege, welche Datei der Browser für ein Foto bei welcher Bildschirmbreite lädt. Die Website sollte schnell laden und die Dateigröße sollte zum Platz passen, den das Foto tatsächlich einnimmt. Bei normalen Bildern lasse ich den Browser aus einem `srcset` wählen. Wenn ich mehr Kontrolle will, kann ich die Größen ausprobieren, die Strapi, das CMS der Website, generiert, und prüfen, wie scharf jede davon im tatsächlichen Ausschnitt und Layout aussieht. Dann kopiere ich meine Auswahl in das Component und der Browser lädt über die `<picture>`-Sources die richtige Datei. Auch hier gilt: Ohne dieses Tool hätte die Arbeit ewig gedauert. Um ehrlich zu sein, wäre es mir den Extraaufwand wahrscheinlich nicht wert gewesen.
+
+<BlogVideo
+  src="https://player.mediadelivery.net/play/800263/bc0fb4fd-1113-4eaa-be5d-1e68f996da41"
+  title="Responsive Bildgrößen in der Image Workbench auswählen"
+  videoAspectRatio="1816 / 1080"
+  fit="cover"
+/>
+
+Die abgeschrägten Ecken der Fotorahmen stammen ebenfalls aus den Brand Guidelines. Diese Form wollte ich im Web beibehalten, inklusive Rahmen und Schatten. Zum Glück gibt es in CSS inzwischen ein natives `corner-shape: bevel`, auch wenn der Browser-Support noch lückenhaft ist. Als Fallback nutze ich `clip-path: polygon()` und Pseudo-Elemente, um denselben Effekt zu erreichen.
+
+Die Fotos in der Hero-Collage kommen aus Strapi und ich wollte, dass sie sich austauschen lassen, ohne dass jemand vorher eine eigene Duotone-Version vorbereiten muss. Deshalb übernimmt CSS die Einfärbung. Ich lege einen Graustufenfilter auf das Foto und multipliziere es mit einem hellen Hintergrund. Dann legt ein Pseudo-Element die zweite Farbe im Screen-Modus darüber. So wird der Duotone-Effekt dynamisch angewendet und passt sich automatisch an, wenn das Foto wechselt.
+
+```css
+/* The blend layers, with layout rules left out */
+.duotone {
+  position: relative;
+  isolation: isolate;
+  background: var(--duotone-light, var(--color-brand-off-white));
+}
+
+.duotone img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+.duotone::after {
+  /* The pseudo-element covers the image. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--duotone-dark, var(--color-brand-green-100));
+  mix-blend-mode: screen;
+}
+```
+
+![Ein Fotorahmen mit abgeschrägten Ecken, bei dem Kontur und transparente Lücke beschriftet sind, darunter das Originalfoto und seine grüne Duotone-Version](../assets/tae-design-details/images-and-frames.webp)
+
+## Die richtigen Abstände auf dem Handy
+
+Ich fand es super angenehm, mit dem Hero-Editor zu arbeiten. Ich konnte sofort sehen, wie sich die Anpassungen auf das Hero-Layout auswirken. Denselben Ansatz wollte ich auch für das Einstellen der Abstände auf Mobilgeräten nutzen. Meiner Erfahrung nach brauche ich wirklich ein echtes Handy in der Hand, um Abstände und Layout der mobilen Version beurteilen zu können. Nur das Browserfenster kleiner zu ziehen, gibt mir nicht dasselbe Gefühl dafür, wie sich die Seite auf einem echten Gerät anfühlt.
+
+Um die Abstände feinzujustieren, musste ich Layout-Werte in Echtzeit ändern können und dabei die ganze Seite im Blick behalten. Ein vollständiges Set an Controls hätte aber zu viel Platz auf dem Handybildschirm eingenommen. Also habe ich Codex wieder gebeten, eine Layout Workbench zu bauen, die über Fenster und Geräte hinweg funktioniert. So konnte ich die Werte auf meinem Laptop anpassen und auf dem Handy in Echtzeit sehen, wie sich die Vorschau verändert. Das Ergebnis war unglaublich und ich habe das Tool auf jeder Seite genutzt, um die Abstände im mobilen Layout einzustellen.
+
+<BlogVideo
+  src="https://player.mediadelivery.net/play/800263/58a2d5f6-18ae-4aed-b9f7-5c36f4263464"
+  title="Abstände auf dem Handy mit der Layout Workbench anpassen"
+  videoAspectRatio="1744 / 1080"
+  fit="cover"
+/>
+
+## Schrift und Farbe
+
+Beim Designen und Einbinden der Typografie habe ich gelernt, wie unterschiedlich zwei Schriften bei gleicher Größe wirken können, wenn ihre Proportionen verschieden sind, vor allem die x-Höhe. In manchen Absätzen nutze ich Noto Serif für den Fließtext und Averia Serif Libre für kursive Stellen darin. Der Unterschied fällt also mitten im Satz auf. Um das auszugleichen, habe ich die Averia-Schnitte mit `size-adjust` etwas größer gemacht (110 % für Regular, 115 % für Italic), damit sie optisch zur Noto Serif passen.
+
+Astro hat ein paar richtig gute Bordmittel, um FOUT (Flash of Unstyled Text) und FOIT (Flash of Invisible Text) zu vermeiden. Zum Beispiel macht es das Framework super einfach, nur die Schriften zu preloaden, die für das erste Rendering wichtig sind. Header und Hero nutzen den Regular-Schnitt von Averia und den normalen Schnitt der variablen Noto Serif, also preloade ich nur diese beiden. Averia Italic kann nachladen, sobald die Seite sie braucht.
+
+![Noto Serif im Vergleich mit Averia Serif Libre bei 100 % und 110 %](../assets/tae-design-details/font.webp)
+
+In den Brand Guidelines war die Farbpalette in Hex-Werten angegeben. Damit die Farben richtig _knallen_, habe ich mit [HEX·P3](https://hexp3.com/) ähnliche Varianten gesucht, die auf Bildschirmen mit größerem Farbraum etwas kräftiger wirken. Standardmäßig nutzt die Website die OKLCH-Werte und wechselt zu den Display-P3-Werten, wenn Bildschirm und Browser sie unterstützen. Hier das Orange als Beispiel. Ich glaube es ist unstrittig, dass man den _Extra-Juice_ ziemlich deutlich sieht.
+
+```css
+:root {
+  --color-brand-orange: oklch(69.7% 0.174 37.5);
+}
+
+@media (color-gamut: p3) {
+  @supports (color: color(display-p3 0 0 0 / 1)) {
+    :root {
+      --color-brand-orange: color(display-p3 0.960784 0.435294 0.27451 / 1);
+    }
+  }
+}
+```
+
+<ColorSwatches />
+
+## Unterstreichungen und Hover-States
+
+Viele Links nutzen Unterstreichungen als Hinweis darauf, dass man sie anklicken kann. Der Browser-Default zieht aber zu viel Aufmerksamkeit auf sich und passt nicht wirklich zur Marke. Also habe ich den Unterstreichungen etwas mehr Abstand zu den Buchstaben gegeben, sie dünner gemacht und die Farbe leicht zurückgenommen.
+
+![Die Standard-Unterstreichung des Browsers neben der dünneren, helleren Unterstreichung vom Tanz Atelier](../assets/tae-design-details/underline.webp)
+
+Ein ähnliches Detail steckt in der Desktop-Navigation und in der Kursliste auf der Startseite. Um es zu sehen, muss man das Dropdown mit den Kursen öffnen. Sobald man mit der Maus über einen Link fährt, werden die anderen Links in beiden Spalten weicher und blasser. Der Kurs, auf den die Maus gerade zeigt, bekommt die übliche Unterstreichung. Denselben Effekt nutze ich in der Hauptnavigation auf dem Desktop und bei den Titeln, die die Kurs-Akkordeons öffnen. Er reagiert auch auf Tastaturfokus. Man sieht ihn also auch, wenn man mit Tab durch die Links springt. Statt das gehoverte Element stärker zu betonen, nehme ich die Elemente drumherum zurück. Mir gefällt, wie viel ruhiger und aufgeräumter das Interface dadurch wirkt.
+
+<BlogVideo
+  src="https://player.mediadelivery.net/play/800263/2909cd2d-b7ba-4f3f-99d9-80ad5788ab98"
+  title="Hover-Dimming in der Kursnavigation vom Tanz Atelier"
+  videoAspectRatio="1642 / 1080"
+  fit="cover"
+/>
+
+## Inhalte bearbeiten
+
+Die Besucher der Website standen für mich an erster Stelle, aber ich wollte, dass auch die Editors (also die Leute, die die Inhalte im CMS pflegen) gut damit arbeiten können. Wenn jemand zum Beispiel eine Kursseite bearbeitet, soll er schon während der Arbeit sehen, wie die Änderung im Layout wirkt. Und zwar ohne bei jeder Änderung darauf warten zu müssen, dass die ganze Website neu gebaut wird. In Strapi müssen sie dafür nur einen Entwurf speichern und auf Preview klicken. Dann sehen sie die aktualisierte Seite, ohne etwas zu veröffentlichen.
+
+Dafür rendert Astro die Seite in der Staging-Umgebung on demand (Server-Side Rendering). Bei jedem Request liest es den zuletzt gespeicherten Entwurf aus Strapi. So können die Editors die Änderung prüfen, ohne auf einen Build zu warten. Für die öffentliche Website generiert Astro die Seiten vorab aus den veröffentlichten Inhalten. Besucher bekommen dadurch schneller eine Antwort, weil der Server das fertige HTML ausliefern kann, ohne etwas von Strapi abzurufen oder die Seite erst zu rendern. Und falls Strapi mal kurz down ist, kann die Website trotzdem das bereits deployte HTML ausliefern.
+
+Das ist nur ein kleiner Teil unseres CMS-Setups. Ich arbeite zum ersten Mal mit Strapi und bin bisher echt begeistert. Ich habe auch ein paar eigene Patches, Widgets und Plugins für Strapi gebaut, die den Editors die Arbeit erleichtern. Das wäre eigentlich einen eigenen Post wert.
+
+## Browser-Eigenheiten
+
+Viele Browser lassen die Seite beim Scrollen über ihre Ränder hinaus federn, sodass man kurz die Farbe dahinter sieht. Diese Farbe sollte oben zum gebrochen weißen Header und unten zum grünen Footer passen. In meiner ersten Version habe ich dafür einen inneren Scroll-Container mit zweifarbigem Hintergrund genutzt. Aber wenn ich die Seite beim Bearbeiten neu geladen habe, hat mein Browser ständig die Scroll-Position zurückgesetzt, weil die Seite nicht mehr das native Document Scrolling genutzt hat. Also bin ich zum normalen Document Scrolling zurückgekehrt und schalte die Hintergrundfarbe der Seite jetzt per JavaScript auf halber Scroll-Strecke um.
+
+<BlogVideo
+  src="https://player.mediadelivery.net/play/800263/91670db5-cd70-41b9-af13-1d89e47b4f14"
+  title="Overscroll-Farben oben und unten auf der Website"
+  videoAspectRatio="1546 / 1080"
+  fit="cover"
+/>
+
+Safari unter iOS 26 hatte noch einen kleinen Bug für mich parat. Als ich auf meinem iPhone das mobile Menü geöffnet habe, konnte ich durch die Adressleiste hindurch noch die Seite sehen. Der Backdrop des Menüs hörte kurz vor diesem Bereich auf. Zum Glück hatte die [Base UI Doku](https://base-ui.com/react/overview/quick-start#ios-26-safari) eine Lösung. Ich musste den Backdrop in iOS Safari nur von `position: fixed` auf `position: absolute` umstellen und `position: relative` auf den Body setzen, damit der Backdrop den Bereich auch nach dem Scrollen noch abdeckt.
+
+Interessanterweise konnte ich den Bug auf meinem Handy nicht mehr reproduzieren, als ich ihn für diesen Post festhalten wollte. [Safari 26.2](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/) hatte bereits einen Fix ausgeliefert, der die Backdrop-Farbe hinter die Adressleiste zieht. So sah der Bug auf Apples eigener Website im [ursprünglichen WebKit-Report](https://bugs.webkit.org/show_bug.cgi?id=300965) aus.
+
+![Ein Dialog im Apple Store auf einem iPhone, bei dem hinter der unteren Adressleiste von Safari noch ein Teil der Seite zu sehen ist](../assets/tae-design-details/ios-safari.webp)
+
+## Der Zickzack im Footer
+
+Der grüne Footer hat oben einen Zickzack-Rand, der eine Zeit lang aus festen 56-Pixel-Kacheln bestand. Beim Ändern der Fenstergröße konnte der Rand also mitten in einem Dreieck enden. Ich wollte, dass er immer an einer Spitze oder in einem Tal endet. Also lasse ich CSS ausrechnen, wie viele ganze Kacheln reinpassen, und passe ihre Größe so an, dass sie die volle Breite füllen. Außerdem musste ich die Masken um einen Pixel überlappen lassen, weil bei einer Höhe mit Nachkommastellen sonst eine dünne Linie zwischen Muster und Footer entstehen kann.
+
+Der Footer-Wrapper ist ein Container, also liefert mir `100cqi` seine volle Breite. Die teile ich durch 56 Pixel und runde, um herauszufinden, wie viele Zacken reinpassen. Teile ich die volle Breite durch diese ganze Zahl, bekomme ich die Breite jeder Kachel, und jede Kachel enthält genau einen Zacken.
+
+```css
+.zigzag-frame {
+  container-type: inline-size;
+}
+
+.zigzag-top {
+  --tile: calc(100cqi / max(1, round(nearest, 100cqi / 56px, 1)));
+  --tooth: calc(var(--tile) / 2);
+
+  margin-top: calc(-1 * var(--tooth));
+  mask:
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 50% 0 /
+      var(--tile) calc(var(--tooth) + 1px) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth)) no-repeat;
+}
+```
+
+<BlogVideo
+  src="https://player.mediadelivery.net/play/800263/b68caf06-910d-41f5-9c94-7489001fd74d"
+  title="Wie sich der Zickzack im Footer an verschiedene Fensterbreiten anpasst"
+  videoAspectRatio="1398 / 1080"
+  fit="cover"
+/>
+
+Wahrscheinlich wird das nie jemand bemerken, aber es freut mich trotzdem jedes Mal, dass es da ist. Ich entdecke immer wieder solche Dinge, wenn ich die Website öffne, und es wird mir nie langweilig, sie zu beheben.
+
+Wer sich das selbst anschauen will, kann einfach die Website öffnen und sich ein bisschen durchklicken. [Zum Tanz Atelier Erding](https://tanzatelier-erding.de)
+
+Und falls sich beim Benutzen der Website etwas komisch anfühlt, freue ich mich über eine Nachricht. Erzähl mir, was du gerade gemacht hast, als es dir aufgefallen ist. Vielleicht landet es ja in einem Folgepost. Du erreichst mich per [E-Mail](mailto:hello@heckmann.app) oder auf [X](https://x.com/mt_heckmann).

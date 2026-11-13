@@ -207,6 +207,30 @@ type RootTranslation = {
      * G​o​ ​t​o​ ​n​e​x​t​ ​p​a​g​e
      */
     nextPage: string;
+    colorSwatches: {
+      /**
+       * O​r​a​n​g​e
+       */
+      orange: string;
+      /**
+       * L​i​l​a​c
+       */
+      lilac: string;
+      /**
+       * {​0​}​ ​·​ ​D​e​f​a​u​l​t
+       * @param {string} 0
+       */
+      defaultLabel: RequiredParams<"0">;
+      /**
+       * {​0​}​ ​·​ ​D​i​s​p​l​a​y​ ​P​3
+       * @param {string} 0
+       */
+      p3Label: RequiredParams<"0">;
+      /**
+       * T​h​e​ ​D​i​s​p​l​a​y​ ​P​3​ ​s​w​a​t​c​h​e​s​ ​u​s​e​ ​t​h​e​ ​d​e​f​a​u​l​t​ ​c​o​l​o​r​s​ ​o​n​ ​s​t​a​n​d​a​r​d​-​g​a​m​u​t​ ​s​c​r​e​e​n​s​.
+       */
+      caption: string;
+    };
   };
 };
 
@@ -397,6 +421,28 @@ export type TranslationFunctions = {
      * Go to next page
      */
     nextPage: () => LocalizedString;
+    colorSwatches: {
+      /**
+       * Orange
+       */
+      orange: () => LocalizedString;
+      /**
+       * Lilac
+       */
+      lilac: () => LocalizedString;
+      /**
+       * {0} · Default
+       */
+      defaultLabel: (arg0: string) => LocalizedString;
+      /**
+       * {0} · Display P3
+       */
+      p3Label: (arg0: string) => LocalizedString;
+      /**
+       * The Display P3 swatches use the default colors on standard-gamut screens.
+       */
+      caption: () => LocalizedString;
+    };
   };
 };
 

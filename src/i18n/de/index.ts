@@ -67,6 +67,14 @@ const de = {
     next: "Weiter",
     previousPage: "Zur vorherigen Seite",
     nextPage: "Zur nächsten Seite",
+    colorSwatches: {
+      orange: "Orange",
+      lilac: "Flieder",
+      defaultLabel: "{0:string} · Standard",
+      p3Label: "{0:string} · Display P3",
+      caption:
+        "Auf Bildschirmen mit Standardfarbraum zeigen die Display-P3-Farbfelder die Standardfarben.",
+    },
   },
 } satisfies Translation;
 

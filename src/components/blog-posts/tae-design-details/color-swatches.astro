@@ -1,0 +1,85 @@
+---
+import { baseLocale, i18nObject, isLocale } from "@/i18n/i18n-util";
+import { loadLocale } from "@/i18n/i18n-util.sync";
+
+const { lang } = Astro.params;
+const locale = lang && isLocale(lang) ? lang : baseLocale;
+loadLocale(locale);
+const t = i18nObject(locale).blog.colorSwatches;
+
+const colors = [
+  { name: t.orange(), className: "orange" },
+  { name: t.lilac(), className: "lilac" },
+];
+---
+
+<figure class="color-swatches">
+  {
+    colors.map(({ name, className }) => (
+      <div class:list={["swatch-pair", className]}>
+        <div>
+          <span class="swatch" aria-hidden="true" />
+          <span>{t.defaultLabel(name)}</span>
+        </div>
+        <div>
+          <span class="swatch swatch-p3" aria-hidden="true" />
+          <span>{t.p3Label(name)}</span>
+        </div>
+      </div>
+    ))
+  }
+  <figcaption>{t.caption()}</figcaption>
+</figure>
+
+<style>
+  .orange {
+    --swatch-fallback: #ef7847;
+    --swatch-default: oklch(69.7% 0.174 37.5);
+    --swatch-p3: color(display-p3 0.960784 0.435294 0.27451 / 1);
+  }
+
+  .lilac {
+    --swatch-fallback: #deb2ff;
+    --swatch-default: oklch(83.3% 0.119 314);
+    --swatch-p3: color(display-p3 0.894118 0.694118 1 / 1);
+  }
+
+  .color-swatches {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .swatch-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .swatch {
+    display: block;
+    height: 4rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--swatch-fallback);
+  }
+
+  @supports (color: oklch(50% 0 0)) {
+    .swatch {
+      background-color: var(--swatch-default);
+    }
+  }
+
+  @media (color-gamut: p3) {
+    @supports (color: color(display-p3 0 0 0 / 1)) {
+      .swatch-p3 {
+        background-color: var(--swatch-p3);
+      }
+    }
+  }
+
+  .color-swatches figcaption {
+    margin: 0;
+    text-align: start;
+  }
+</style>

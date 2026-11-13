@@ -1,10 +1,19 @@
 ---
+import FullscreenIcon from "./fullscreen-icon.astro";
+
 interface Props {
   /** Bunny Stream play or embed URL. */
   src: string;
   title: string;
   caption?: string;
+  /** Aspect ratio of the outer frame. */
   aspectRatio?: string;
+  /** Source width / height. Set this when the source and frame ratios differ. */
+  videoAspectRatio?: string;
+  /** How the video fits inside the frame. Defaults to contain. */
+  fit?: "contain" | "cover";
+  /** CSS color visible around the video. */
+  backgroundColor?: string;
   lang?: "en" | "de";
 }
 
@@ -13,15 +22,23 @@ const {
   title,
   caption,
   aspectRatio = "16 / 9",
+  videoAspectRatio = aspectRatio,
+  fit = "contain",
+  backgroundColor,
   lang = "en",
 } = Astro.props;
 const playLabel = lang === "de" ? "Video abspielen" : "Play video";
 const pauseLabel = lang === "de" ? "Video pausieren" : "Pause video";
+const expandLabel = lang === "de" ? "Video vergrößern" : "Expand video";
 const embed = new URL(src);
 if (embed.origin !== "https://player.mediadelivery.net") {
   throw new Error("BlogVideo requires a Bunny Stream player URL.");
 }
 embed.pathname = embed.pathname.replace(/^\/play\//, "/embed/");
+const lightboxEmbed = new URL(embed);
+lightboxEmbed.searchParams.set("autoplay", "false");
+lightboxEmbed.searchParams.set("preload", "true");
+lightboxEmbed.searchParams.set("lang", lang);
 for (const [key, value] of Object.entries({
   autoplay: "false",
   muted: "true",
@@ -40,20 +57,32 @@ embed.searchParams.set("instance", crypto.randomUUID());
 
 <figure class="blog-video" data-no-lightbox>
   <blog-video data-play-label={playLabel} data-pause-label={pauseLabel}>
-    <div class="video-frame">
+    <div
+      class="video-frame"
+      data-fit={fit}
+      style={{
+        "aspect-ratio": aspectRatio,
+        "--video-aspect-ratio": videoAspectRatio,
+        "background-color": backgroundColor,
+      }}
+    >
       <iframe
         data-src={embed.href}
         title={title}
-        style={{ "aspect-ratio": aspectRatio }}
         loading="lazy"
         allow="autoplay; encrypted-media"
         referrerpolicy="strict-origin-when-cross-origin"
         tabindex="-1"></iframe>
-      <button type="button" disabled aria-label={`${playLabel}: ${title}`}>
+      <button
+        class="playback-button"
+        type="button"
+        disabled
+        aria-label={`${playLabel}: ${title}`}
+      >
         <svg
           class="play-icon"
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -64,8 +93,8 @@ embed.searchParams.set("instance", crypto.randomUUID());
         </svg>
         <svg
           class="pause-icon"
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -77,6 +106,18 @@ embed.searchParams.set("instance", crypto.randomUUID());
             d="M16.75 3C15.2312 3 14 4.23122 14 5.75V18.25C14 19.7688 15.2312 21 16.75 21H17.25C18.7688 21 20 19.7688 20 18.25V5.75C20 4.23122 18.7688 3 17.25 3H16.75Z"
           ></path>
         </svg>
+      </button>
+      <button
+        class="expand-button"
+        type="button"
+        aria-label={`${expandLabel}: ${title}`}
+        aria-haspopup="dialog"
+        aria-controls="img-lightbox"
+        data-bunny-lightbox={lightboxEmbed.href}
+        data-video-title={title}
+        data-video-aspect-ratio={videoAspectRatio}
+      >
+        <FullscreenIcon size={16} />
       </button>
     </div>
     <p class="video-status" role="status" hidden>
@@ -91,37 +132,7 @@ embed.searchParams.set("instance", crypto.randomUUID());
 </figure>
 
 <script>
-  type Player = {
-    on(event: string, callback: (data?: { code?: number }) => void): void;
-    off(event: string): void;
-    play(): void;
-    pause(): void;
-    destroy?(): void;
-  };
-  type PlayerApi = { Player: new (frame: HTMLIFrameElement) => Player };
-  type PlayerWindow = Window & { playerjs?: PlayerApi };
-  let apiPromise: Promise<PlayerApi> | undefined;
-
-  function loadPlayerApi() {
-    return (apiPromise ??= new Promise<PlayerApi>((resolve, reject) => {
-      const existing = (window as PlayerWindow).playerjs;
-      if (existing) return resolve(existing);
-      const script = document.createElement("script");
-      script.src =
-        "https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js";
-      script.onload = () => {
-        const api = (window as PlayerWindow).playerjs;
-        if (api) resolve(api);
-        else reject(new Error("Video controls unavailable"));
-      };
-      script.onerror = () => {
-        apiPromise = undefined;
-        script.remove();
-        reject(new Error("Video controls unavailable"));
-      };
-      document.head.appendChild(script);
-    }));
-  }
+  import { loadPlayerApi, type Player } from "@/lib/bunny-player";
 
   class BlogVideo extends HTMLElement {
     private cleanup?: () => void;
@@ -129,7 +140,9 @@ embed.searchParams.set("instance", crypto.randomUUID());
     async connectedCallback() {
       if (this.cleanup) return;
       const frame = this.querySelector("iframe")!;
-      const button = this.querySelector("button")!;
+      const viewport = this.querySelector<HTMLElement>(".video-frame")!;
+      const button = this.querySelector<HTMLButtonElement>(".playback-button")!;
+      const expand = this.querySelector<HTMLButtonElement>(".expand-button")!;
       const status = this.querySelector<HTMLElement>(".video-status")!;
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const controller = new AbortController();
@@ -138,6 +151,7 @@ embed.searchParams.set("instance", crypto.randomUUID());
       let ready = false;
       let playing = false;
       let visible = false;
+      let expanded = false;
       let wantsPlayback = !motion.matches;
 
       const update = () => {
@@ -149,7 +163,8 @@ embed.searchParams.set("instance", crypto.randomUUID());
       };
       const sync = () => {
         if (!ready) return;
-        if (wantsPlayback && visible && !document.hidden) player?.play();
+        if (wantsPlayback && visible && !expanded && !document.hidden)
+          player?.play();
         else player?.pause();
       };
       const observer = new IntersectionObserver(
@@ -159,11 +174,31 @@ embed.searchParams.set("instance", crypto.randomUUID());
         },
         { threshold: [0, 0.25] },
       );
-      observer.observe(frame);
-      button.addEventListener(
+      observer.observe(viewport);
+      const togglePlayback = () => {
+        wantsPlayback = !playing;
+        sync();
+      };
+      button.addEventListener("click", togglePlayback, options);
+      viewport.addEventListener(
         "click",
+        (event) => {
+          if (event.target === viewport) togglePlayback();
+        },
+        options,
+      );
+      expand.addEventListener(
+        "lightbox:open",
         () => {
-          wantsPlayback = !playing;
+          expanded = true;
+          sync();
+        },
+        options,
+      );
+      expand.addEventListener(
+        "lightbox:close",
+        () => {
+          expanded = false;
           sync();
         },
         options,
@@ -238,22 +273,35 @@ embed.searchParams.set("instance", crypto.randomUUID());
     display: block;
   }
   .video-frame {
+    cursor: pointer;
+    touch-action: manipulation;
+    box-sizing: content-box;
+    container-type: size;
     position: relative;
     isolation: isolate;
     overflow: hidden;
     border: 1px solid rgb(255 255 255 / 10%);
     border-radius: 0.5rem;
-    background: var(--color-zinc-950);
+    background-color: var(--color-zinc-950);
   }
   .video-frame iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
     display: block;
-    width: 100%;
+    width: min(100%, calc(100cqh * (var(--video-aspect-ratio))));
+    max-width: none;
     height: auto;
+    aspect-ratio: var(--video-aspect-ratio);
     pointer-events: none;
     margin: 0;
     border: 0;
     border-radius: 0;
     box-shadow: none;
+  }
+  .video-frame[data-fit="cover"] iframe {
+    width: max(100%, calc(100cqh * (var(--video-aspect-ratio))));
   }
   button {
     position: absolute;
@@ -261,22 +309,27 @@ embed.searchParams.set("instance", crypto.randomUUID());
     right: 0.5rem;
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-md);
     background: transparent;
     color: white;
     mix-blend-mode: difference;
     cursor: pointer;
   }
+  .expand-button {
+    top: 2.25rem;
+  }
   button:disabled {
     opacity: 0.5;
     cursor: wait;
   }
-  button:hover {
-    opacity: 0.75;
+  @media (hover: hover) {
+    button:hover:enabled {
+      background: rgb(255 255 255 / 14%);
+    }
   }
   button:focus-visible {
     outline: 2px solid white;

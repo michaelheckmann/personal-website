@@ -5,20 +5,21 @@ interface Props {
 }
 
 const { selector = ".prose img, .prose video" } = Astro.props;
+const german = Astro.params.lang === "de";
+const playLabel = german ? "Abspielen" : "Play";
+const pauseLabel = german ? "Pausieren" : "Pause";
 ---
 
-<div
+<dialog
   id="img-lightbox"
-  class="fixed inset-0 z-100 hidden items-center justify-center bg-zinc-950/95 backdrop-blur-sm outline-none"
-  role="dialog"
-  aria-modal="true"
+  data-media-selector={selector}
+  class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-zinc-950/95 backdrop-blur-sm outline-none"
   aria-label="Media lightbox"
-  tabindex="-1"
 >
   <button
     type="button"
     id="img-lightbox-close"
-    class="absolute top-4 right-4 z-10 rounded-full p-2 text-zinc-400 backdrop-blur-md transition-colors hover:bg-zinc-800 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+    class="absolute top-4 z-10 rounded-md p-1 text-zinc-400 backdrop-blur-md transition-colors hover:bg-zinc-800 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
     aria-label="Close lightbox"
   >
     <svg
@@ -59,6 +60,74 @@ const { selector = ".prose img, .prose video" } = Astro.props;
         playsinline
       >
       </video>
+      <div id="img-lightbox-bunny" class="hidden min-w-0">
+        <iframe
+          class="block w-full rounded-lg"
+          title="Video player"
+          tabindex="-1"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="video-controls">
+          <button
+            type="button"
+            data-video-play
+            data-play-label={playLabel}
+            data-pause-label={pauseLabel}
+            aria-label={playLabel}
+            disabled
+          >
+            <svg
+              class="play-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M9.24394 2.36758C7.41419 1.18362 5 2.49701 5 4.67639V19.3238C5 21.5032 7.41419 22.8166 9.24394 21.6326L20.5624 14.3089C22.2371 13.2253 22.2372 10.775 20.5624 9.69129L9.24394 2.36758Z"
+              ></path>
+            </svg>
+            <svg
+              class="pause-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M6.75 3C5.23122 3 4 4.23122 4 5.75V18.25C4 19.7688 5.23122 21 6.75 21H7.25C8.76878 21 10 19.7688 10 18.25V5.75C10 4.23122 8.76878 3 7.25 3H6.75Z"
+              ></path>
+              <path
+                d="M16.75 3C15.2312 3 14 4.23122 14 5.75V18.25C14 19.7688 15.2312 21 16.75 21H17.25C18.7688 21 20 19.7688 20 18.25V5.75C20 4.23122 18.7688 3 17.25 3H16.75Z"
+              ></path>
+            </svg>
+          </button>
+          <input
+            type="range"
+            data-video-seek
+            aria-label={german ? "Wiedergabeposition" : "Playback position"}
+            min="0"
+            max="0"
+            value="0"
+            step="any"
+            disabled
+          />
+        </div>
+        <p
+          data-video-error
+          class="absolute top-3 left-3 rounded bg-zinc-950/90 px-3 py-2 text-sm text-zinc-100"
+          role="status"
+          hidden
+        >
+          {
+            german
+              ? "Das Video kann nicht abgespielt werden."
+              : "Unable to play this video."
+          }
+        </p>
+      </div>
     </div>
 
     <div
@@ -73,7 +142,153 @@ const { selector = ".prose img, .prose video" } = Astro.props;
       </p>
     </div>
   </div>
-</div>
+</dialog>
+
+<style>
+  #img-lightbox-close {
+    inset-inline-end: max(1rem, calc((100% - var(--container-5xl)) / 2));
+  }
+
+  #img-lightbox-bunny {
+    --controls-inset: 12px;
+    --controls-bottom: 12px;
+    --controls-padding: 4px;
+    --controls-gap: 8px;
+    --controls-radius: 10px;
+    --controls-bg: #18181b;
+    --controls-opacity: 0.76;
+    --controls-blur: 6px;
+    --controls-color: #fafafa;
+    --controls-hover-opacity: 0.14;
+    --controls-fade: 0.16s;
+    --control-size: 32px;
+    --control-icon-size: 18px;
+    --seek-track-size: 4px;
+    --seek-thumb-size: 12px;
+    --seek-color: #fafafa;
+
+    position: relative;
+    cursor: pointer;
+    touch-action: manipulation;
+    width: min(100%, calc(75dvh * (var(--video-aspect-ratio))));
+  }
+  #img-lightbox-bunny iframe {
+    height: auto;
+    aspect-ratio: var(--video-aspect-ratio);
+    background: var(--color-zinc-950);
+    pointer-events: none;
+  }
+  .video-controls {
+    cursor: default;
+    position: absolute;
+    inset-inline: var(--controls-inset);
+    bottom: var(--controls-bottom);
+    display: flex;
+    align-items: center;
+    gap: var(--controls-gap);
+    padding: var(--controls-padding);
+    border-radius: var(--controls-radius);
+    color: var(--controls-color);
+    background: color-mix(
+      in srgb,
+      var(--controls-bg) calc(var(--controls-opacity) * 100%),
+      transparent
+    );
+    backdrop-filter: blur(var(--controls-blur));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .video-controls {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--controls-fade) ease;
+    }
+    #img-lightbox-bunny:is(:hover, :has(:focus-visible)) .video-controls {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .video-controls {
+      transition: none;
+    }
+  }
+  .video-controls button:not([hidden]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--control-size);
+    height: var(--control-size);
+    border-radius: max(
+      0px,
+      calc(var(--controls-radius) - var(--controls-padding))
+    );
+    cursor: pointer;
+  }
+  .video-controls button :global(svg) {
+    width: var(--control-icon-size);
+    height: var(--control-icon-size);
+    pointer-events: none;
+  }
+  .video-controls button:hover:enabled {
+    background: rgb(255 255 255 / var(--controls-hover-opacity));
+  }
+  .video-controls :disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  [data-video-play][data-playing] .play-icon,
+  [data-video-play]:not([data-playing]) .pause-icon {
+    display: none;
+  }
+  [data-video-seek] {
+    --seek-progress: 0%;
+    --seek-track: linear-gradient(
+      to right,
+      var(--seek-color) var(--seek-progress),
+      rgb(255 255 255 / 25%) var(--seek-progress)
+    );
+
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: var(--control-size);
+    background: transparent;
+    cursor: pointer;
+  }
+  [data-video-seek]:dir(rtl) {
+    --seek-track: linear-gradient(
+      to left,
+      var(--seek-color) var(--seek-progress),
+      rgb(255 255 255 / 25%) var(--seek-progress)
+    );
+  }
+  [data-video-seek]::-webkit-slider-runnable-track {
+    height: var(--seek-track-size);
+    border-radius: 999px;
+    background: var(--seek-track);
+  }
+  [data-video-seek]::-moz-range-track {
+    height: var(--seek-track-size);
+    border-radius: 999px;
+    background: var(--seek-track);
+  }
+  [data-video-seek]::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--seek-thumb-size);
+    height: var(--seek-thumb-size);
+    margin-top: calc((var(--seek-track-size) - var(--seek-thumb-size)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--seek-color);
+  }
+  [data-video-seek]::-moz-range-thumb {
+    width: var(--seek-thumb-size);
+    height: var(--seek-thumb-size);
+    border: 0;
+    border-radius: 50%;
+    background: var(--seek-color);
+  }
+</style>
 
 <style is:global>
   .prose :is(img, video)[data-lightbox-bound="true"] {
@@ -103,56 +318,223 @@ const { selector = ".prose img, .prose video" } = Astro.props;
   }
 </style>
 
-<script define:vars={{ selector }}>
-  let isOpen = false;
-  let lastFocusedMedia = null;
-  let sourceVideo = null;
-  let sourceVideoWasPlaying = false;
-  let globalListenersBound = false;
+<script>
+  import { loadPlayerApi, type Player } from "@/lib/bunny-player";
 
   function initImageLightbox() {
-    const lightbox = document.getElementById("img-lightbox");
-    const lightboxImage = document.getElementById("img-lightbox-image");
-    const lightboxVideo = document.getElementById("img-lightbox-video");
-    const lightboxCaption = document.getElementById("img-lightbox-caption");
-    const closeBtn = document.getElementById("img-lightbox-close");
-    const infoPanel = document.getElementById("img-lightbox-info");
+    const dialog = document.querySelector<HTMLDialogElement>("#img-lightbox");
+    const selector = dialog?.dataset.mediaSelector;
+    if (!dialog || !selector || dialog.dataset.initialized) return;
+    const lightbox = dialog;
+    lightbox.dataset.initialized = "true";
 
-    if (!lightbox || !lightboxImage || !lightboxVideo || !lightboxCaption)
-      return;
+    const lightboxImage = lightbox.querySelector<HTMLImageElement>(
+      "#img-lightbox-image",
+    )!;
+    const lightboxVideo = lightbox.querySelector<HTMLVideoElement>(
+      "#img-lightbox-video",
+    )!;
+    const bunny = lightbox.querySelector<HTMLElement>("#img-lightbox-bunny")!;
+    const bunnyFrame = bunny.querySelector("iframe")!;
+    const play = bunny.querySelector<HTMLButtonElement>("[data-video-play]")!;
+    const seek = bunny.querySelector<HTMLInputElement>("[data-video-seek]")!;
+    const error = bunny.querySelector<HTMLElement>("[data-video-error]")!;
+    const lightboxCaption = lightbox.querySelector<HTMLElement>(
+      "#img-lightbox-caption",
+    )!;
+    const closeBtn = lightbox.querySelector<HTMLButtonElement>(
+      "#img-lightbox-close",
+    )!;
+    const infoPanel = lightbox.querySelector("#img-lightbox-info")!;
 
-    const media = Array.from(document.querySelectorAll(selector)).filter(
-      (item) => {
-        if (item.closest("a")) return false; // don't hijack intentional links
-        if (item.closest("[data-no-lightbox]")) return false;
-        if (item.hasAttribute("data-no-lightbox")) return false;
-        return true;
-      },
-    );
+    let lastFocusedMedia: HTMLElement | null = null;
+    let sourceVideo: HTMLVideoElement | null = null;
+    let sourceVideoWasPlaying = false;
+    let previousOverflow = "";
+    let cleanupBunny: (() => void) | undefined;
 
-    function openLightbox(item) {
+    const media = Array.from(
+      document.querySelectorAll<HTMLImageElement | HTMLVideoElement>(selector),
+    ).filter((item) => {
+      if (item.closest("a")) return false; // don't hijack intentional links
+      if (item.closest("[data-no-lightbox]")) return false;
+      if (item.hasAttribute("data-no-lightbox")) return false;
+      return true;
+    });
+
+    async function openBunny(src: string) {
+      const controller = new AbortController();
+      const { signal } = controller;
+      const options = { signal };
+      let player: Player | undefined;
+      let playing = false;
+      let lastScrubTime = -Infinity;
+      let lastScrubPosition: number | undefined;
+      const setPlaying = (value: boolean) => {
+        playing = value;
+        play.toggleAttribute("data-playing", value);
+        play.setAttribute(
+          "aria-label",
+          (value ? play.dataset.pauseLabel : play.dataset.playLabel) ?? "",
+        );
+      };
+      const setDuration = (duration: number) => {
+        if (signal.aborted || !Number.isFinite(duration) || duration <= 0)
+          return;
+        seek.max = String(duration);
+        seek.disabled = false;
+      };
+      const setTime = (seconds: number) => {
+        seek.value = String(seconds);
+        const duration = Number(seek.max);
+        seek.style.setProperty(
+          "--seek-progress",
+          `${duration > 0 ? (100 * seek.valueAsNumber) / duration : 0}%`,
+        );
+        const wholeSeconds = Math.floor(seconds);
+        seek.setAttribute(
+          "aria-valuetext",
+          `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, "0")}`,
+        );
+      };
+      const timeout = window.setTimeout(() => {
+        error.hidden = false;
+      }, 15000);
+      cleanupBunny = () => {
+        controller.abort();
+        window.clearTimeout(timeout);
+        for (const event of [
+          "ready",
+          "play",
+          "pause",
+          "ended",
+          "timeupdate",
+          "error",
+        ])
+          player?.off(event);
+        player?.destroy?.();
+        bunnyFrame.removeAttribute("src");
+        play.disabled = seek.disabled = true;
+        seek.max = "0";
+        setTime(0);
+        setPlaying(false);
+        error.hidden = true;
+      };
+
+      const togglePlayback = () => {
+        if (play.disabled) return;
+        if (playing) player?.pause();
+        else player?.play();
+      };
+      play.addEventListener("click", togglePlayback, options);
+      bunny.addEventListener(
+        "click",
+        (event) => {
+          if (event.target === bunny) togglePlayback();
+        },
+        options,
+      );
+      seek.addEventListener(
+        "change",
+        () => {
+          const seconds = seek.valueAsNumber;
+          if (seconds !== lastScrubPosition) player?.setCurrentTime(seconds);
+          lastScrubPosition = undefined;
+          lastScrubTime = -Infinity;
+        },
+        options,
+      );
+      seek.addEventListener(
+        "input",
+        () => {
+          const seconds = seek.valueAsNumber;
+          setTime(seconds);
+          const now = performance.now();
+          // Drag events can arrive faster than the embedded player can seek.
+          if (now - lastScrubTime < 80) return;
+          player?.setCurrentTime(seconds);
+          lastScrubTime = now;
+          lastScrubPosition = seconds;
+        },
+        options,
+      );
+
+      try {
+        const api = await loadPlayerApi();
+        if (signal.aborted) return;
+        const url = new URL(src);
+        url.searchParams.set("instance", crypto.randomUUID());
+        bunnyFrame.src = url.href;
+        const activePlayer = new api.Player(bunnyFrame);
+        player = activePlayer;
+        activePlayer.on("ready", () => {
+          window.clearTimeout(timeout);
+          error.hidden = true;
+          play.disabled = false;
+          activePlayer.getDuration(setDuration);
+        });
+        activePlayer.on("play", () => {
+          error.hidden = true;
+          setPlaying(true);
+        });
+        activePlayer.on("pause", () => setPlaying(false));
+        activePlayer.on("ended", () => setPlaying(false));
+        activePlayer.on("timeupdate", ({ seconds, duration }) => {
+          if (seek.matches(":active")) return;
+          setDuration(duration);
+          if (Number.isFinite(seconds)) setTime(seconds);
+        });
+        activePlayer.on("error", () => {
+          error.hidden = false;
+        });
+      } catch {
+        window.clearTimeout(timeout);
+        if (!signal.aborted) error.hidden = false;
+      }
+    }
+
+    function openLightbox(
+      item: HTMLButtonElement | HTMLImageElement | HTMLVideoElement,
+    ) {
+      if (lightbox.open) return;
       lastFocusedMedia = item;
+      const bunnySrc = item.dataset.bunnyLightbox;
       const figure = item.closest("figure");
       const figcaption = figure?.querySelector("figcaption");
       const caption =
         figcaption?.textContent?.trim() ||
         item.getAttribute("alt") ||
         item.dataset.lightboxDescription ||
+        item.dataset.videoTitle ||
         "";
 
-      if (item instanceof HTMLVideoElement) {
+      lightboxImage.classList.toggle(
+        "hidden",
+        Boolean(bunnySrc) || item instanceof HTMLVideoElement,
+      );
+      lightboxVideo.classList.toggle(
+        "hidden",
+        !(item instanceof HTMLVideoElement),
+      );
+      bunny.classList.toggle("hidden", !bunnySrc);
+
+      if (bunnySrc) {
+        item.dispatchEvent(new Event("lightbox:open"));
+        bunnyFrame.title = item.dataset.videoTitle ?? "";
+        bunny.style.setProperty(
+          "--video-aspect-ratio",
+          item.dataset.videoAspectRatio ?? "16 / 9",
+        );
+        void openBunny(bunnySrc);
+      } else if (item instanceof HTMLVideoElement) {
         sourceVideo = item;
         sourceVideoWasPlaying = !item.paused;
         item.pause();
 
-        lightboxImage.classList.add("hidden");
-        lightboxVideo.classList.remove("hidden");
         lightboxVideo.src = item.currentSrc || item.src;
         lightboxVideo.poster = item.poster;
         lightboxVideo.currentTime = item.currentTime;
-      } else {
-        lightboxVideo.classList.add("hidden");
-        lightboxImage.classList.remove("hidden");
+      } else if (item instanceof HTMLImageElement) {
         lightboxImage.src = item.currentSrc || item.src;
         lightboxImage.alt = item.alt || "";
       }
@@ -160,11 +542,13 @@ const { selector = ".prose img, .prose video" } = Astro.props;
       lightboxCaption.textContent = caption;
       lightboxCaption.style.display = caption ? "" : "none";
 
-      lightbox.classList.remove("hidden");
-      lightbox.classList.add("flex");
-      isOpen = true;
+      lightbox.showModal();
+      previousOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
-      lightbox.focus();
+      closeBtn.focus();
+      document.addEventListener("astro:before-swap", closeLightbox, {
+        once: true,
+      });
 
       if (item instanceof HTMLVideoElement) {
         lightboxVideo.play().catch(() => {});
@@ -172,7 +556,8 @@ const { selector = ".prose img, .prose video" } = Astro.props;
     }
 
     function closeLightbox() {
-      if (!isOpen) return;
+      if (!lightbox.open) return;
+      document.removeEventListener("astro:before-swap", closeLightbox);
 
       if (sourceVideo) {
         sourceVideo.currentTime = lightboxVideo.currentTime;
@@ -183,14 +568,16 @@ const { selector = ".prose img, .prose video" } = Astro.props;
       lightboxVideo.removeAttribute("src");
       lightboxVideo.load();
       lightboxImage.removeAttribute("src");
-      lightbox.classList.add("hidden");
-      lightbox.classList.remove("flex");
-      isOpen = false;
-      document.body.style.overflow = "";
+      cleanupBunny?.();
+      cleanupBunny = undefined;
+      lightbox.close();
+      document.body.style.overflow = previousOverflow;
       sourceVideo = null;
       sourceVideoWasPlaying = false;
       lastFocusedMedia?.setAttribute("data-lightbox-restored-focus", "true");
       lastFocusedMedia?.focus();
+      lastFocusedMedia?.dispatchEvent(new Event("lightbox:close"));
+      lastFocusedMedia = null;
     }
 
     // Wire up each qualifying media element (dataset flag guards against
@@ -212,6 +599,7 @@ const { selector = ".prose img, .prose video" } = Astro.props;
 
       item.addEventListener("click", () => openLightbox(item));
       item.addEventListener("keydown", (e) => {
+        if (!(e instanceof KeyboardEvent)) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openLightbox(item);
@@ -219,23 +607,29 @@ const { selector = ".prose img, .prose video" } = Astro.props;
       });
     });
 
-    if (globalListenersBound) return;
-    globalListenersBound = true;
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-bunny-lightbox]")
+      .forEach((button) => {
+        button.addEventListener("click", () => openLightbox(button));
+      });
 
     closeBtn?.addEventListener("click", closeLightbox);
 
     // Click anywhere outside the image/caption/close button closes it.
     lightbox.addEventListener("click", (e) => {
       const target = e.target;
+      if (!(target instanceof Node)) return;
       if (target === closeBtn || closeBtn?.contains(target)) return;
       if (target === lightboxImage) return;
       if (target === lightboxVideo) return;
+      if (bunny.contains(target)) return;
       if (infoPanel?.contains(target) || target === infoPanel) return;
       closeLightbox();
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (isOpen && e.key === "Escape") closeLightbox();
+    lightbox.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeLightbox();
     });
   }
 
