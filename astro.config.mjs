@@ -19,6 +19,7 @@ const sitemapLocales = Object.fromEntries(
 // https://astro.build/config
 export default defineConfig({
   site: "https://heckmann.app",
+  session: false,
   adapter: cloudflare({
     imageService: "compile",
   }),
