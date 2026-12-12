@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../public/v1";
 
 @theme {
   --font-sans: "Geist Sans", "sans-serif";
