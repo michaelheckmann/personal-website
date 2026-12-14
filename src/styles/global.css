@@ -52,17 +52,57 @@
     position: relative;
   }
 
-  a:is(:hover, :focus-visible) .manicule {
-    color: inherit;
+  @media (hover: hover) and (pointer: fine) {
+    .intro a:hover {
+      color: var(--color-gold-pale);
+    }
+
+    a:is(:hover, :focus-visible) .manicule {
+      color: inherit;
+    }
+
+    a:is(:hover, :focus-visible) .manicule::after {
+      content: "";
+      position: absolute;
+      left: calc(100% + 0.375rem);
+      bottom: -0.1875rem;
+      width: 2.375rem;
+      height: 2.375rem;
+      background: url("../assets/marginalia.svg") center / contain no-repeat;
+    }
   }
 
-  a:is(:hover, :focus-visible) .manicule::after {
-    content: "";
-    position: absolute;
-    left: calc(100% + 0.375rem);
-    bottom: -0.1875rem;
-    width: 2.375rem;
-    height: 2.375rem;
-    background: url("../assets/marginalia.svg") center / contain no-repeat;
+  .intro a,
+  .manicule {
+    /* The sprite has three 1.6em rows, aligned to the bottom of the link. */
+    --ink-position: -3.2em;
+    --ink-stroke: url("../assets/ink-underline.svg") left 0 bottom
+      var(--ink-position) / 100% 4.8em no-repeat;
+  }
+
+  .intro a + a,
+  li:nth-child(even) .manicule,
+  nav a:nth-of-type(even) .manicule {
+    --ink-position: -1.6em;
+  }
+
+  li:nth-child(3n) .manicule,
+  nav a:nth-of-type(3n) .manicule {
+    --ink-position: 0em;
+  }
+
+  .intro a {
+    text-decoration: none;
+    padding-bottom: 0.18em;
+    background: var(--ink-stroke);
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .manicule {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      padding-bottom: 0.18em;
+      background: var(--ink-stroke);
+    }
   }
 }

@@ -7,10 +7,10 @@ const t = getTranslation("home");
 ---
 
 <header
-  class="gap-hero py-hero mx-auto flex h-[calc(100svh-6rem)] min-h-min max-w-6xl flex-col items-center justify-center lg:h-auto lg:min-h-[calc(100svh-6rem)] lg:flex-row-reverse lg:gap-10 lg:px-8"
+  class="gap-hero py-hero mx-auto flex h-[calc(100svh+3rem)] min-h-min max-w-6xl flex-col items-center justify-end max-md:pt-[10svh] md:h-auto md:min-h-[min(42rem,100svh-6rem)] md:flex-row-reverse md:justify-center md:gap-0 md:max-lg:overflow-x-clip md:max-lg:pl-[5vw] lg:min-h-[calc(100svh-6rem)] lg:gap-10 lg:px-8"
 >
   <Wreath />
-  <div class="w-full max-w-xl px-6 lg:w-[48%] lg:shrink-0 lg:px-0">
+  <div class="w-full max-w-xl px-6 md:w-[51vw] md:shrink-0 md:px-0 lg:w-[48%]">
     <svg aria-hidden="true" class="absolute size-0">
       <filter id="printed-ink" color-interpolation-filters="sRGB">
         <feTurbulence
@@ -49,7 +49,7 @@ const t = getTranslation("home");
       Michael Heckmann
     </h1>
     <div
-      class="text-parchment [&_a]:text-gold-light [&_a:hover]:text-gold-pale max-w-[50ch] space-y-3 text-lg leading-snug text-pretty md:space-y-4 md:text-[1.3125rem] md:leading-normal [&_a]:underline [&_a]:underline-offset-[0.2em]"
+      class="intro text-parchment [&_a]:text-gold-light max-w-[50ch] space-y-3 text-lg leading-snug text-pretty md:space-y-4 md:text-xl md:leading-normal lg:text-[1.3125rem]"
     >
       <p>{t.description()}</p>
       <p

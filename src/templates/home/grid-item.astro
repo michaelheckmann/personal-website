@@ -65,7 +65,7 @@ const external = href.startsWith("https:");
       building && index === 1 && (
         <Sprite
           name="serpent"
-          class="absolute -top-12 -left-6 w-22 scale-x-72"
+          class="absolute -top-12 -left-6 w-22 scale-x-65 scale-y-90"
         />
       )
     }
@@ -77,9 +77,9 @@ const external = href.startsWith("https:");
     class="block rounded-sm outline-offset-4"
   >
     <h3
-      class="manicule font-display text-ivory w-fit max-w-[calc(100%-2.75rem)] text-2xl"
+      class="font-display w-fit text-xl md:text-2xl pointer-fine:max-w-[calc(100%-2.75rem)]"
     >
-      {title}
+      <span class="manicule text-ivory">{title}</span>
     </h3>
     <p class="text-parchment mt-1 text-[1.1875rem] leading-6 text-pretty">
       {description}
