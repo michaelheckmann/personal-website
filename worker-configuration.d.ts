@@ -4,8 +4,6 @@
 declare namespace Cloudflare {
 	interface Env {
 		ASSETS: Fetcher;
-		OPENAI_API_KEY: string;
-		KREA_WEB_COOKIE: string;
 	}
 }
 interface Env extends Cloudflare.Env {}

@@ -18,7 +18,6 @@ const de = {
       title: "Entwicklung",
       github: "Open-Source-Projekte und Experimente.",
       blog: "Artikel über Technologie und Design.",
-      gallery: "KI-generierte Bilder und visuelle Experimente.",
     },
     projects: {
       title: "Projekte",
@@ -36,12 +35,6 @@ const de = {
       letterboxd: "Filmtagebuch und Rezensionen.",
       email: "Direkte Anfragen und Zusammenarbeit.",
     },
-  },
-  gallery: {
-    metaTitle: "Galerie | Michael Heckmann",
-    metaDescription:
-      "Eine Sammlung von KI-generierten Bildern und visuellen Experimenten.",
-    title: "Galerie",
   },
   blog: {
     metaTitle: "Blog | Michael Heckmann",
