@@ -17,6 +17,7 @@ const de = {
     building: {
       title: "Entwicklung",
       github: "Open-Source-Projekte und Experimente.",
+      writing: "Texte",
       blog: "Artikel über Technologie und Design.",
     },
     projects: {
@@ -30,10 +31,7 @@ const de = {
     },
     connect: {
       title: "Kontakt",
-      linkedIn: "Berufliches Netzwerk und Lebenslauf.",
-      twitter: "Gedanken, Ideen und Updates.",
-      letterboxd: "Filmtagebuch und Rezensionen.",
-      email: "Direkte Anfragen und Zusammenarbeit.",
+      email: "E-Mail",
     },
   },
   blog: {
@@ -63,8 +61,8 @@ const de = {
     colorSwatches: {
       orange: "Orange",
       lilac: "Flieder",
-      defaultLabel: "{0:string} · Standard",
-      p3Label: "{0:string} · Display P3",
+      defaultLabel: "{0} · Standard",
+      p3Label: "{0} · Display P3",
       caption:
         "Auf Bildschirmen mit Standardfarbraum zeigen die Display-P3-Farbfelder die Standardfarben.",
     },

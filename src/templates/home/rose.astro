@@ -1,0 +1,55 @@
+---
+import Sprite from "@/components/sprite.astro";
+
+interface Props {
+  eye?: boolean;
+}
+const { eye = false } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class={eye ? "absolute inset-0" : "absolute -top-3 left-2 size-6"}
+>
+  {
+    eye && (
+      <svg class="absolute size-0">
+        <filter id="vermilion" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values="
+          0.1 0 0 0 0.90
+          0.84 0 0 0 -0.02
+          0.25 0 0 0 0.07
+          0 0 0 1 0"
+          />
+        </filter>
+      </svg>
+    )
+  }
+  <Sprite
+    name="rose-open"
+    class="absolute inset-0 w-full filter-[url(#vermilion)]"
+  />
+  {
+    eye && (
+      <span class="eye bg-midnight absolute inset-0">
+        <Sprite name="eye-open" class="absolute inset-0 w-full" />
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .eye {
+    clip-path: polygon(
+      15% 50%,
+      31% 39%,
+      48% 33%,
+      64% 36%,
+      85% 50%,
+      67% 62%,
+      50% 67%,
+      32% 63%
+    );
+  }
+</style>

@@ -17,6 +17,7 @@ const en = {
     building: {
       title: "Building",
       github: "Open source work and experiments.",
+      writing: "Writing",
       blog: "Articles on technology and design.",
     },
     projects: {
@@ -28,10 +29,7 @@ const en = {
     },
     connect: {
       title: "Connect",
-      linkedIn: "Professional network and resume.",
-      twitter: "Thoughts, ideas, and updates.",
-      letterboxd: "Movie diary and reviews.",
-      email: "Direct inquiries and collaborations.",
+      email: "Email",
     },
   },
   blog: {

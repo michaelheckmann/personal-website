@@ -1,6 +1,5 @@
 ---
-import geistSans400 from "@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2";
-import inconsolata400 from "@fontsource/inconsolata/files/inconsolata-latin-400-normal.woff2";
+import { Font } from "astro:assets";
 
 import { ensureTrailingSlash } from "@/lib/routing";
 import type { Locales } from "@/i18n/i18n-types";
@@ -22,7 +21,7 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const siteThemeColor = "#18181b";
+const siteThemeColor = "#050710";
 
 const { lang, title, description, blogPost, isIndex } = Astro.props;
 const image = Astro.props.image ?? "/og-image.jpg";
@@ -83,21 +82,9 @@ const isBlogPost = !!blogPost;
   ))
 }
 
-<!-- Preload Fonts -->
-<link
-  rel="preload"
-  as="font"
-  type="font/woff2"
-  href={geistSans400}
-  crossorigin="anonymous"
-/>
-<link
-  rel="preload"
-  as="font"
-  type="font/woff2"
-  href={inconsolata400}
-  crossorigin="anonymous"
-/>
+<Font cssVariable="--crimson-pro" preload={[{ style: "normal" }]} />
+<Font cssVariable="--im-fell" preload={isIndex} />
+<Font cssVariable="--xenon" />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

@@ -3,6 +3,9 @@ import type { SiteConfig } from "@/lib/types";
 import Layout from "@/components/layout/layout.astro";
 import { locales } from "@/i18n/i18n-util";
 import { ensureLang, getTranslation, setLanguage } from "@/i18n/translation";
+import Connect from "@/templates/home/connect.astro";
+import Grid from "@/templates/home/grid.astro";
+import Hero from "@/templates/home/hero.astro";
 
 const lang = ensureLang(Astro.params.lang);
 setLanguage(lang);
@@ -20,4 +23,8 @@ const config: SiteConfig = {
 };
 ---
 
-<Layout {...config} />
+<Layout {...config}>
+  <Hero />
+  <Grid />
+  <Connect />
+</Layout>

@@ -1,6 +1,6 @@
 // @ts-check
 import expressiveCode from "astro-expressive-code";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
@@ -20,6 +20,73 @@ const sitemapLocales = Object.fromEntries(
 export default defineConfig({
   site: "https://heckmann.app",
   session: false,
+  fonts: [
+    {
+      name: "Crimson Pro",
+      cssVariable: "--crimson-pro",
+      provider: fontProviders.local(),
+      fallbacks: ["Georgia", "serif"],
+      options: {
+        variants: [
+          {
+            src: [
+              "@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-normal.woff2",
+            ],
+            weight: "200 900",
+            style: "normal",
+          },
+          {
+            src: [
+              "@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-italic.woff2",
+            ],
+            weight: "200 900",
+            style: "italic",
+          },
+        ],
+      },
+    },
+    {
+      name: "IM Fell English",
+      cssVariable: "--im-fell",
+      provider: fontProviders.local(),
+      fallbacks: ["Georgia", "serif"],
+      options: {
+        variants: [
+          {
+            src: [
+              "@fontsource/im-fell-english/files/im-fell-english-latin-400-normal.woff2",
+            ],
+          },
+          {
+            src: [
+              "@fontsource/im-fell-english/files/im-fell-english-latin-400-italic.woff2",
+            ],
+            style: "italic",
+          },
+        ],
+      },
+    },
+    {
+      name: "Monaspace Xenon",
+      cssVariable: "--xenon",
+      provider: fontProviders.local(),
+      fallbacks: ["monospace"],
+      options: {
+        variants: [
+          {
+            src: [
+              "@fontsource/monaspace-xenon/files/monaspace-xenon-latin-400-normal.woff2",
+            ],
+          },
+          {
+            src: [
+              "@fontsource/monaspace-xenon/files/monaspace-xenon-latin-400-italic.woff2",
+            ],
+          },
+        ],
+      },
+    },
+  ],
   adapter: cloudflare({
     imageService: "compile",
   }),
@@ -50,6 +117,7 @@ export default defineConfig({
       themes: [shikiTheme],
       plugins: [addClassnamesPlugin()],
       styleOverrides: {
+        codeFontFamily: "var(--xenon)",
         frames: {
           terminalBackground: "#18181b", // zinc-900
           terminalTitlebarBackground: "#27272a", // zinc-800

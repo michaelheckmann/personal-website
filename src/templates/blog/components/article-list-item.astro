@@ -12,10 +12,9 @@ interface Props {
   colors: string[];
   pubDate: Date;
   href: string;
-  tags: string[];
 }
 
-const { title, description, cover, coverAlt, pubDate, colors, href, tags } =
+const { title, description, cover, coverAlt, pubDate, colors, href } =
   Astro.props;
 const locale = $lang.get();
 ---
@@ -48,7 +47,7 @@ const locale = $lang.get();
         />
       </div>
       <div class="mx-auto max-w-2xl space-y-4">
-        <p class="font-mono tracking-wider">
+        <p class="tracking-wider italic">
           {
             pubDate.toLocaleDateString(locale, {
               day: "numeric",

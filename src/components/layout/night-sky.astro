@@ -20,37 +20,119 @@ const stars = [
 
 <div
   aria-hidden="true"
-  class="sky pointer-events-none fixed inset-0 overflow-hidden"
+  class="sky pointer-events-none absolute inset-0 overflow-hidden"
 >
-  <canvas class="absolute size-full"></canvas>
-  {
-    stars.map(([name, x, y, size, angle]) => (
-      <Sprite
-        name={name}
-        class="absolute"
-        style={{
-          left: `${x}%`,
-          top: `${y}%`,
-          width: `clamp(${size * 0.65}px, ${size / 8}vw, ${size}px)`,
-          transform: `translate(-50%, -50%) rotate(${angle}deg)`,
-        }}
-      />
-    ))
-  }
+  <div class="constellations absolute inset-0">
+    <div class="band relative h-lvh">
+      {
+        stars.map(([name, x, y, size, angle], index) => (
+          <Sprite
+            name={name}
+            class="star absolute"
+            style={{
+              "--twinkle": `${5 + (size % 5)}s`,
+              "--drift": `${16 + (size % 9)}s`,
+              "--delay": `${-index * 2.3}s`,
+              left: `${x}%`,
+              top: `${y}%`,
+              width: `clamp(${size * 0.65}px, ${size / 8}vw, ${size}px)`,
+              transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+            }}
+          />
+        ))
+      }
+    </div>
+  </div>
 </div>
 
 <style>
   .sky {
     background:
-      radial-gradient(ellipse at 18% 22%, #1b2e523d, transparent 46%),
-      radial-gradient(ellipse at 88% 85%, #24264c38, transparent 50%), #050710;
+      var(--texture, none) top / 100% 100lvh repeat-y,
+      radial-gradient(
+        ellipse at 18% 22%,
+        var(--color-sky-blue),
+        transparent 46%
+      ),
+      radial-gradient(
+        ellipse at 88% 85%,
+        var(--color-sky-violet),
+        transparent 50%
+      ),
+      var(--color-midnight);
+  }
+
+  .band:nth-child(even) {
+    transform: scaleX(-1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .constellations {
+        animation: parallax linear both;
+        animation-timeline: scroll(root);
+      }
+
+      @keyframes parallax {
+        to {
+          /* Lag by 2% of the scrollable distance. */
+          translate: 0 calc(2% - 2lvh);
+        }
+      }
+    }
+
+    .sky :global(.star) {
+      animation:
+        twinkle var(--twinkle) ease-in-out var(--delay) infinite,
+        drift var(--drift) ease-in-out var(--delay) infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0%,
+      65%,
+      100% {
+        opacity: 0.7;
+        scale: 1;
+      }
+      82% {
+        opacity: 1;
+        scale: 1.09;
+      }
+    }
+
+    @keyframes drift {
+      from {
+        translate: -1px 2px;
+      }
+      to {
+        translate: 1px -2px;
+      }
+    }
   }
 </style>
 
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>(".sky canvas");
-  const ctx = canvas?.getContext("2d");
-  if (canvas && ctx) {
+  import { seededRandom } from "@/lib/random";
+
+  const sky = document.querySelector<HTMLElement>(".sky");
+  const layer = sky?.querySelector(".constellations");
+  const band = layer?.firstElementChild;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (sky && layer && band && ctx) {
+    // Reuse one viewport of texture even on long articles.
+    const rows = new ResizeObserver(() => {
+      const height = band.getBoundingClientRect().height;
+      if (!height) return;
+      const count = Math.max(1, Math.ceil(sky.clientHeight / height));
+      while (layer.childElementCount < count)
+        layer.appendChild(band.cloneNode(true));
+      while (layer.childElementCount > count) layer.lastElementChild?.remove();
+    });
+    rows.observe(sky);
+    rows.observe(band);
+
+    const colors = getComputedStyle(sky);
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       const scale = Math.min(window.devicePixelRatio, 2);
@@ -59,10 +141,8 @@ const stars = [
       ctx.scale(scale, scale);
 
       // Seed the paper fibres and pinpricks so the sky stays put on reload.
-      let seed = 442;
-      const random = () =>
-        (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;
-      ctx.strokeStyle = "#dfc697";
+      const random = seededRandom(442);
+      ctx.strokeStyle = colors.getPropertyValue("--color-fibre");
       for (let i = 0; i < (width * height) / 46; i++) {
         const x = random() * width;
         const y = random() * height;
@@ -74,7 +154,7 @@ const stars = [
         ctx.stroke();
       }
 
-      ctx.fillStyle = "#ffdda1";
+      ctx.fillStyle = colors.getPropertyValue("--color-starlight");
       for (let i = 0; i < (width * height) / 3900; i++) {
         const x = random();
         const y = random();
@@ -90,7 +170,8 @@ const stars = [
         );
         ctx.fill();
       }
+      sky.style.setProperty("--texture", `url("${canvas.toDataURL()}")`);
     });
-    observer.observe(canvas);
+    observer.observe(band);
   }
 </script>

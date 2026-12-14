@@ -1,102 +1,93 @@
 ---
 import { getLocalHref } from "@/lib/routing";
-import Section from "@/components/section.astro";
+import Sprite from "@/components/sprite.astro";
 import { getTranslation } from "@/i18n/translation";
 
 import GridItem from "./grid-item.astro";
+import Rose from "./rose.astro";
 
 const t = getTranslation("home");
+const columns = [
+  {
+    title: t.building.title(),
+    building: true,
+    items: [
+      {
+        title: "GitHub",
+        description: t.building.github(),
+        href: "https://github.com/michaelheckmann",
+      },
+      {
+        title: t.building.writing(),
+        href: getLocalHref("/blog"),
+        description: t.building.blog(),
+      },
+    ],
+  },
+  {
+    title: t.projects.title(),
+    building: false,
+    items: [
+      {
+        title: "Memory Machine",
+        description: t.projects.memoryMachine(),
+        href: "https://memorymachine.app/",
+      },
+      {
+        title: "Stanford Study Platform",
+        description: t.projects.stanford(),
+        href: "https://github.com/StanfordSpezi/spezi-web-study-platform",
+      },
+      {
+        title: "Amay Health",
+        description: t.projects.amay(),
+        href: "https://www.amayhealth.com/en/",
+      },
+      {
+        title: "Qart",
+        description: t.projects.qart(),
+        href: "https://www.qart.shop/",
+      },
+    ],
+  },
+];
 ---
 
-<Section _title="grid">
-  <div class="grid gap-16 md:grid-cols-3">
-    <!-- Building -->
-    <div class="space-y-4">
-      <h2 class="text-xs tracking-widest text-zinc-400 uppercase">
-        {t.building.title()}
-      </h2>
-      <div class="space-y-8">
-        <GridItem
-          title="Github"
-          description={t.building.github()}
-          href="https://github.com/michaelheckmann"
-          class={`after:content-['Github']`}
-        />
-        <GridItem
-          title="Blog"
-          description={t.building.blog()}
-          href={getLocalHref("/blog")}
-          openInNewTab={false}
-          class={`after:content-['Blog']`}
-        />
-      </div>
-    </div>
-
-    <!-- Projects -->
-    <div class="space-y-4">
-      <h2 class="text-xs tracking-widest text-zinc-400 uppercase">
-        {t.projects.title()}
-      </h2>
-      <div class="space-y-8">
-        <GridItem
-          title="Memory Machine"
-          description={t.projects.memoryMachine()}
-          href="https://memorymachine.app/"
-          class="after:content-['Memory_Machine']"
-        />
-        <GridItem
-          title="Stanford Study Platform"
-          description={t.projects.stanford()}
-          href="https://github.com/StanfordSpezi/spezi-web-study-platform"
-          class="after:content-['Stanford_Study_Platform']"
-        />
-        <GridItem
-          title="Amay Health"
-          description={t.projects.amay()}
-          href="https://www.amayhealth.com/en/"
-          class="after:content-['Amay_Health']"
-        />
-        <GridItem
-          title="Qart"
-          description={t.projects.qart()}
-          href="https://www.qart.shop/"
-          class="after:content-['Qart']"
-        />
-      </div>
-    </div>
-
-    <!-- Connect -->
-    <div class="space-y-4">
-      <h2 class="text-xs tracking-widest text-zinc-400 uppercase">
-        {t.connect.title()}
-      </h2>
-      <div class="space-y-8">
-        <GridItem
-          title="Email"
-          description={t.connect.email()}
-          href="mailto:hello@heckmann.app"
-          openInNewTab={false}
-          class="after:content-['Email']"
-        />
-        <GridItem
-          title="LinkedIn"
-          description={t.connect.linkedIn()}
-          href="https://linkedin.com/in/heckmannmichael"
-          class="after:content-['LinkedIn']"
-        />
-        <GridItem
-          title="Twitter"
-          description={t.connect.twitter()}
-          href="https://x.com/mt_heckmann"
-          class="after:content-['Twitter']"
-        />
-        <GridItem
-          title="Letterboxd"
-          description={t.connect.letterboxd()}
-          href="https://letterboxd.com/michaelheckmann"
-          class="after:content-['Letterboxd']"
-        />
-      </div>
-    </div>
-  </div></Section
+<div
+  class="mx-auto grid max-w-240 items-start gap-16 px-6 pt-10 pb-32 md:grid-cols-2 lg:gap-28 lg:px-8"
 >
+  {
+    columns.map(({ title, building, items }) => (
+      <section
+        class:list={[
+          "relative pl-14 lg:pl-16",
+          building ? "text-coral" : "text-sun",
+        ]}
+      >
+        <h2 class="font-display mb-6 text-3xl italic">
+          <span aria-hidden="true" class="absolute top-0 left-0 size-10">
+            <Sprite
+              name="leaf-straight"
+              class="absolute top-8 left-3.75 w-6 -rotate-36"
+            />
+            <Sprite
+              name="leaf-straight"
+              class="absolute top-11.75 left-1 w-6 rotate-62"
+            />
+            {building ? (
+              <Rose eye />
+            ) : (
+              <Sprite name="sun" class="absolute -inset-1 w-12" />
+            )}
+          </span>
+          {title}
+        </h2>
+        <ul>
+          {items.map((item, index) => (
+            <GridItem {...item} building={building} index={index} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

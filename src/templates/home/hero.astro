@@ -1,32 +1,56 @@
 ---
-import { Image } from "astro:assets";
-
-import { getResponsiveImageProps } from "@/lib/utils";
-import Section from "@/components/section.astro";
-import michael from "@/assets/michael.jpg";
 import { getTranslation } from "@/i18n/translation";
+
+import Wreath from "./wreath.astro";
 
 const t = getTranslation("home");
 ---
 
-<Section _title="hero">
-  <header class="space-y-8">
-    <Image
-      src={michael}
-      alt="Michael"
-      class="size-24 rounded-full inset-shadow-sm"
-      style={{
-        backgroundColor: "hsla(50,9%,87%,1)",
-        backgroundImage: `
-          radial-gradient(at 1% 28%, #ECDBBE 0px, transparent 70%),
-          radial-gradient(at 95% 31%, hsla(50,9%,87%,1) 0px, transparent 70%),
-          radial-gradient(at 54% 70%, hsla(195,33%,58%,1) 0px, transparent 100%);
-      `,
-      }}
-      {...getResponsiveImageProps(michael)}
-    />
-    <h1 class="text-lg text-zinc-100">Michael Heckmann</h1>
-    <div class="space-y-4">
+<header
+  class="gap-hero py-hero mx-auto flex h-[calc(100svh-6rem)] min-h-min max-w-6xl flex-col items-center justify-center lg:h-auto lg:min-h-[calc(100svh-6rem)] lg:flex-row-reverse lg:gap-10 lg:px-8"
+>
+  <Wreath />
+  <div class="w-full max-w-xl px-6 lg:w-[48%] lg:shrink-0 lg:px-0">
+    <svg aria-hidden="true" class="absolute size-0">
+      <filter id="printed-ink" color-interpolation-filters="sRGB">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency=".48"
+          numOctaves="2"
+          seed="42"
+          result="fibres"></feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="fibres"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          scale=".3"
+          result="impression"></feDisplacementMap>
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.065"
+          numOctaves="2"
+          seed="7"></feTurbulence>
+        <feComponentTransfer result="pressure">
+          <feFuncA type="linear" slope="1" intercept=".5"></feFuncA>
+        </feComponentTransfer>
+        <feComposite in="impression" in2="pressure" operator="in" result="ink"
+        ></feComposite>
+        <feFlood flood-color="var(--color-gold-shadow)" flood-opacity=".8"
+        ></feFlood>
+        <feComposite in2="ink" operator="in"></feComposite>
+        <feOffset result="offset" dx=".5" dy=".38"></feOffset>
+        <feComposite in="ink" operator="over" in2="offset"></feComposite>
+      </filter>
+    </svg>
+    <h1
+      class="font-display text-gold mb-3 text-2xl leading-tight filter-[url(#printed-ink)] [-webkit-text-stroke-width:0.2px] md:mb-4"
+    >
+      Michael Heckmann
+    </h1>
+    <div
+      class="text-parchment [&_a]:text-gold-light [&_a:hover]:text-gold-pale max-w-[50ch] space-y-3 text-lg leading-snug text-pretty md:space-y-4 md:text-[1.3125rem] md:leading-normal [&_a]:underline [&_a]:underline-offset-[0.2em]"
+    >
       <p>{t.description()}</p>
       <p
         set:html={t.work(
@@ -34,26 +58,10 @@ const t = getTranslation("home");
             href: "https://www.personio.com",
             openInTab: true,
             text: "Personio",
-            class: [
-              "[--underline-color:var(--color-zinc-500)]",
-              "styled-underline hover:text-zinc-100 transition-colors duration-300",
-              "after:content-['Personio'] after:-bottom-px after:bg-zinc-600",
-              "outline-none focus-visible:ring-1 ring-zinc-200 rounded-sm focus-visible:ring-offset-4 ring-offset-zinc-950 focus-visible:text-zinc-200",
-            ],
           },
-          {
-            href: "https://www.celonis.com",
-            openInTab: true,
-            text: "Celonis",
-            class: [
-              "[--underline-color:var(--color-zinc-500)]",
-              "styled-underline hover:text-zinc-100 transition-colors duration-300",
-              "after:content-['Celonis'] after:-bottom-px after:bg-zinc-600",
-              "outline-none focus-visible:ring-1 ring-zinc-200 rounded-sm focus-visible:ring-offset-4 ring-offset-zinc-950 focus-visible:text-zinc-200",
-            ],
-          },
+          { href: "https://www.celonis.com", openInTab: true, text: "Celonis" },
         )}
       />
     </div>
-  </header>
-</Section>
+  </div>
+</header>

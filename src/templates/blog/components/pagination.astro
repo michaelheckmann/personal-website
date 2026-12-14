@@ -16,7 +16,7 @@ const t = getTranslation("blog");
 
 const baseButtonStyles = cn(
   "flex items-center gap-1 rounded px-3 py-2",
-  "font-mono text-sm text-zinc-500",
+  "font-medium text-sm text-zinc-500",
   "transition-colors duration-300",
   "ring-zinc-200 outline-none focus-visible:ring-1",
   "scroll-mb-[25vh]",
@@ -72,7 +72,7 @@ const showPagination = lastPage > 1;
       </a>
 
       {/* Page Indicator */}
-      <span class="px-3 py-2 font-mono text-sm text-zinc-400">
+      <span class="px-3 py-2 font-medium text-sm text-zinc-400">
         {currentPage} / {lastPage}
       </span>
 

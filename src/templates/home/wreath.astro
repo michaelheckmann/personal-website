@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+
+import Sprite from "@/components/sprite.astro";
+import michael from "@/assets/michael.webp";
+
+import { composeWreath } from "./wreath";
+
+const { stems, sprites } = composeWreath();
+---
+
+<figure
+  class="max-w-wreath relative aspect-square max-h-[min(96vw,var(--spacing-wreath))] min-h-40 flex-1 lg:min-w-0 lg:flex-[0_1_max(300px,calc(100svh-8rem))]"
+>
+  <svg
+    aria-hidden="true"
+    class="absolute inset-0 size-full"
+    viewBox="0 0 400 400"
+  >
+    {
+      stems.map((d) => (
+        <path d={d} fill="none" class="stroke-sage" stroke-width="1.5" />
+      ))
+    }
+  </svg>
+  <div class="absolute top-[28%] left-[28%] aspect-square w-[44%]">
+    <Sprite name="halo" class="absolute inset-0 size-full" />
+    <div class="portrait-mask absolute inset-0">
+      <Image
+        src={michael}
+        alt="Michael Heckmann"
+        width={384}
+        height={384}
+        loading="eager"
+        class="absolute top-[11.36%] left-1/8 w-3/4"
+      />
+    </div>
+  </div>
+  <div aria-hidden="true">
+    {
+      sprites.map(({ name, style }) => (
+        <Sprite name={name} class="absolute" style={style} />
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  /* The gold disc's alpha, in the same 512 × 512 cell as the halo. */
+  .portrait-mask {
+    mask: url("../../assets/halo-mask.webp?inline") center / contain no-repeat;
+  }
+</style>

@@ -1,38 +1,88 @@
 ---
+import Sprite from "@/components/sprite.astro";
+
+import Rose from "./rose.astro";
+
 interface Props {
   title: string;
   description: string;
   href: string;
-  openInNewTab?: boolean;
-  class: string;
+  building: boolean;
+  index: number;
 }
-
-const {
-  title,
-  description,
-  href,
-  openInNewTab = true,
-  class: className,
-}: Props = Astro.props;
+const { title, description, href, building, index } = Astro.props;
+const external = href.startsWith("https:");
 ---
 
-<div>
+<li class="group relative pb-6 last:pb-0">
+  <span
+    aria-hidden="true"
+    class="absolute top-4 -left-14 h-full w-10 group-last:h-7.5 lg:-left-16"
+  >
+    <span
+      class="border-vine absolute bottom-full left-4 hidden h-11 w-2.25 rotate-9 rounded-full border-l-[1.5px] group-first:block"
+    ></span>
+    <svg
+      viewBox="0 0 40 84"
+      preserveAspectRatio="none"
+      class="absolute size-full"
+    >
+      <path
+        d="M20 0 C12 25 36 42 20 84"
+        fill="none"
+        class="stroke-vine"
+        stroke-width="1.5"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <Sprite
+      name="leaf-straight"
+      class="absolute top-[6%] left-0.5 w-7 rotate-60 group-last:hidden"
+    />
+    <Sprite
+      name="leaf-straight"
+      class="absolute top-[24%] left-3.75 w-8 -rotate-28 group-last:hidden"
+    />
+    <Sprite
+      name="leaf-straight"
+      class="absolute top-[51%] left-1.75 w-7 rotate-63 group-last:hidden"
+    />
+    <Sprite
+      name="leaf-straight"
+      class="absolute top-[69%] left-3.75 w-8 -rotate-30 group-last:hidden"
+    />
+    {
+      building ? (
+        <Rose />
+      ) : (
+        <Sprite
+          name="star-squat"
+          class="absolute -top-4 left-1 w-8"
+          style={{ transform: `rotate(${index * 17}deg)` }}
+        />
+      )
+    }
+    {
+      building && index === 1 && (
+        <Sprite
+          name="serpent"
+          class="absolute -top-12 -left-6 w-22 scale-x-72"
+        />
+      )
+    }
+  </span>
   <a
     href={href}
-    target={openInNewTab ? "_blank" : "_self"}
-    class:list={[
-      "group block",
-      "rounded-sm ring-zinc-200 ring-offset-zinc-950 outline-none focus-visible:text-zinc-200 focus-visible:ring-1 focus-visible:ring-offset-4",
-    ]}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener" : undefined}
+    class="block rounded-sm outline-offset-4"
   >
     <h3
-      class:list={[
-        "styled-underline mb-2 text-zinc-300 transition-colors duration-300 group-hover:text-zinc-100",
-        className,
-      ]}
+      class="manicule font-display text-ivory w-fit max-w-[calc(100%-2.75rem)] text-2xl"
     >
       {title}
     </h3>
-    <p>{description}</p>
+    <p class="text-parchment mt-1 text-[1.1875rem] leading-6 text-pretty">
+      {description}
+    </p>
   </a>
-</div>
+</li>

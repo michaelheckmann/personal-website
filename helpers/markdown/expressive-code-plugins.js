@@ -4,21 +4,18 @@ import { definePlugin } from "astro-expressive-code";
 
 export const addClassnamesPlugin = () => {
   return definePlugin({
-    // The only required property is `name`
-    name: "Example that does nothing",
-    // Add more properties of `ExpressiveCodePlugin` to make your plugin
-    // actually do something (e.g. `baseStyles`, `hooks`, etc.)
+    name: "Code block classes",
     hooks: {
       postprocessRenderedBlock: ({ codeBlock, renderData }) => {
         const cnMeta = codeBlock.meta
           .split(" ")
           .filter((m) => m.startsWith("cn-"));
-        if (cnMeta.length > 0) {
-          renderData.blockAst.properties.className = [
-            ...(renderData.blockAst.properties.className || []),
-            ...cnMeta,
-          ];
-        }
+        if (!cnMeta.length) return;
+        const { properties } = renderData.blockAst;
+        const classes = properties.className;
+        properties.className = Array.isArray(classes)
+          ? [...classes, ...cnMeta]
+          : [classes, ...cnMeta].filter(Boolean).join(" ");
       },
     },
   });

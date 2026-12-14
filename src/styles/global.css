@@ -2,15 +2,37 @@
 @source not "../../public/v1";
 
 @theme {
-  --font-sans: "Geist Sans", "sans-serif";
-  --font-mono: "Inconsolata", "monospace";
+  --default-font-family: var(--crimson-pro);
+  --font-display: var(--im-fell);
+  --font-mono: var(--xenon);
+
+  --spacing-wreath: 36.5625rem;
+  --spacing-hero: clamp(0.25rem, 10svh - 4rem, 1rem);
+
+  --color-midnight: #050710;
+  --color-sky-blue: #1b2e523d;
+  --color-sky-violet: #24264c38;
+  --color-fibre: #dfc697;
+  --color-starlight: #ffdda1;
+  --color-parchment: #d9d5ca;
+  --color-ivory: #ffebcc;
+  --color-gold: #e5bf78;
+  --color-gold-light: #efd096;
+  --color-gold-pale: #fff1d2;
+  --color-gold-shadow: #a66529;
+  --color-coral: #ff8669;
+  --color-sun: #ffca62;
+  --color-vine: #829360;
+  --color-sage: #90a779;
+  --color-twine: #aa9273;
+  --color-vermilion: #e35442;
+  --color-ochre: #e3b550;
+  --color-cornflower: #679ef5;
+  --color-lavender: #a08df5;
+  --color-cream: #ffe2b3;
 }
 
 @layer base {
-  html {
-    font-feature-settings: "ss05";
-  }
-
   *::selection {
     color: var(--color-zinc-50);
     background-color: var(--color-zinc-600);
@@ -25,26 +47,22 @@
   }
 }
 
-.styled-underline {
-  position: relative;
-}
+@layer utilities {
+  .manicule {
+    position: relative;
+  }
 
-.styled-underline:after {
-  display: block;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--underline-color, var(--color-zinc-300));
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  color: transparent;
-  transition: background 0.3s ease;
-}
+  a:is(:hover, :focus-visible) .manicule {
+    color: inherit;
+  }
 
-a:hover .styled-underline:after {
-  background: var(--color-zinc-100);
-}
-
-a.styled-underline:hover:after {
-  background: var(--color-zinc-100);
+  a:is(:hover, :focus-visible) .manicule::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + 0.375rem);
+    bottom: -0.1875rem;
+    width: 2.375rem;
+    height: 2.375rem;
+    background: url("../assets/marginalia.svg") center / contain no-repeat;
+  }
 }

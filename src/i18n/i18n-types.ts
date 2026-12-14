@@ -60,6 +60,10 @@ type RootTranslation = {
        */
       github: string;
       /**
+       * W​r​i​t​i​n​g
+       */
+      writing: string;
+      /**
        * A​r​t​i​c​l​e​s​ ​o​n​ ​t​e​c​h​n​o​l​o​g​y​ ​a​n​d​ ​d​e​s​i​g​n​.
        */
       blog: string;
@@ -92,19 +96,7 @@ type RootTranslation = {
        */
       title: string;
       /**
-       * P​r​o​f​e​s​s​i​o​n​a​l​ ​n​e​t​w​o​r​k​ ​a​n​d​ ​r​e​s​u​m​e​.
-       */
-      linkedIn: string;
-      /**
-       * T​h​o​u​g​h​t​s​,​ ​i​d​e​a​s​,​ ​a​n​d​ ​u​p​d​a​t​e​s​.
-       */
-      twitter: string;
-      /**
-       * M​o​v​i​e​ ​d​i​a​r​y​ ​a​n​d​ ​r​e​v​i​e​w​s​.
-       */
-      letterboxd: string;
-      /**
-       * D​i​r​e​c​t​ ​i​n​q​u​i​r​i​e​s​ ​a​n​d​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​s​.
+       * E​m​a​i​l
        */
       email: string;
     };
@@ -259,6 +251,10 @@ export type TranslationFunctions = {
        */
       github: () => LocalizedString;
       /**
+       * Writing
+       */
+      writing: () => LocalizedString;
+      /**
        * Articles on technology and design.
        */
       blog: () => LocalizedString;
@@ -291,19 +287,7 @@ export type TranslationFunctions = {
        */
       title: () => LocalizedString;
       /**
-       * Professional network and resume.
-       */
-      linkedIn: () => LocalizedString;
-      /**
-       * Thoughts, ideas, and updates.
-       */
-      twitter: () => LocalizedString;
-      /**
-       * Movie diary and reviews.
-       */
-      letterboxd: () => LocalizedString;
-      /**
-       * Direct inquiries and collaborations.
+       * Email
        */
       email: () => LocalizedString;
     };

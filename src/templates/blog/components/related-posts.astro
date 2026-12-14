@@ -17,7 +17,7 @@ const t = getTranslation("blog");
 {
   posts.length > 0 && (
     <Section _title="related-posts" class="pb-32">
-      <h2 class="mb-8 font-mono text-sm text-zinc-500">{t.relatedPosts()}</h2>
+      <h2 class="mb-8 font-medium text-sm text-zinc-500">{t.relatedPosts()}</h2>
       <ul class="grid gap-8 sm:grid-cols-3 sm:gap-2 md:gap-4 lg:gap-8">
         {posts.map(({ id, data }) => (
           <li>

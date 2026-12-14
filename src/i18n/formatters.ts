@@ -9,11 +9,11 @@ type AtagParams = {
   class?: string | string[];
 };
 
-export const initFormatters: FormattersInitializer<Locales, Formatters> = (
-  locale: Locales,
-) => {
+export const initFormatters: FormattersInitializer<
+  Locales,
+  Formatters
+> = () => {
   const formatters: Formatters = {
-    // add your formatter functions here
     atag: (value) => {
       const params = value as AtagParams;
       const target = params.openInTab ? 'target="_blank"' : "";

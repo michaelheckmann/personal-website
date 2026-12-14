@@ -1,0 +1,187 @@
+---
+import Sprite from "@/components/sprite.astro";
+import { getTranslation } from "@/i18n/translation";
+
+const t = getTranslation("home.connect");
+const links = [
+  {
+    label: t.email(),
+    href: "mailto:hello@heckmann.app",
+    color: "text-vermilion",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/heckmannmichael",
+    ink: "gold",
+    color: "text-ochre",
+  },
+  {
+    label: "Twitter",
+    href: "https://x.com/mt_heckmann",
+    ink: "blue",
+    color: "text-cornflower",
+    accessory: "crown",
+  },
+  {
+    label: "Letterboxd",
+    href: "https://letterboxd.com/michaelheckmann",
+    ink: "violet",
+    color: "text-lavender",
+    accessory: "key",
+  },
+];
+---
+
+<nav class="mx-auto max-w-220 pb-36" aria-label={t.title()}>
+  <div
+    class="font-display relative grid grid-cols-2 gap-y-20 text-center text-2xl leading-tight min-[520px]:grid-cols-4"
+  >
+    <svg aria-hidden="true" class="absolute size-0">
+      <defs>
+        <!-- Shift the red ink while keeping the cream wing and feet. -->
+        <filter id="gold" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values="1 0 0 0 0  .68 .32 0 0 0  .1 -.1 1 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+        <filter id="blue" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values=".13 .87 0 0 0  .52 .48 0 0 0  1.25 -1.25 1 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+        <filter id="violet" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values=".53 .47 0 0 0  .4 .6 0 0 0  1.25 -1.25 1 0 0  0 0 0 1 0"
+          ></feColorMatrix>
+        </filter>
+      </defs>
+    </svg>
+    {
+      [1, 2].map((row) => (
+        <div
+          class:list={[
+            "pointer-events-none absolute inset-x-0 top-0 h-(--sag)",
+            row === 2 && "row-start-2 min-[520px]:hidden",
+          ]}
+          aria-hidden="true"
+        >
+          <svg
+            class="size-full overflow-visible"
+            viewBox="0 0 820 18"
+            preserveAspectRatio="none"
+          >
+            <filter id={`wobble-${row}`} y="-60%" height="220%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency=".27 .15"
+                numOctaves="3"
+                seed={row * 7}
+                result="noise"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale="3"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+            <path
+              d="M0 0 Q410 36 820 0"
+              fill="none"
+              class="stroke-twine"
+              stroke-width="1.8"
+              vector-effect="non-scaling-stroke"
+              filter={`url(#wobble-${row})`}
+            />
+          </svg>
+          <Sprite
+            name="star-squat"
+            class="absolute top-0 left-0 w-(--star) -translate-1/2"
+          />
+          <Sprite
+            name="star-squat"
+            class="absolute top-0 left-full w-(--star) -translate-1/2"
+          />
+        </div>
+      ))
+    }
+    {
+      links.map(({ label, href, color, ink, accessory }) => (
+        <a
+          href={href}
+          class:list={["relative pb-2", color]}
+          target={href.startsWith("https") ? "_blank" : undefined}
+          rel="noopener noreferrer"
+        >
+          <span class="bird absolute left-1/2 w-(--bird) -translate-x-1/2">
+            <Sprite
+              name="songbird"
+              class="block w-full"
+              style={ink ? { filter: `url(#${ink})` } : undefined}
+            />
+            {accessory &&
+              (accessory === "crown" ? (
+                <Sprite
+                  name="crown"
+                  class="absolute top-[-6%] left-[46.5%] w-[32%] -rotate-6"
+                />
+              ) : (
+                <Sprite
+                  name="key"
+                  class="absolute top-1/5 left-[65%] w-[33%]"
+                />
+              ))}
+          </span>
+          <span class="manicule text-cream">{label}</span>
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<style>
+  nav {
+    --star: clamp(24px, 4vw, 36px);
+    --bird: clamp(52px, 8vw, 68px);
+    --sag: clamp(10px, 2vw, 18px);
+    padding-inline: calc(var(--star) * 0.75);
+    padding-top: calc(var(--bird) * 0.8);
+  }
+
+  a {
+    margin-top: calc(var(--bird) * -0.69);
+    padding-top: calc(var(--bird) * 1.04 + var(--sag));
+  }
+
+  /* At 1/8 and 3/8 of the span, the curve reaches 7/16 and 15/16 of its sag. */
+  .bird {
+    top: calc(var(--sag) * 15 / 16);
+  }
+
+  a:where(:first-of-type, :last-of-type) .bird {
+    top: calc(var(--sag) * 7 / 16);
+  }
+
+  a:last-of-type .bird {
+    scale: -1 1;
+  }
+
+  @media (width < 800px) {
+    .manicule::after {
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) rotate(90deg);
+    }
+  }
+
+  @media (width < 520px) {
+    nav {
+      --sag: 9px;
+    }
+
+    a .bird {
+      top: calc(var(--sag) * 3 / 4);
+    }
+  }
+</style>
