@@ -1,0 +1,96 @@
+---
+import Sprite from "../sprite.astro";
+
+// Sprite, x and y (% of viewport), maximum width (px), rotation (degrees).
+const stars = [
+  ["star-tall", 4.5, 12, 24, -12],
+  ["spark", 16.5, 24, 12, 9],
+  ["star-squat", 8.5, 43, 18, 12],
+  ["spark", 2.5, 65, 14, -5],
+  ["north-star", 14, 83, 27, -8],
+  ["spark", 25.5, 94, 10, 4],
+  ["spark", 79, 8, 14, 8],
+  ["north-star", 93, 18, 23, 12],
+  ["spark", 87.5, 38, 13, -7],
+  ["star-tall", 96, 55, 30, 7],
+  ["spark", 82.5, 75, 12, -9],
+  ["star-squat", 93.5, 90, 21, -6],
+] as const;
+---
+
+<div
+  aria-hidden="true"
+  class="sky pointer-events-none fixed inset-0 overflow-hidden"
+>
+  <canvas class="absolute size-full"></canvas>
+  {
+    stars.map(([name, x, y, size, angle]) => (
+      <Sprite
+        name={name}
+        class="absolute"
+        style={{
+          left: `${x}%`,
+          top: `${y}%`,
+          width: `clamp(${size * 0.65}px, ${size / 8}vw, ${size}px)`,
+          transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+        }}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .sky {
+    background:
+      radial-gradient(ellipse at 18% 22%, #1b2e523d, transparent 46%),
+      radial-gradient(ellipse at 88% 85%, #24264c38, transparent 50%), #050710;
+  }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>(".sky canvas");
+  const ctx = canvas?.getContext("2d");
+  if (canvas && ctx) {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const scale = Math.min(window.devicePixelRatio, 2);
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      ctx.scale(scale, scale);
+
+      // Seed the paper fibres and pinpricks so the sky stays put on reload.
+      let seed = 442;
+      const random = () =>
+        (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;
+      ctx.strokeStyle = "#dfc697";
+      for (let i = 0; i < (width * height) / 46; i++) {
+        const x = random() * width;
+        const y = random() * height;
+        ctx.globalAlpha = 0.02 + random() * 0.08;
+        ctx.lineWidth = 0.25 + random() * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + (random() - 0.5) * 8, y + (random() - 0.5) * 6);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#ffdda1";
+      for (let i = 0; i < (width * height) / 3900; i++) {
+        const x = random();
+        const y = random();
+        const edge = Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5)) * 2;
+        ctx.globalAlpha = (0.22 + random() * 0.72) * edge ** 2;
+        ctx.beginPath();
+        ctx.arc(
+          x * width,
+          y * height,
+          0.35 + random() ** 3 * 0.95,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+      }
+    });
+    observer.observe(canvas);
+  }
+</script>

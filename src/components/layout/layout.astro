@@ -3,48 +3,24 @@ import "@/styles/global.css";
 import "@fontsource/geist-sans/latin-400.css";
 import "@fontsource/inconsolata/latin-400.css";
 
-import type { Locales } from "@/i18n/i18n-types";
+import type { SiteConfig } from "@/lib/types";
 
 import Aurora from "../aurora.astro";
 import Fade from "../fade.astro";
 import Head from "./head.astro";
-import Noise from "./noise.astro";
+import NightSky from "./night-sky.astro";
 import TailwindIndicator from "./tailwind-indicator.astro";
 
-interface Props {
-  lang: Locales;
-  title: string;
-  description: string;
-  image?: string;
-  translationLinks?: { lang: string; href: string }[];
-  blogPost?: {
-    pubDate: Date;
-    updatedDate?: Date;
-    tags?: string[];
-  };
-  isIndex?: boolean;
-}
-const { lang, title, description, image, translationLinks, blogPost, isIndex } =
-  Astro.props;
+type Props = SiteConfig;
 ---
 
 <!doctype html>
-<html lang={lang} class="bg-[#0C0D0F]">
+<html lang={Astro.props.lang} class="bg-[#050710]">
   <head>
-    <Head
-      lang={lang}
-      title={title}
-      description={description}
-      image={image}
-      translationLinks={translationLinks}
-      blogPost={blogPost}
-      isIndex={isIndex}
-    />
+    <Head {...Astro.props} />
   </head>
-  <body
-    class="relative isolate min-h-screen overflow-x-hidden bg-radial-[at_50%_0%] from-zinc-900 to-zinc-950 text-zinc-400"
-  >
-    <Noise />
+  <body class="relative isolate min-h-screen overflow-x-hidden text-zinc-400">
+    <NightSky />
     <main class="relative z-10">
       <Aurora />
       <slot />
