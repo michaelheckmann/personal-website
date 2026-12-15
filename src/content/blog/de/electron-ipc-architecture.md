@@ -1,10 +1,9 @@
 ---
 title: "Type-safe IPC in Electron"
 description: "Ich zeige dir, wie du einen typsicheren IPC-Layer in Electron mit typisierten IPC-Wrappern baust. Wir schauen uns an, wie die Typen von den Handlern bis zum Renderer fließen, wie ich Handler sicher registriere und welche Trade-offs diese Struktur mit sich bringt."
-pubDate: "Dec 04 2025"
+pubDate: 2025-12-04
 cover: "../assets/electron-ipc-architecture/hero.webp"
-coverAlt: "Aerial view of terraced hills at dawn with sunlight beams breaking through clouds and casting dramatic light and shadow across the stepped fields."
-colors: ["#768176", "#3C729C"]
+coverAlt: "Eine weiße Taube trägt einen versiegelten Brief durch den Sternenhimmel."
 tags: ["Orbit", "Development", "Electron"]
 translated: true
 reference: "electron-ipc-architecture"

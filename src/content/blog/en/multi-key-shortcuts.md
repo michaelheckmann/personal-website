@@ -1,10 +1,9 @@
 ---
 title: "Building a custom multi-key shortcut system with skhd and Raycast"
 description: "Build a multi-key shortcut system that lets you trigger different actions based on keyboard modes. We'll use skhd for the shortcuts, create two Raycast extensions and write a TypeScript generator for type-safe configuration of shortcuts and modes."
-pubDate: "Feb 10 2025"
+pubDate: 2025-02-10
 cover: "../assets/multi-key-shortcuts/hero.webp"
-coverAlt: "A hand reaching upward against a dark sky, with glowing orange light emanating from the fingertips, creating a mystical atmosphere"
-colors: ["#B23523", "#2400ff"]
+coverAlt: "Three golden keys tied together with a red bow."
 tags: ["MacOS", "Productivity", "Raycast"]
 reference: "multi-key-shortcuts"
 ---

@@ -16,7 +16,7 @@ The current homepage experiment already composes a wreath, sprites, a halo and a
 ## 1 · Ship the static site
 
 - [ ] Restore the complete introduction and links around the wreath in `src/pages/[lang]/index.astro`. Add the two vine groups, birds on a wire and a small lobster beside Writing.
-- [ ] Make one essay card work with the longest title and a translated date. Apply it to `src/pages/[lang]/blog/[...page].astro`. Keep pagination and provide a fallback for essays without artwork.
+- [ ] Make one essay card work with the longest title and a translated date. Apply it to `src/pages/[lang]/blog/index.astro`. Use a centered crop of the landscape cover.
 - [ ] Style `src/pages/[lang]/blog/[...slug].astro` with an actual long essay, code, images and headings. Preserve the existing content and URLs.
 - [ ] Compose `src/pages/404.astro` with a clear return link. Leave the gallery out of scope.
 - [ ] Run `bun run build`. Check the built English and German pages, language links, article URLs, RSS feeds, keyboard navigation, zoom and no-JavaScript rendering. Verify the workshop is absent.

@@ -1,55 +1,24 @@
 ---
-import { getCollection } from "astro:content";
-
-import {
-  ensureTrailingSlash,
-  getPostIdFromPath,
-  isBlogPost,
-  removeLocaleFromPath,
-} from "@/lib/routing";
+import { removeLocaleFromPath } from "@/lib/routing";
 import { $lang } from "@/i18n/translation";
 
-import Link from "./link.astro";
+import GildedLink from "./gilded-link.astro";
 
-const text = $lang.value === "en" ? "Deutsch" : "English";
-const reversedLang = $lang.value === "en" ? "de" : "en";
-let href = "";
-
-// Check if current URL is a blog post
-if (isBlogPost(Astro.url.pathname)) {
-  // Get all blog posts from the content collection
-  const allBlogPosts = await getCollection("blog");
-
-  // Extract the unique post ID from the current URL
-  const currentPostId = getPostIdFromPath(Astro.url.pathname);
-
-  // Find the current blog post object by its ID
-  const currentLanguagePost = allBlogPosts.find(
-    ({ id }) => id === currentPostId,
-  );
-
-  // Find the translated version of the post by:
-  // 1. Checking if post ID starts with target language (en/de)
-  // 2. Matching the reference ID that connects translations
-  const translatedPost = allBlogPosts.find(
-    (post) =>
-      post.id.startsWith(reversedLang) &&
-      post.data.reference === currentLanguagePost?.data.reference,
-  );
-
-  // Construct URL for the translated post
-  // Format: /{language}/blog/{post-slug}
-  if (translatedPost) {
-    href = ensureTrailingSlash(
-      `/${reversedLang}/blog/${removeLocaleFromPath(translatedPost.id)}`,
-    );
-  }
-} else {
-  const originalPathname = Astro.url.pathname;
-  href = ensureTrailingSlash(
-    originalPathname.replace(/\/de|\/en/, `/${reversedLang}`),
-  );
+interface Props {
+  href?: string;
 }
+
+const locale = $lang.get() === "en" ? "de" : "en";
+const text = locale === "de" ? "Deutsch" : "English";
+const href = Astro.params.slug
+  ? Astro.props.href
+  : `/${locale}${removeLocaleFromPath(Astro.url.pathname)}`;
 ---
 
-{href && <Link href={href}>{text}</Link>}
+{
+  href && (
+    <GildedLink href={href} language={locale}>
+      {text}
+    </GildedLink>
+  )
+}

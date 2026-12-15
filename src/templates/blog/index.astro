@@ -1,49 +1,62 @@
 ---
-import type { Page } from "astro";
-import type { InferEntrySchema } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
-import { getLocalHref, removeLocaleFromPath } from "@/lib/routing";
+import { getLocalHref } from "@/lib/routing";
 import Header from "@/components/header.astro";
 import Newsletter from "@/components/newsletter/newsletter.astro";
 import ScrollTopButton from "@/components/scroll-top-button.astro";
-import Section from "@/components/section.astro";
+import { getTranslation } from "@/i18n/translation";
 
 import ArticleListItem from "./components/article-list-item.astro";
-import Pagination from "./components/pagination.astro";
 
-type Props = Page<{
-  id: string;
-  data: InferEntrySchema<"blog">;
-}>;
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
 
-const page = Astro.props;
-const posts = page.data;
+const { posts } = Astro.props;
+const eagerPosts = posts.slice(0, 3);
+const years = Map.groupBy(posts, (post) => post.data.pubDate.getUTCFullYear());
 ---
 
-<Header back={{ href: getLocalHref("/") }} />
-<Section _title="blog" class="flex flex-col items-center justify-center pb-32">
-  <div class="flex h-32 w-full justify-center">
-    <h1 class="font-medium text-sm text-zinc-100">Blog</h1>
-  </div>
-  <div class="w-full">
-    <ul class="space-y-24">
+<Header
+  back={{ href: getLocalHref("/") }}
+  title={getTranslation("home").building.writing()}
+/>
+<div class="mx-auto max-w-4xl px-5 pt-7 pb-32 sm:px-8 sm:pt-10">
+  <div class="mb-9 sm:mb-12">
+    <script is:inline>
+      // Check before painting the archive, including restores from a post.
       {
-        posts.map(({ id, data }) => (
-          <li>
-            <ArticleListItem
-              {...data}
-              href={getLocalHref(`/blog/${removeLocaleFromPath(id)}`)}
-            />
-          </li>
-        ))
+        const slot = document.currentScript.parentElement;
+        function updateSignup() {
+          try {
+            slot.hidden =
+              localStorage.getItem("newsletter-signup-requested") === "1";
+          } catch {
+            slot.hidden = false;
+          }
+        }
+        updateSignup();
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) updateSignup();
+        });
       }
-    </ul>
-    <div class="pt-16">
-      <Pagination page={page} />
-    </div>
+    </script>
+    <Newsletter />
   </div>
-</Section>
-<Section _title="newsletter" class="pb-32">
-  <Newsletter />
-</Section>
+  {
+    Array.from(years, ([year, entries]) => (
+      <section class="[&+section]:mt-9 sm:[&+section]:mt-12">
+        <h2 class="font-display text-sun after:bg-twine/40 flex items-center gap-4 text-3xl italic after:h-px after:grow">
+          {year}
+        </h2>
+        <ol class="divide-twine/20 divide-y">
+          {entries.map((post) => (
+            <ArticleListItem post={post} eager={eagerPosts.includes(post)} />
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
 <ScrollTopButton />

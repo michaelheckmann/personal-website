@@ -16,20 +16,11 @@ export type Translation = RootTranslation;
 export type Translations = RootTranslation;
 
 type RootTranslation = {
-  images: {};
   layout: {
     /**
      * B​a​c​k
      */
     back: string;
-    /**
-     * C​l​i​c​k
-     */
-    click: string;
-    /**
-     * T​a​p
-     */
-    tap: string;
   };
   home: {
     /**
@@ -111,16 +102,6 @@ type RootTranslation = {
      */
     metaDescription: string;
     /**
-     * B​l​o​g​ ​–​ ​P​a​g​e​ ​{​0​}​ ​|​ ​M​i​c​h​a​e​l​ ​H​e​c​k​m​a​n​n
-     * @param {unknown} 0
-     */
-    paginationMetaTitle: RequiredParams<"0">;
-    /**
-     * P​a​g​e​ ​{​0​}​ ​w​i​t​h​ ​a​r​t​i​c​l​e​s​ ​b​y​ ​M​i​c​h​a​e​l​ ​H​e​c​k​m​a​n​n​ ​a​b​o​u​t​ ​t​e​c​h​n​o​l​o​g​y​,​ ​d​e​s​i​g​n​,​ ​s​o​f​t​w​a​r​e​ ​d​e​v​e​l​o​p​m​e​n​t​,​ ​a​n​d​ ​d​i​g​i​t​a​l​ ​p​r​o​d​u​c​t​s​.
-     * @param {unknown} 0
-     */
-    paginationMetaDescription: RequiredParams<"0">;
-    /**
      * V​i​e​w​ ​a​l​l​ ​p​o​s​t​s
      */
     viewAll: string;
@@ -137,10 +118,9 @@ type RootTranslation = {
      */
     copied: string;
     /**
-     * A​I​ ​t​r​a​n​s​l​a​t​i​o​n​ ​f​r​o​m​ ​{​0​}
-     * @param {unknown} 0
+     * A​I​ ​t​r​a​n​s​l​a​t​i​o​n​ ​f​r​o​m
      */
-    autoTranslated: RequiredParams<"0">;
+    autoTranslated: string;
     /**
      * E​n​g​l​i​s​h
      */
@@ -150,37 +130,41 @@ type RootTranslation = {
      */
     german: string;
     /**
-     * W​a​n​t​ ​t​o​ ​k​n​o​w​ ​w​h​e​n​ ​I​ ​p​u​b​l​i​s​h​ ​n​e​w​ ​c​o​n​t​e​n​t​?​ ​E​n​t​e​r​ ​y​o​u​r​ ​e​m​a​i​l​ ​t​o​ ​j​o​i​n​ ​m​y​ ​f​r​e​e​ ​n​e​w​s​l​e​t​t​e​r​.
+     * S​h​a​l​l​ ​I​ ​*​e​m​a​i​l​ ​y​o​u​*​ ​w​h​e​n​ ​M​i​c​h​a​e​l​ ​p​o​s​t​s​?
      */
-    newsletter: string;
+    newsletterTitle: string;
     /**
-     * E​n​t​e​r​ ​y​o​u​r​ ​e​m​a​i​l
+     * *​E​m​a​i​l​ ​y​o​u​*​ ​a​b​o​u​t​ ​n​e​w​ ​p​o​s​t​s​?
      */
-    enterEmail: string;
+    newsletterShort: string;
     /**
-     * C​l​i​c​k​ ​t​h​e​ ​l​i​n​k​ ​i​n​ ​y​o​u​r​ ​e​m​a​i​l​ ​t​o​ ​c​o​n​f​i​r​m​ ​y​o​u​r​ ​s​u​b​s​c​r​i​p​t​i​o​n
+     * Y​o​u​r​ ​e​m​a​i​l
+     */
+    emailPlaceholder: string;
+    /**
+     * S​u​b​s​c​r​i​b​e
+     */
+    subscribe: string;
+    /**
+     * W​h​a​t​’​s​ ​y​o​u​r​ ​e​m​a​i​l​ ​a​d​d​r​e​s​s​?
+     */
+    newsletterMissing: string;
+    /**
+     * U​s​e​ ​t​h​e​ ​f​o​r​m​a​t​ ​n​a​m​e​@​e​x​a​m​p​l​e​.​c​o​m​.
+     */
+    newsletterCheck: string;
+    /**
+     * T​o​o​ ​m​a​n​y​ ​t​r​i​e​s​.​ ​P​l​e​a​s​e​ ​w​a​i​t​ ​a​ ​b​i​t​.
+     */
+    newsletterRateLimit: string;
+    /**
+     * C​o​u​l​d​n​’​t​ ​s​u​b​s​c​r​i​b​e​.​ ​P​l​e​a​s​e​ ​t​r​y​ ​a​g​a​i​n​.
+     */
+    newsletterError: string;
+    /**
+     * C​h​e​c​k​ ​y​o​u​r​ ​i​n​b​o​x​ ​t​o​ ​c​o​n​f​i​r​m​.
      */
     newsletterSuccess: string;
-    /**
-     * P​a​g​i​n​a​t​i​o​n
-     */
-    pagination: string;
-    /**
-     * P​r​e​v​i​o​u​s
-     */
-    previous: string;
-    /**
-     * N​e​x​t
-     */
-    next: string;
-    /**
-     * G​o​ ​t​o​ ​p​r​e​v​i​o​u​s​ ​p​a​g​e
-     */
-    previousPage: string;
-    /**
-     * G​o​ ​t​o​ ​n​e​x​t​ ​p​a​g​e
-     */
-    nextPage: string;
     colorSwatches: {
       /**
        * O​r​a​n​g​e
@@ -209,20 +193,11 @@ type RootTranslation = {
 };
 
 export type TranslationFunctions = {
-  images: {};
   layout: {
     /**
      * Back
      */
     back: () => LocalizedString;
-    /**
-     * Click
-     */
-    click: () => LocalizedString;
-    /**
-     * Tap
-     */
-    tap: () => LocalizedString;
   };
   home: {
     /**
@@ -302,14 +277,6 @@ export type TranslationFunctions = {
      */
     metaDescription: () => LocalizedString;
     /**
-     * Blog – Page {0} | Michael Heckmann
-     */
-    paginationMetaTitle: (arg0: unknown) => LocalizedString;
-    /**
-     * Page {0} with articles by Michael Heckmann about technology, design, software development, and digital products.
-     */
-    paginationMetaDescription: (arg0: unknown) => LocalizedString;
-    /**
      * View all posts
      */
     viewAll: () => LocalizedString;
@@ -326,9 +293,9 @@ export type TranslationFunctions = {
      */
     copied: () => LocalizedString;
     /**
-     * AI translation from {0}
+     * AI translation from
      */
-    autoTranslated: (arg0: unknown) => LocalizedString;
+    autoTranslated: () => LocalizedString;
     /**
      * English
      */
@@ -338,37 +305,41 @@ export type TranslationFunctions = {
      */
     german: () => LocalizedString;
     /**
-     * Want to know when I publish new content? Enter your email to join my free newsletter.
+     * Shall I *email you* when Michael posts?
      */
-    newsletter: () => LocalizedString;
+    newsletterTitle: () => LocalizedString;
     /**
-     * Enter your email
+     * *Email you* about new posts?
      */
-    enterEmail: () => LocalizedString;
+    newsletterShort: () => LocalizedString;
     /**
-     * Click the link in your email to confirm your subscription
+     * Your email
+     */
+    emailPlaceholder: () => LocalizedString;
+    /**
+     * Subscribe
+     */
+    subscribe: () => LocalizedString;
+    /**
+     * What’s your email address?
+     */
+    newsletterMissing: () => LocalizedString;
+    /**
+     * Use the format name@example.com.
+     */
+    newsletterCheck: () => LocalizedString;
+    /**
+     * Too many tries. Please wait a bit.
+     */
+    newsletterRateLimit: () => LocalizedString;
+    /**
+     * Couldn’t subscribe. Please try again.
+     */
+    newsletterError: () => LocalizedString;
+    /**
+     * Check your inbox to confirm.
      */
     newsletterSuccess: () => LocalizedString;
-    /**
-     * Pagination
-     */
-    pagination: () => LocalizedString;
-    /**
-     * Previous
-     */
-    previous: () => LocalizedString;
-    /**
-     * Next
-     */
-    next: () => LocalizedString;
-    /**
-     * Go to previous page
-     */
-    previousPage: () => LocalizedString;
-    /**
-     * Go to next page
-     */
-    nextPage: () => LocalizedString;
     colorSwatches: {
       /**
        * Orange

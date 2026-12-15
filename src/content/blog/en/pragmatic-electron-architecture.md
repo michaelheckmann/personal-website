@@ -1,10 +1,9 @@
 ---
 title: "A pragmatic Electron architecture for macOS"
 description: "How Orbit for macOS is built: Electron + Swift CLI, narrow typed IPC, encrypted SQLite, Vite/electron-builder. What worked and what didn’t."
-pubDate: "Oct 26 2025"
+pubDate: 2025-10-26
 cover: "../assets/pragmatic-electron-architecture/hero.webp"
-coverAlt: "Aerial view of terraced hills at dawn with sunlight beams breaking through clouds and casting dramatic light and shadow across the stepped fields."
-colors: ["#555F4C", "#543F18"]
+coverAlt: "Two swallows circle a stone tower topped by a red flag."
 tags: ["Orbit", "Development", "Electron"]
 reference: "pragmatic-electron-architecture"
 ---

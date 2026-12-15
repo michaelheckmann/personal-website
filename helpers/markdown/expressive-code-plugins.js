@@ -12,10 +12,7 @@ export const addClassnamesPlugin = () => {
           .filter((m) => m.startsWith("cn-"));
         if (!cnMeta.length) return;
         const { properties } = renderData.blockAst;
-        const classes = properties.className;
-        properties.className = Array.isArray(classes)
-          ? [...classes, ...cnMeta]
-          : [classes, ...cnMeta].filter(Boolean).join(" ");
+        properties.className = [...(properties.className ?? []), ...cnMeta];
       },
     },
   });

@@ -1,10 +1,9 @@
 ---
 title: "Orbit: Was bisher geschah"
 description: "Ein ehrliches Update zur Entwicklung von Orbit: die Herausforderungen zwischen Auftragsarbeiten und eigenem Produkt, wichtige technische Verbesserungen und warum es jetzt Zeit ist zu shippen."
-pubDate: "Oct 19 2025"
+pubDate: 2025-10-19
 cover: "../assets/what-happened-so-far/hero.webp"
-coverAlt: "Nahaufnahme eines Löwenzahn-Samens, bei der einzelne Samen durch den Wind vor einem dunklen Hintergrund davongetragen werden."
-colors: ["#010101", "#121414"]
+coverAlt: "Ein gewundener Weg führt über grüne Hügel zur goldenen Sonne."
 tags: ["Orbit", "Entwicklung", "Entrepreneur"]
 reference: "what-happened-so-far"
 ---

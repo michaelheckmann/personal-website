@@ -1,11 +1,8 @@
 import type { Translation } from "../i18n-types";
 
 const de = {
-  images: {},
   layout: {
     back: "Zurück",
-    click: "Klicke",
-    tap: "Tippe",
   },
   home: {
     metaTitle: "Michael Heckmann",
@@ -38,26 +35,22 @@ const de = {
     metaTitle: "Blog | Michael Heckmann",
     metaDescription:
       "Ich schreibe über Technologie, Design und den Schnittpunkt beider Disziplinen. Mein Ziel ist es, Wissen zu teilen und Gespräche anzuregen.",
-    paginationMetaTitle: "Blog – Seite {0} | Michael Heckmann",
-    paginationMetaDescription:
-      "Seite {0} mit Artikeln von Michael Heckmann über Technologie, Design, Softwareentwicklung und digitale Produkte.",
     viewAll: "Alle Beiträge anzeigen",
     relatedPosts: "Ähnliche Beiträge",
     copy: "In Zwischenablage kopieren",
     copied: "Kopiert!",
-    autoTranslated: "KI Übersetzung aus dem {0}",
+    autoTranslated: "KI Übersetzung aus dem",
     english: "Englischen",
     german: "Deutschen",
-    newsletter:
-      "Möchtest du informiert werden, wenn ich neue Inhalte veröffentliche? Gib deine Email ein, um meinen kostenlosen Newsletter zu abonnieren.",
-    enterEmail: "Email eingeben",
-    newsletterSuccess:
-      "Klicke auf den Link in deiner Email, um dein Abonnement zu bestätigen",
-    pagination: "Seitennavigation",
-    previous: "Zurück",
-    next: "Weiter",
-    previousPage: "Zur vorherigen Seite",
-    nextPage: "Zur nächsten Seite",
+    newsletterTitle: "Soll ich dir bei neuen Beiträgen *mailen*?",
+    newsletterShort: "*Mail* bei neuen Beiträgen?",
+    emailPlaceholder: "Deine E-Mail",
+    subscribe: "Abonnieren",
+    newsletterMissing: "Wie lautet deine E-Mail-Adresse?",
+    newsletterCheck: "Bitte im Format name@example.com.",
+    newsletterRateLimit: "Bitte warte einen Moment.",
+    newsletterError: "Bitte versuch es noch einmal.",
+    newsletterSuccess: "Bitte bestätige das Abo per E-Mail.",
     colorSwatches: {
       orange: "Orange",
       lilac: "Flieder",

@@ -1,73 +1,57 @@
 ---
-import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
 
-import { $lang } from "@/i18n/translation";
+import { getLocalHref, removeLocaleFromPath } from "@/lib/routing";
+import { ensureLang } from "@/i18n/translation";
 
 interface Props {
-  title: string;
-  description: string;
-  cover: ImageMetadata;
-  coverAlt: string;
-  colors: string[];
-  pubDate: Date;
-  href: string;
+  post: CollectionEntry<"blog">;
+  eager: boolean;
 }
 
-const { title, description, cover, coverAlt, pubDate, colors, href } =
-  Astro.props;
-const locale = $lang.get();
+const { post, eager } = Astro.props;
+const { title, description, pubDate, cover } = post.data;
+const lang = ensureLang(Astro.params.lang);
+const date = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 ---
 
-<!-- Article Card -->
-<article>
+<li class="even:[--tilt:2deg]">
   <a
-    href={href}
-    class="group block rounded ring-zinc-200 ring-offset-4 ring-offset-black transition-colors duration-300 outline-none focus-visible:ring-1"
+    class="group focus-visible:outline-gold-light grid grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto] items-start gap-x-3 gap-y-1 py-5 outline-offset-4 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-none sm:gap-x-5 sm:py-6"
+    href={getLocalHref(`/blog/${removeLocaleFromPath(post.id)}`)}
   >
-    <div class="flex w-full flex-col gap-6">
-      <!-- Image Section -->
-      <div class="relative h-96 w-full">
-        <div
-          class="absolute inset-0 translate-y-10 bg-radial from-red-500 opacity-15 mix-blend-color-dodge blur-xl transition-opacity duration-1000 group-hover:opacity-30"
-          style={{
-            "--tw-gradient-from": colors[0],
-            "--tw-gradient-to": colors[1],
-          }}
-        >
-        </div>
-        <Image
-          src={cover}
-          alt={coverAlt}
-          class="absolute inset-0 size-full rounded-xl bg-radial from-red-500 object-cover shadow-lg"
-          style={{
-            "--tw-gradient-from": `${colors[0]}20`,
-            "--tw-gradient-to": `${colors[1]}20`,
-          }}
-        />
-      </div>
-      <div class="mx-auto max-w-2xl space-y-4">
-        <p class="tracking-wider italic">
-          {
-            pubDate.toLocaleDateString(locale, {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })
-          }
-        </p>
-        <h2
-          class:list={[
-            "text-lg text-pretty text-zinc-300 underline decoration-zinc-600 underline-offset-4",
-            "transition-colors duration-300 group-hover:text-zinc-100 group-hover:decoration-zinc-300",
-          ]}
-        >
-          {title}
-        </h2>
-        <p class="text-justify text-pretty hyphens-auto">
-          {description}
-        </p>
-      </div>
-    </div>
+    <Image
+      src={cover}
+      width={120}
+      height={168}
+      fit="cover"
+      quality={87}
+      alt=""
+      widths={[60, 120]}
+      sizes="(min-width: 640px) 60px, 42px"
+      loading={eager ? "eager" : "lazy"}
+      class="border-gold-light shadow-card col-start-1 row-span-2 row-start-1 mt-1 aspect-5/7 w-10.5 rotate-(--tilt,-2deg) rounded-sm border-2 object-cover group-hover:scale-105 group-hover:rotate-0 group-focus-visible:scale-105 group-focus-visible:rotate-0 motion-safe:transition-transform sm:w-15"
+    />
+    <h3
+      class="font-display text-ivory group-hover:text-sun group-focus-visible:text-sun col-start-2 row-start-2 text-xl leading-tight text-pretty wrap-anywhere sm:row-start-1 sm:text-2xl pointer-fine:pr-11"
+    >
+      <span class="manicule">{title}</span>
+    </h3>
+    <time
+      class="text-fibre col-start-2 row-start-1 text-base whitespace-nowrap sm:col-start-3 sm:text-lg/tight"
+      datetime={pubDate.toISOString().slice(0, 10)}
+    >
+      {date.format(pubDate)}
+    </time>
+    <p
+      class="text-parchment/90 col-span-full row-start-3 mt-1 text-[1.0625rem] leading-snug text-pretty wrap-anywhere sm:col-start-2 sm:col-end-3 sm:row-start-2 sm:mt-0 sm:text-lg"
+    >
+      {description}
+    </p>
   </a>
-</article>
+</li>

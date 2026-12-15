@@ -91,6 +91,17 @@ export default defineConfig({
     imageService: "compile",
   }),
   integrations: [
+    {
+      name: "isolate-dev-cache",
+      hooks: {
+        "astro:config:setup"({ command, updateConfig }) {
+          // Astro check and sync otherwise evict the running Cloudflare server entry.
+          if (command === "dev") {
+            updateConfig({ vite: { cacheDir: "node_modules/.vite-astro-dev" } });
+          }
+        },
+      },
+    },
     sitemap({
       filter: (page) => new URL(page).pathname !== "/",
       i18n: {

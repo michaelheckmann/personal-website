@@ -1,10 +1,9 @@
 ---
 title: "Designing for vague memories: Why I moved away from keyword-first"
 description: "Why I've replaced Orbit's search bar with a visual timeline. A look into designing a lightweight entry point that matches how people actually remember."
-pubDate: "Mar 20 2026"
+pubDate: 2026-03-20
 cover: "../assets/search-redesign/hero.webp"
-coverAlt: "A blurred, vintage-style black and white photo of a bulletin board covered in pinned notes, polaroid photos, and small dried flowers, representing the fragmented nature of memory."
-colors: ["#CDC4B2", "#90847C"]
+coverAlt: "A hanging lantern surrounded by curls of light against a dark sky."
 tags: ["Development", "Orbit", "Design"]
 reference: "search-redesign"
 ---

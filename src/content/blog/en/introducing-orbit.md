@@ -1,10 +1,9 @@
 ---
 title: "Find again what you didn't save: Introducing Orbit"
 description: "I'm introducing the early access program for Orbit, a Mac app I've built to privately record your screen activity. It enables you to search and revisit anything you've seen, acting as a time machine for your digital life."
-pubDate: "May 8 2025"
+pubDate: 2025-05-08
 cover: "../assets/introducing-orbit/hero.webp"
-coverAlt: "A silhouetted astronaut stands in front of a massive, glowing celestial body, surrounded by a vibrant red and orange atmosphere, evoking a sense of wonder and exploration."
-colors: ["#9C0913", "#570D16"]
+coverAlt: "A ringed planet above clouds in a deep blue sky."
 tags: ["MacOS", "Productivity", "Orbit"]
 reference: "introducing-orbit"
 ---

@@ -1,11 +1,8 @@
 import type { BaseTranslation } from "../i18n-types";
 
 const en = {
-  images: {},
   layout: {
     back: "Back",
-    click: "Click",
-    tap: "Tap",
   },
   home: {
     metaTitle: "Michael Heckmann",
@@ -36,26 +33,22 @@ const en = {
     metaTitle: "Blog | Michael Heckmann",
     metaDescription:
       "I write about technology, design, and the intersection of the two. My goal is to share knowledge and spark conversations.",
-    paginationMetaTitle: "Blog – Page {0} | Michael Heckmann",
-    paginationMetaDescription:
-      "Page {0} with articles by Michael Heckmann about technology, design, software development, and digital products.",
     viewAll: "View all posts",
     relatedPosts: "Related posts",
     copy: "Copy",
     copied: "Copied",
-    autoTranslated: "AI translation from {0}",
+    autoTranslated: "AI translation from",
     english: "English",
     german: "German",
-    newsletter:
-      "Want to know when I publish new content? Enter your email to join my free newsletter.",
-    enterEmail: "Enter your email",
-    newsletterSuccess:
-      "Click the link in your email to confirm your subscription",
-    pagination: "Pagination",
-    previous: "Previous",
-    next: "Next",
-    previousPage: "Go to previous page",
-    nextPage: "Go to next page",
+    newsletterTitle: "Shall I *email you* when Michael posts?",
+    newsletterShort: "*Email you* about new posts?",
+    emailPlaceholder: "Your email",
+    subscribe: "Subscribe",
+    newsletterMissing: "What’s your email address?",
+    newsletterCheck: "Use the format name@example.com.",
+    newsletterRateLimit: "Too many tries. Please wait a bit.",
+    newsletterError: "Couldn’t subscribe. Please try again.",
+    newsletterSuccess: "Check your inbox to confirm.",
     colorSwatches: {
       orange: "Orange",
       lilac: "Lilac",

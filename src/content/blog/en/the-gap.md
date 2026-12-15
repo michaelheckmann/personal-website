@@ -1,10 +1,9 @@
 ---
 title: "The gap between what you can see and what you can make"
 description: "I explore the space between inspiration and creation, and how exposure to high-quality work shapes our internal standards and creative instincts."
-pubDate: "Mar 06 2026"
+pubDate: 2026-03-06
 cover: "../assets/the-gap/hero.webp"
-coverAlt: "A small circular mirror resting on dark, damp soil, reflecting an overcast sky with faint cloud texture."
-colors: ["#768176", "#515B29"]
+coverAlt: "A hand reaches toward a star beneath an eye in a cloud."
 tags: ["Development", "Creativity", "Inspiration"]
 reference: "the-gap"
 ---

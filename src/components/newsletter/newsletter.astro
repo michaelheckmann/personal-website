@@ -1,78 +1,147 @@
 ---
-import { getTranslation } from "@/i18n/translation";
+import Sprite from "@/components/sprite.astro";
 
 import NewsletterForm from "./newsletter-form.astro";
-
-const t = getTranslation("blog");
 ---
 
-<div class="relative">
-  <div
-    class:list={[
-      "shimmer relative z-0 flex w-full items-center justify-between rounded-xl bg-transparent text-center text-balance",
-      "flex-col gap-4 px-4 py-4",
-      "md:h-28 md:flex-row md:gap-12 md:px-8",
-    ]}
-  >
-    <p class="w-full text-left text-balance md:max-w-xl">
-      {t.newsletter()}
-    </p>
-    <NewsletterForm />
+<astro-newsletter-form
+  class="group mx-auto -mb-3 grid max-w-116.75 grid-cols-[var(--size)_minmax(0,1fr)] items-center gap-(--gap) pt-0.75 pb-0.5 [--gap:43px] [--size:48px] max-[541px]:mt-1.5 max-[541px]:-mb-1 max-[541px]:max-w-98.5 max-[541px]:[--gap:38px] max-[541px]:[--size:43px] max-[397px]:-mx-1 max-[397px]:[--gap:36px] max-[397px]:[--size:40px]"
+>
+  <div class="relative isolate aspect-5/7" aria-hidden="true">
+    <div
+      class="card border-gold-light shadow-card before:border-ochre/70 absolute inset-0 -rotate-7 rounded-sm border-[1.5px] group-focus-within:-rotate-2 group-hover:-rotate-2 before:absolute before:inset-[4%] before:border motion-safe:transition-transform motion-safe:duration-650"
+    >
+      <Sprite name="moon" class="absolute top-[5%] left-[23%] w-[48%]" />
+      <Sprite
+        name="ripple-wide"
+        class="absolute bottom-[-10%] left-[5%] w-[90%]"
+      />
+      <Sprite name="spark" class="absolute top-[27%] left-[12%] w-[13%]" />
+      <Sprite name="spark" class="absolute top-[36%] left-[76%] w-[11%]" />
+      <Sprite name="spark" class="absolute top-[65%] left-[21%] w-[10%]" />
+      <Sprite name="star-squat" class="absolute top-[47%] left-[8%] w-[24%]" />
+    </div>
+    <div
+      class="flier pointer-events-none absolute top-[10%] left-[27%] aspect-square w-[136%] transition-transform duration-450"
+    >
+      <div class="wing absolute inset-0 origin-[83%_46%]">
+        <Sprite
+          name="messenger"
+          class="absolute inset-0 -rotate-10 drop-shadow-[1px_2px_0_var(--color-midnight)]"
+        />
+        <span
+          class="gift absolute top-[42%] left-[72%] w-[24%] transition-transform duration-450"
+          ><Sprite name="evening-star" class="block w-full" /></span
+        >
+      </div>
+    </div>
   </div>
-</div>
+  <NewsletterForm />
+</astro-newsletter-form>
 
 <style>
-  .shimmer {
-    --border-width: 1px;
-    border: var(--border-width) solid transparent;
+  .card {
+    background:
+      url("../../assets/card-grain.svg"),
+      linear-gradient(170deg, var(--color-night-blue), var(--color-dusk));
+    background-blend-mode: soft-light;
   }
-
-  .shimmer::before {
-    content: " ";
-    position: absolute;
-    inset: calc(var(--border-width) * -1);
-    z-index: -1;
-    border: inherit;
-    border-radius: inherit;
-    background-image: conic-gradient(
-      from var(--angle),
-      var(--color-zinc-800) 80%,
-      var(--color-zinc-700) 88%,
-      var(--color-zinc-700) 92%,
-      var(--color-zinc-800) 100%
-    );
-    background-origin: border-box;
-    -webkit-mask:
-      linear-gradient(black, black) content-box,
-      linear-gradient(black, black);
-    mask: linear-gradient(black, black), linear-gradient(black, black);
-    -webkit-mask-clip: content-box, border-box;
-    mask-clip: content-box, border-box;
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: spin 5s linear infinite;
+  .card::before {
+    border-radius: 48% 48% 8% 8% / 34% 34% 6% 6%;
   }
-
-  @supports not (background: paint(something)) {
-    .shimmer::before {
-      background-image: conic-gradient(
-        var(--color-zinc-800) 80%,
-        var(--color-zinc-700) 88%,
-        var(--color-zinc-700) 92%,
-        var(--color-zinc-800) 100%
-      );
+  .flier {
+    animation: emerge 1s both;
+  }
+  .wing {
+    animation: sway 4.5s ease-in-out infinite;
+  }
+  .gift {
+    transform: scale(0);
+  }
+  astro-newsletter-form:has(:global(input[type="email"]:valid)) .flier {
+    transform: translateX(-8%);
+  }
+  astro-newsletter-form:has(:global(input[type="email"]:valid)) .gift {
+    transform: scale(1) rotate(25deg);
+    animation: catch-star 0.72s ease-out;
+  }
+  astro-newsletter-form:has(:global([aria-invalid="true"])) .wing {
+    animation: puzzle 0.52s;
+  }
+  astro-newsletter-form:has(:global(.success:not([hidden]))) .flier {
+    animation: deliver 1.4s both;
+  }
+  astro-newsletter-form:has(:global(.success:not([hidden]))) .gift {
+    transition-delay: 0.5s;
+    transform: scale(0);
+  }
+  @keyframes emerge {
+    from {
+      opacity: 0;
+      translate: -40% -7%;
+      scale: 0.3;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+      scale: 1;
     }
   }
-
-  @property --angle {
-    syntax: "<angle>";
-    inherits: true;
-    initial-value: 0turn;
+  @keyframes sway {
+    0%,
+    100% {
+      rotate: -2deg;
+    }
+    50% {
+      rotate: 2deg;
+    }
   }
-
-  @keyframes spin {
-    to {
-      --angle: 1turn;
+  @keyframes puzzle {
+    35% {
+      rotate: 12deg;
+    }
+    75% {
+      rotate: -6deg;
+    }
+  }
+  @keyframes catch-star {
+    0% {
+      translate: 450% 130%;
+      scale: 0.25;
+      opacity: 0;
+    }
+    40% {
+      translate: 245% -35%;
+      opacity: 1;
+    }
+    100% {
+      translate: 0;
+      scale: 1;
+    }
+  }
+  @keyframes deliver {
+    0% {
+      transform: translateX(-8%);
+    }
+    35% {
+      transform: translate(24%, -79%) rotate(-34deg) scale(0.3);
+      opacity: 0;
+    }
+    40% {
+      transform: translate(-39%, -20%) scale(0.2);
+      opacity: 0;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flier,
+    .wing,
+    .gift {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

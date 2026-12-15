@@ -1,10 +1,9 @@
 ---
 title: "How Orbit became Memory Machine"
 description: "How do you find a good name for your product? I share how I came up with names, tested my favorites and landed on Memory Machine."
-pubDate: "Dec 4 2026"
+pubDate: 2026-12-04
 cover: "../assets/orbit-became-memory-machine/hero.webp"
-coverAlt: "A glowing cream-colored robot head in profile inside a thin circle, set against a dark, grainy background."
-colors: ["#E8DABB", "#79664F"]
+coverAlt: "The Memory Machine emblem framed by a golden circle and stars."
 tags: ["Orbit", "Memory Machine", "Design"]
 reference: "orbit-became-memory-machine"
 ---

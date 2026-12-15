@@ -1,10 +1,9 @@
 ---
 title: "Wie ich meine eigene Rewind-Alternative entwickle"
 description: "Ich entwickle meine eigene Local-First-Alternative zu Rewind und teile in diesem Artikel meine Wunschliste. Privatsphäre, verbesserte Suche, Performance, Backups und KI-Integration sind die wichtigsten Features, die ich in diesem Screen-Memory-Tool umsetzen möchte. Erfahre mehr über meine Motivation und die Features, die ich implementieren will."
-pubDate: "Feb 28 2025"
+pubDate: 2025-02-28
 cover: "../assets/my-rewind-alternative/hero.webp"
-coverAlt: "Ein symmetrischer Korridor, gesäumt von hohen, gewölbten Säulen, die in warmen Orange- und Rottönen getaucht sind und zu einem hell erleuchteten Ende führen. Der reflektierende Boden verstärkt die lebendigen Farben und schafft eine surreale, traumhafte Atmosphäre."
-colors: ["#AA291D", "#E8733C"]
+coverAlt: "Eine Mondsichel über einer rot-goldenen Sanduhr."
 tags: ["MacOS", "Produktivität", "Rewind"]
 translated: true
 reference: "my-rewind-alternative"

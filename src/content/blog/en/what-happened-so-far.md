@@ -1,10 +1,9 @@
 ---
 title: "Orbit: The story so far"
 description: "An honest update on Orbit's development journey: the challenges of balancing client work with building my own product, key technical improvements, and why it's time to ship despite the imperfections."
-pubDate: "Oct 19 2025"
+pubDate: 2025-10-19
 cover: "../assets/what-happened-so-far/hero.webp"
-coverAlt: "Close-up image of a dandelion seed head with individual seeds being carried away by the wind against a dark background."
-colors: ["#010101", "#121414"]
+coverAlt: "A winding path leads over green hills toward a golden sun."
 tags: ["Orbit", "Development", "Entrepreneur"]
 reference: "what-happened-so-far"
 ---

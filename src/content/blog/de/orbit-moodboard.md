@@ -1,10 +1,9 @@
 ---
 title: "Projekt Orbit: Moodboard und visuelle Themen"
 description: "Ich erkunde visuelle Themen und Ästhetik für „Orbit“, meine neue Rewind-Alternative. Themen wie Retrofuturismus, analoge Uhren und VHS-Kassetten helfen dabei, eine nostalgische und doch zukunftsorientierte Stimmung zu erzeugen – und prägen so die Identität, das Branding und das allgemeine Benutzererlebnis des Produkts."
-pubDate: "Mar 11 2025"
+pubDate: 2025-03-11
 cover: "../assets/orbit-moodboard/hero.webp"
-coverAlt: "Eine Ansicht eines Himmelskörpers, der einem Mond ähnelt, teilweise beleuchtet vor einem dunklen, sternenklaren Hintergrund. Der untere Teil des Bildes zeigt einen sanften Farbverlauf von dunkel zu hell."
-colors: ["#4C1743", "#AD5459"]
+coverAlt: "Ein spiralförmiges Schneckenhaus und rote Korallen am Sandstrand."
 tags: ["Orbit", "Design", "Moodboard"]
 translated: true
 reference: "orbit-moodboard"

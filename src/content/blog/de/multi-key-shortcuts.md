@@ -1,10 +1,9 @@
 ---
 title: "Benutzerdefinierten Multi-Key Shortcut Systems mit skhd und Raycast"
 description: "Wir erstellen ein Multi-Key Shortcut-System, mit dem du je nach Tastaturmodus verschiedene Aktionen auslösen kannst. Wir verwenden skhd für die Shortcuts, erstellen zwei Raycast-Extensions und schreiben einen TypeScript Generator für eine typesafe Konfiguration von Shortcuts und Modi."
-pubDate: "Feb 10 2025"
+pubDate: 2025-02-10
 cover: "../assets/multi-key-shortcuts/hero.webp"
-coverAlt: "Eine Hand, die sich gegen einen dunklen Himmel streckt, wobei orangefarbenes Licht von den Fingerspitzen ausgeht und eine mystische Atmosphäre erzeugt"
-colors: ["#B23523", "#2400ff"]
+coverAlt: "Drei goldene Schlüssel an einer roten Schleife."
 tags: ["MacOS", "Produktivität", "Raycast"]
 translated: true
 reference: "multi-key-shortcuts"

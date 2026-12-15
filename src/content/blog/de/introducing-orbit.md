@@ -1,10 +1,9 @@
 ---
 title: "Wiederfinden statt Verlieren: Orbit geht in die Preview-Phase"
 description: "Ich stelle die Preview-Version von Orbit vor, einer Mac-App, die ich entwickelt habe, um kontinuierlich deine Bildschirmaktivitäten aufzuzeichnen. Damit kannst du alles, was du gesehen hast, durchsuchen und wiederfinden – wie eine Zeitmaschine für dein digitales Leben."
-pubDate: "May 8 2025"
+pubDate: 2025-05-08
 cover: "../assets/introducing-orbit/hero.webp"
-coverAlt: "Ein silhouettierter Astronaut steht vor einem riesigen, leuchtenden Himmelskörper, umgeben von einer lebhaften roten und orangefarbenen Atmosphäre, die ein Gefühl von Staunen und Erkundung hervorruft."
-colors: ["#9C0913", "#570D16"]
+coverAlt: "Ein Ringplanet über Wolken am tiefblauen Himmel."
 tags: ["MacOS", "Produktivität", "Orbit"]
 translated: true
 reference: "introducing-orbit"

@@ -1,10 +1,9 @@
 ---
 title: "Design-Details der neuen Orbit-Website"
 description: "Ich stelle einige meiner Designhighlights der neuen Orbit-Website vor: Chromatic Aberration Effekte, custom Easing Functions und Retro-Icons."
-pubDate: "Nov 6 2025"
+pubDate: 2025-11-06
 cover: "../assets/orbit-website-details/hero.webp"
-coverAlt: "Fisheye-ähnliche Nahaufnahme eines strukturierten Asphaltbodens mit zwei runden Kieseln, die Schatten werfen, und einem kleinen braunen Blatt daneben; der Bildrand ist blau vignettiert."
-colors: ["#192694", "#538CB1"]
+coverAlt: "Eine Lupe vergrößert eine rote Blüte an einer geschwungenen Ranke."
 tags: ["Orbit", "Entwicklung", "Design"]
 translated: true
 reference: "orbit-website-details"

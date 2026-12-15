@@ -1,10 +1,9 @@
 ---
 title: "Orbit neu gedacht: Was sich geändert hat und warum"
 description: "Ein kompletter Rebuild von Orbit. Ich führe dich durch die neue Capture Engine, das leichtere Interface und die flexiblere Datenspeicherung, auf die ich schon länger hingearbeitet habe."
-pubDate: "Jun 25 2026"
+pubDate: 2026-06-25
 cover: "../assets/rewriting-orbit/hero.webp"
-coverAlt: "Eine extrem weichgezeichnete Nahaufnahme einer zarten rosa Blume vor einem dunkelgrünen, körnigen Hintergrund."
-colors: ["#ECAEB0", "#F6C7C0"]
+coverAlt: "Eine Schlange windet sich um den Stiel einer roten Rose."
 tags: ["Entwicklung", "Orbit", "Design"]
 translated: true
 reference: "rewriting-orbit"

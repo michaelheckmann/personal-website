@@ -1,10 +1,9 @@
 ---
 title: "Die Lücke zwischen dem, was du siehst, und dem, was du erschaffen kannst"
 description: "Ich erkunde den Raum zwischen Inspiration und Umsetzung und wie das ständige Auseinandersetzen mit großartiger Arbeit unsere internen Standards und kreativen Instinkte prägt."
-pubDate: "Mar 06 2026"
+pubDate: 2026-03-06
 cover: "../assets/the-gap/hero.webp"
-coverAlt: "Ein kleiner runder Spiegel liegt auf dunkler, feuchter Erde und reflektiert einen bewölkten Himmel mit leichter Wolkenstruktur."
-colors: ["#768176", "#515B29"]
+coverAlt: "Eine Hand greift nach einem Stern unter einem Auge in einer Wolke."
 tags: ["Entwicklung", "Kreativität", "Inspiration"]
 translated: true
 reference: "the-gap"

@@ -3,7 +3,6 @@ import "@/styles/global.css";
 
 import type { SiteConfig } from "@/lib/types";
 
-import Aurora from "../aurora.astro";
 import Fade from "../fade.astro";
 import Head from "./head.astro";
 import NightSky from "./night-sky.astro";
@@ -20,7 +19,6 @@ type Props = SiteConfig;
   <body class="relative isolate min-h-screen overflow-x-hidden text-zinc-400">
     <NightSky />
     <main class="relative z-10">
-      <Aurora />
       <slot />
       <Fade />
     </main>

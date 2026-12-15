@@ -1,10 +1,9 @@
 ---
 title: "Deep Dive: Astro Server Islands & Actions auf Cloudflare Pages einrichten"
 description: "Dieser Post führt dich Schritt für Schritt durch die Einrichtung eines Astro-Projekts mit Server Islands und Actions sowie durch das Deployment auf Cloudflare Pages. Lerne, welche Konfigurationen erforderlich sind, wie du Server Islands und Actions implementierst und wie der Build Output für so ein Projekt aussieht."
-pubDate: "Feb 17 2025"
+pubDate: 2025-02-17
 cover: "../assets/astro-cloudflare-deep-dive/hero.webp"
-coverAlt: "Glatte, dunkle Steine in einem ruhigen Gewässer, umgeben von konzentrischen Wasserkreisen. Die Steine sind teilweise eingetaucht und erzeugen eine meditative, zen-artige Atmosphäre."
-colors: ["#555020", "#465213"]
+coverAlt: "Ein Baum auf einer Wolke über den Wellen, darüber eine Sternschnuppe."
 tags: ["Astro", "Cloudflare", "Web"]
 translated: true
 reference: "astro-cloudflare-deep-dive"

@@ -1,10 +1,9 @@
 ---
 title: "Creating my own Rewind alternative"
 description: "I'm building my own local-first alternative to Rewind, and in this post, I'm sharing my wishlist. Privacy, enhanced search, performance, backups, and AI integration are key features I'm aiming for in this screen memory tool. Read about my motivations and the features I plan to implement."
-pubDate: "Feb 28 2025"
+pubDate: 2025-02-28
 cover: "../assets/my-rewind-alternative/hero.webp"
-coverAlt: "A symmetrical corridor lined with tall, arching pillars, bathed in warm orange and red hues, leading towards a bright, illuminated end. The reflective floor enhances the vibrant colors, creating a surreal, dreamlike atmosphere."
-colors: ["#AA291D", "#E8733C"]
+coverAlt: "A crescent moon above a red and gold hourglass."
 tags: ["MacOS", "Productivity", "Rewind"]
 reference: "my-rewind-alternative"
 ---

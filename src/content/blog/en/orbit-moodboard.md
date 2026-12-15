@@ -1,10 +1,9 @@
 ---
 title: "Project Orbit: Moodboard and themes"
 description: "I'm exploring visual themes and aesthetics for 'Orbit,' my new Rewind alternative. Themes like retrofuturism, analog clocks and VHS tapes help capture a nostalgic yet forward-looking vibe — shaping the product's identity, branding, and overall user experience."
-pubDate: "Mar 11 2025"
+pubDate: 2025-03-11
 cover: "../assets/orbit-moodboard/hero.webp"
-coverAlt: "A view of a celestial body, resembling a moon, partially illuminated against a dark, starry background. The lower part of the image features a soft gradient transitioning from dark to light."
-colors: ["#4C1743", "#AD5459"]
+coverAlt: "A spiral shell and red coral on a sandy beach."
 tags: ["Orbit", "Design", "Moodboard"]
 reference: "orbit-moodboard"
 ---

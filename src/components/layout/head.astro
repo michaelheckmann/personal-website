@@ -1,24 +1,11 @@
 ---
 import { Font } from "astro:assets";
 
-import { ensureTrailingSlash } from "@/lib/routing";
-import type { Locales } from "@/i18n/i18n-types";
+import { removeLocaleFromPath } from "@/lib/routing";
+import type { SiteConfig as Props } from "@/lib/types";
+import { locales } from "@/i18n/i18n-util";
 
 import JsonLd from "./json-ld.astro";
-
-interface Props {
-  lang: Locales;
-  title: string;
-  description: string;
-  image?: string;
-  translationLinks?: { lang: string; href: string }[];
-  blogPost?: {
-    pubDate: Date;
-    updatedDate?: Date;
-    tags?: string[];
-  };
-  isIndex?: boolean;
-}
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const siteThemeColor = "#050710";
@@ -30,16 +17,12 @@ const image = Astro.props.image ?? "/og-image.jpg";
 const imageUrl = new URL(image, Astro.url);
 
 const { origin, pathname } = canonicalURL;
-const rawPathname = pathname.split("/").filter(Boolean).slice(1).join("/");
-const localizedPathname = rawPathname ? `${rawPathname}/` : "";
-const germanUrl = new URL(`/de/${localizedPathname}`, origin);
-const englishUrl = new URL(`/en/${localizedPathname}`, origin);
-const translationLinks = (
-  Astro.props.translationLinks ?? [
-    { lang: "de", href: germanUrl.toString() },
-    { lang: "en", href: englishUrl.toString() },
-  ]
-).map(({ lang, href }) => ({ lang, href: ensureTrailingSlash(href) }));
+const translationLinks =
+  Astro.props.translationLinks ??
+  locales.map((lang) => ({
+    lang,
+    href: `/${lang}${removeLocaleFromPath(pathname)}`,
+  }));
 const englishFallback = translationLinks.find(({ lang }) => lang === "en");
 const hreflangLinks = englishFallback
   ? [...translationLinks, { lang: "x-default", href: englishFallback.href }]
@@ -78,7 +61,7 @@ const isBlogPost = !!blogPost;
 <!-- Href Lang -->
 {
   hreflangLinks.map(({ lang, href }) => (
-    <link rel="alternate" href={href} hreflang={lang} />
+    <link rel="alternate" href={new URL(href, origin)} hreflang={lang} />
   ))
 }
 

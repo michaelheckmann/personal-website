@@ -1,10 +1,9 @@
 ---
 title: "Design für verschwommene Erinnerungen: Warum ich mich von Keyword-First verabschiedet habe"
 description: "Warum ich die Suchleiste von Orbit durch eine visuelle Timeline ersetzt habe. Ein Einblick in das Design eines Entry Points, der dazu passt, wie wir uns tatsächlich erinnern."
-pubDate: "Mar 20 2026"
+pubDate: 2026-03-20
 cover: "../assets/search-redesign/hero.webp"
-coverAlt: "Ein unscharfes Schwarz-Weiß-Foto im Vintage-Stil von einer Pinnwand voller Notizen, Polaroidfotos und kleinen getrockneten Blumen, das die fragmentierte Natur der Erinnerung darstellt."
-colors: ["#CDC4B2", "#90847C"]
+coverAlt: "Eine hängende Laterne mit geschwungenen Lichtstrahlen vor dunklem Himmel."
 tags: ["Entwicklung", "Orbit", "Design"]
 translated: true
 reference: "search-redesign"

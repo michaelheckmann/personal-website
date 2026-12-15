@@ -1,10 +1,9 @@
 ---
 title: "Type-safe Electron IPC with TypeScript"
 description: "I show how to build a type-safe IPC layer in Electron using typed IPC wrappers. You'll see how types flow from handlers to the renderer, how I register handlers safely, and what trade-offs this structure introduces."
-pubDate: "Dec 04 2025"
+pubDate: 2025-12-04
 cover: "../assets/electron-ipc-architecture/hero.webp"
-coverAlt: "Aerial view of terraced hills at dawn with sunlight beams breaking through clouds and casting dramatic light and shadow across the stepped fields."
-colors: ["#768176", "#3C729C"]
+coverAlt: "A white dove carries a sealed letter through a starry sky."
 tags: ["Orbit", "Development", "Electron"]
 reference: "electron-ipc-architecture"
 ---

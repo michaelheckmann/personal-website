@@ -1,10 +1,9 @@
 ---
 title: "Design details from the new Orbit website"
 description: "I break down some of the design choices I'm most proud of on the new Orbit website: chromatic aberration effects, custom easing functions and retro icons."
-pubDate: "Nov 6 2025"
+pubDate: 2025-11-06
 cover: "../assets/orbit-website-details/hero.webp"
-coverAlt: "Fisheye-style close-up of a textured asphalt surface with two round pebbles casting shadows and a small brown leaf beside them, the scene framed by a blue-vignette around the edges."
-colors: ["#192694", "#538CB1"]
+coverAlt: "A magnifying glass enlarges a red flower on a winding vine."
 tags: ["Orbit", "Development", "Design"]
 reference: "orbit-website-details"
 ---

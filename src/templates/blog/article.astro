@@ -16,40 +16,35 @@ import RelatedPosts from "./components/related-posts.astro";
 import Toc from "./components/toc.astro";
 
 type Props = CollectionEntry<"blog"> & {
+  alternate?: string;
   relatedPosts: CollectionEntry<"blog">[];
 };
 
-const { id, data, relatedPosts } = Astro.props;
+const { alternate, data, relatedPosts } = Astro.props;
 const t = getTranslation("blog");
 ---
 
-<Header back={{ href: getLocalHref("/blog"), text: t.viewAll() }} />
+<Header
+  alternate={alternate}
+  back={{
+    href: getLocalHref("/blog"),
+    text: getTranslation("home").building.writing(),
+  }}
+/>
 <Section
   _title="blog"
   class="flex max-w-none flex-col items-center justify-center gap-12 pt-12 pb-12"
 >
   <Toc {...Astro.props} />
-  <div class="relative h-96 w-full max-w-7xl lg:h-128">
-    <div
-      class="absolute top-1/2 left-1/10 z-0 h-1/2 w-4/5 bg-radial from-red-500 opacity-20 blur-3xl"
-      style={{
-        "--tw-gradient-from": data.colors[0],
-        "--tw-gradient-to": data.colors[1],
-      }}
-    >
-    </div>
-    <Image
-      src={data.cover}
-      alt={data.coverAlt}
-      class="absolute inset-0 z-10 size-full rounded-4xl bg-radial from-red-500 object-cover shadow-xl"
-      style={{
-        "--tw-gradient-from": `${data.colors[0]}20`,
-        "--tw-gradient-to": `${data.colors[1]}20`,
-      }}
-    />
-  </div>
+  <Image
+    src={data.cover}
+    alt={data.coverAlt}
+    widths={[480, 960, 1280, data.cover.width]}
+    sizes="(max-width: 1280px) 100vw, 1280px"
+    class="shadow-gold/10 h-auto w-full max-w-7xl rounded-4xl shadow-xl"
+  />
   <div class="flex w-full flex-col items-center gap-4">
-    {data.translated && <ArticleLangSwitch id={id} />}
+    {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
     <ArticleContent {...Astro.props} />
   </div>
 </Section>
@@ -57,5 +52,8 @@ const t = getTranslation("blog");
 <Section _title="newsletter" class="pb-32">
   <Newsletter />
 </Section>
-<Footer back={{ href: getLocalHref("/blog"), text: t.viewAll() }} />
+<Footer
+  alternate={alternate}
+  back={{ href: getLocalHref("/blog"), text: t.viewAll() }}
+/>
 <ScrollTopButton />

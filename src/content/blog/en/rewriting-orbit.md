@@ -1,10 +1,9 @@
 ---
 title: "Rewriting Orbit: what changed and why"
 description: "A complete rebuild of Orbit. I walk through the new capture engine, the lighter interface, and the storage flexibility I've been working toward."
-pubDate: "Jun 25 2026"
+pubDate: 2026-06-25
 cover: "../assets/rewriting-orbit/hero.webp"
-coverAlt: "An extremely soft-focus close-up of a delicate pink flower against a dark green, grainy background."
-colors: ["#ECAEB0", "#F6C7C0"]
+coverAlt: "A snake coils around the stem of a red rose."
 tags: ["Development", "Orbit", "Design"]
 reference: "rewriting-orbit"
 ---

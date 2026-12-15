@@ -1,17 +1,12 @@
 ---
+import { getImage } from "astro:assets";
 import { getCollection, type CollectionEntry } from "astro:content";
 
-import {
-  ensureTrailingSlash,
-  extractLocaleFromPath,
-  removeLocaleFromPath,
-} from "@/lib/routing";
 import type { SiteConfig } from "@/lib/types";
 import Layout from "@/components/layout/layout.astro";
 import { ensureLang, setLanguage } from "@/i18n/translation";
 import ArticleTemplate from "@/templates/blog/article.astro";
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const lang = ensureLang(Astro.params.lang);
 setLanguage(lang);
 
@@ -29,18 +24,18 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"blog">;
 
 const posts = await getCollection("blog");
-const references = posts.filter((post) => {
-  return post.data.reference === Astro.props.data.reference;
-});
+const { data, id } = Astro.props;
+const translationLinks = posts
+  .filter((post) => post.data.reference === data.reference)
+  .map(({ id }) => {
+    const [lang, ...slug] = id.split("/");
+    return { lang, href: `/${lang}/blog/${slug.join("/")}/` };
+  });
+const alternate = translationLinks.find((link) => link.lang !== lang)?.href;
 
-const currentTags = new Set(
-  Astro.props.data.tags.map((tag) => tag.toLocaleLowerCase()),
-);
+const currentTags = new Set(data.tags.map((tag) => tag.toLocaleLowerCase()));
 const relatedPosts = posts
-  .filter(
-    (post) =>
-      post.id !== Astro.props.id && post.id.startsWith(`${lang}/`),
-  )
+  .filter((post) => post.id !== id && post.id.startsWith(`${lang}/`))
   .map((post) => ({
     post,
     sharedTags: post.data.tags.filter((tag) =>
@@ -55,27 +50,32 @@ const relatedPosts = posts
   .slice(0, 3)
   .map(({ post }) => post);
 
+const image = await getImage({
+  src: data.cover,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+  quality: 89,
+});
 const config: SiteConfig = {
   lang,
-  title: Astro.props.data.title,
-  description: Astro.props.data.description,
-  image: Astro.props.data.cover.src,
-  translationLinks: references.map((ref) => {
-    const lang = extractLocaleFromPath(ref.id);
-    const path = ensureTrailingSlash(
-      `/${lang}/blog/${removeLocaleFromPath(ref.id)}`,
-    );
-    return { lang, href: `${new URL(path, canonicalURL.origin)}` };
-  }),
+  title: data.title,
+  description: data.description,
+  image: image.src,
+  translationLinks,
   blogPost: {
-    pubDate: Astro.props.data.pubDate,
-    updatedDate: Astro.props.data.updatedDate,
-    tags: Astro.props.data.tags,
+    pubDate: data.pubDate,
+    updatedDate: data.updatedDate,
+    tags: data.tags,
   },
 };
-setLanguage(config.lang);
 ---
 
 <Layout {...config}>
-  <ArticleTemplate {...Astro.props} relatedPosts={relatedPosts} />
+  <ArticleTemplate
+    {...Astro.props}
+    relatedPosts={relatedPosts}
+    alternate={alternate}
+  />
 </Layout>
