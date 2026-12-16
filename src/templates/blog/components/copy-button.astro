@@ -4,107 +4,152 @@ import { getTranslation } from "@/i18n/translation";
 const t = getTranslation("blog");
 ---
 
-<div
-  id="copy-tooltip"
-  data-copy-text={t.copy()}
-  data-copied-text={t.copied()}
-  class="absolute top-0 left-0 z-50 w-max rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-sm text-zinc-400 opacity-0 shadow-sm transition-opacity duration-300"
->
-  {t.copy()}
-</div>
-<script>
-  import { computePosition, flip, offset, shift } from "@floating-ui/dom";
+<script is:inline define:vars={{ label: t.copy(), copied: t.copied() }}>
+  // Expressive Code creates .feedback only after a successful copy. Give each
+  // message its own animation and release the plugin's single-message guard.
+  const confirmations = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const message of record.addedNodes) {
+        if (!message.classList?.replace("feedback", "copy-flight")) continue;
+        const previous = message.previousElementSibling;
+        const drift =
+          previous &&
+          parseFloat(previous.style.getPropertyValue("--drift")) < -22
+            ? Math.random() * 26 - 8
+            : Math.random() * 42 - 78;
+        message.style.setProperty("--drift", drift + "px");
+        message.style.setProperty("--rise", -70 - Math.random() * 38 + "px");
+        message.style.setProperty("--tilt", Math.random() * 26 - 13 + "deg");
+        message.addEventListener("animationend", () => message.remove(), {
+          once: true,
+        });
+      }
+    }
+  });
 
-  const copyButtons = document.getElementsByClassName("copy");
-  const tooltip = document.getElementById("copy-tooltip");
-
-  // Set transition for opacity, transform, and filter for blur
-  if (tooltip) {
-    tooltip.style.transition =
-      "opacity 300ms cubic-bezier(0.25,0.46,0.45,0.94), transform 300ms cubic-bezier(0.25,0.46,0.45,0.94), filter 300ms cubic-bezier(0.25,0.46,0.45,0.94)";
-    tooltip.style.transform = "translateY(10px)";
-    tooltip.style.filter = "blur(2px)";
+  for (const copy of document.querySelectorAll(".prose .cn-show-copy .copy")) {
+    const button = copy.querySelector("button");
+    button.removeAttribute("title");
+    button.setAttribute("aria-label", label);
+    button.dataset.copied = copied;
+    confirmations.observe(copy.querySelector("[aria-live]"), {
+      childList: true,
+    });
   }
-
-  const updatePosition = (button: Element) => {
-    computePosition(button, tooltip!, {
-      placement: "top",
-      middleware: [offset(6), flip(), shift({ padding: 5 })],
-    }).then(({ x, y }) => {
-      Object.assign(tooltip!.style, {
-        left: `${x}px`,
-        top: `${y}px`,
-      });
-    });
-  };
-
-  const showTooltip = (button: Element) => {
-    tooltip!.style.opacity = "1";
-    tooltip!.style.transform = "translateY(0)";
-    tooltip!.style.filter = "blur(0)";
-    updatePosition(button);
-  };
-
-  const hideTooltip = () => {
-    tooltip!.style.opacity = "0";
-    tooltip!.style.transform = "translateY(10px)";
-    tooltip!.style.filter = "blur(2px)";
-  };
-
-  const onButtonClick = (button: Element) => {
-    const { copyText, copiedText } = tooltip!.dataset;
-
-    if (tooltip) {
-      // Apply blur before showing Copied text
-      tooltip.style.filter = "blur(4px)";
-      setTimeout(() => {
-        tooltip.innerText = copiedText ?? "Copied!";
-        updatePosition(button);
-        tooltip.style.filter = "blur(0)";
-      }, 100);
-
-      setTimeout(() => {
-        // Apply blur before resetting text
-        tooltip.style.filter = "blur(4px)";
-        setTimeout(() => {
-          tooltip.innerText = copyText ?? "Copy";
-          updatePosition(button);
-          tooltip.style.filter = "blur(0)";
-        }, 100);
-      }, 3000);
-    }
-  };
-
-  const registerTooltips = () => {
-    if (!tooltip || !copyButtons.length) {
-      return;
-    }
-
-    Array.from(copyButtons).forEach((button) => {
-      // Remove the title from the button since we're using a custom tooltip
-      button.getElementsByTagName("button").item(0)?.removeAttribute("title");
-
-      button.addEventListener("mouseenter", () => showTooltip(button));
-      button.addEventListener("mouseleave", hideTooltip);
-      button.addEventListener("focus", () => showTooltip(button));
-      button.addEventListener("blur", hideTooltip);
-      button.addEventListener("click", () => onButtonClick(button));
-    });
-  };
-
-  registerTooltips();
 </script>
+
 <style is:global>
-  /* Hide the default "on copied" tooltip */
-  .expressive-code .feedback {
-    display: none !important;
+  .prose .expressive-code .frame:not(.cn-show-copy) .copy {
+    display: none;
   }
-  /* Adjust the default button styles */
-  .expressive-code button {
-    border-radius: 0.5rem !important;
+
+  .prose .expressive-code:has(.cn-show-copy .copy) {
+    --copy-visibility: 1;
+    --gap-center: right 41px top 4px;
+
+    /* Alternate frames rotate their border artwork by half a turn. */
+    &:nth-child(even) {
+      --gap-center: left 40px bottom 6px;
+    }
+
+    &::after {
+      mask: radial-gradient(
+        circle at var(--gap-center),
+        transparent var(--gap, 17px),
+        black calc(var(--gap, 17px) + 1px)
+      );
+    }
+
+    @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+      &:not(:hover, :focus-within) {
+        --copy-visibility: 0;
+        --gap: 0px;
+      }
+    }
   }
-  /* Adjust the vertical position of the copy button if the window is a terminal */
-  .expressive-code .is-terminal .copy {
-    inset-block-start: calc(-4.5px + var(--button-spacing)) !important;
+
+  .prose .expressive-code .frame.cn-show-copy .copy {
+    inset: -27px 9px auto auto;
+    gap: 0;
+    z-index: 1;
+  }
+
+  .prose .expressive-code .frame .copy button {
+    width: 44px;
+    height: 44px;
+    opacity: var(--copy-visibility);
+    /* Switch the icon and the gap in the same paint. */
+    transition: color 120ms ease;
+    background: transparent;
+    color: var(--color-fibre);
+  }
+
+  .prose .expressive-code .copy button div,
+  .prose .expressive-code .copy button::before {
+    display: none;
+  }
+
+  .prose .expressive-code .copy button::after {
+    inset: 0;
+    margin: 0;
+    background: currentColor;
+    mask: url("../../../assets/loose-leaves.svg") center / 25px no-repeat;
+  }
+
+  .prose .expressive-code .frame .copy button:is(:hover, :focus-visible) {
+    color: var(--color-sun);
+  }
+
+  .prose .expressive-code .frame .copy button:focus-visible {
+    outline: 1px solid var(--color-gold-light);
+    outline-offset: -5px;
+    border-radius: 50%;
+  }
+
+  .prose .expressive-code .copy .copy-flight {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: max-content;
+    pointer-events: none;
+    white-space: nowrap;
+    font: italic 1rem/1.2 var(--im-fell);
+    color: var(--color-gold-light);
+    animation: copy-away 1.15s ease-out forwards;
+  }
+
+  @keyframes copy-away {
+    0% {
+      opacity: 0;
+      transform: scale(0.25);
+    }
+    14% {
+      opacity: 1;
+      transform: translate(calc(var(--drift) * 0.18), -24px) scale(1);
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift), var(--rise)) rotate(var(--tilt));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prose .expressive-code .copy .copy-flight {
+      translate: -50% -180%;
+      animation: copy-fade 1.15s forwards;
+    }
+  }
+
+  @keyframes copy-fade {
+    65% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
   }
 </style>

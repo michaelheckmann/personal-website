@@ -53,7 +53,7 @@ const date = new Intl.DateTimeFormat(
     </h1>
     <PublisherSeal art={art} cover={data.cover} coverAlt={data.coverAlt} />
   </div>
-  <div id="article-opening" class="mx-auto max-w-[38rem]">
+  <div id="article-opening" class="mx-auto max-w-[36rem]">
     {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
     <ArticleContent {...Astro.props} />
   </div>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#dfc697" stroke-linecap="round">
+  <!-- The outer 16px form fixed corners. The four strokes overlap at the joins. -->
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".19" numOctaves="3" seed="7" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#ink)">
+    <path d="M5 13Q5 4 14 5C43 4 64 6 99 5S150 4 176 5Q205 6 230 5T290 5L348 4Q355 4 355 12"/>
+    <path d="M354 8Q356 37 355 67T356 115L355 153Q354 183 356 224Q357 236 344 235"/>
+    <path d="M350 234Q310 236 287 235T221 235Q182 236 150 234L88 235Q59 233 15 236Q4 236 5 226"/>
+    <path d="M6 231Q4 200 5 176L4 126Q6 87 5 62T5 9"/>
+    <path opacity=".6" stroke-width=".7" d="M3 32Q1 3 12 3L65 4M267 237L344 237Q358 237 357 215M353 36L354 88M8 234L43 233"/>
+  </g>
+</svg>

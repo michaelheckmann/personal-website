@@ -98,7 +98,9 @@ export default defineConfig({
         "astro:config:setup"({ command, updateConfig }) {
           // Astro check and sync otherwise evict the running Cloudflare server entry.
           if (command === "dev") {
-            updateConfig({ vite: { cacheDir: "node_modules/.vite-astro-dev" } });
+            updateConfig({
+              vite: { cacheDir: "node_modules/.vite-astro-dev" },
+            });
           }
         },
       },
@@ -129,17 +131,20 @@ export default defineConfig({
       themes: [shikiTheme],
       plugins: [addClassnamesPlugin()],
       styleOverrides: {
+        codeBackground: "var(--code-panel)",
         codeFontFamily: "var(--xenon)",
+        codeFontSize: "0.8125rem",
+        scrollbarThumbColor: "var(--code-scroll-thumb)",
+        scrollbarThumbHoverColor: "var(--code-scroll-thumb-hover)",
         frames: {
-          terminalBackground: "#18181b", // zinc-900
-          terminalTitlebarBackground: "#27272a", // zinc-800
-          editorBackground: "#18181b", // zinc-900
-          inlineButtonBackground: "#18181b", // zinc-900
-          inlineButtonBorder: "#52525b", // zinc-600
-          inlineButtonForeground: "#a1a1aa", // zinc-400
+          terminalBackground: "var(--code-panel)",
+          editorTabBarBackground: "var(--code-titlebar)",
+          editorActiveTabBackground: "var(--code-panel)",
+          inlineButtonBackground: "var(--code-panel)",
+          inlineButtonBorder: "var(--color-twine)",
+          inlineButtonForeground: "var(--color-fibre)",
           editorTabBorderRadius: "0.5em",
-          frameBoxShadowCssValue:
-            "0px 5.5px 3.6px rgba(0, 0, 0, 0.024), 0px 15.2px 10px rgba(0, 0, 0, 0.035), 0px 36.5px 24.1px rgba(0, 0, 0, 0.046), 0px 121px 80px rgba(0, 0, 0, 0.07)",
+          frameBoxShadowCssValue: "none",
         },
         borderRadius: "0.5rem",
       },
@@ -166,6 +171,10 @@ export default defineConfig({
     }),
   },
   build: {
-    assetsPrefix: "https://heckmann-app.b-cdn.net",
+    // Expressive Code also uses this prefix for its dev server assets.
+    assetsPrefix:
+      process.env.NODE_ENV === "production"
+        ? "https://heckmann-app.b-cdn.net"
+        : undefined,
   },
 });
