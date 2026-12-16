@@ -1,49 +1,59 @@
 ---
-import { Image } from "astro:assets";
 import { type CollectionEntry } from "astro:content";
 
+import type { EssayArt } from "@/lib/essay-art";
 import { getLocalHref } from "@/lib/routing";
-import Footer from "@/components/footer.astro";
-import Header from "@/components/header.astro";
 import Newsletter from "@/components/newsletter/newsletter.astro";
-import ScrollTopButton from "@/components/scroll-top-button.astro";
+import PageNavigation from "@/components/page-navigation.astro";
 import Section from "@/components/section.astro";
-import { getTranslation } from "@/i18n/translation";
+import { ensureLang, getTranslation } from "@/i18n/translation";
 
 import ArticleContent from "./components/article-content.astro";
 import ArticleLangSwitch from "./components/article-lang-switch.astro";
+import PublisherSeal from "./components/publisher-seal.astro";
 import RelatedPosts from "./components/related-posts.astro";
 import Toc from "./components/toc.astro";
 
 type Props = CollectionEntry<"blog"> & {
+  art: EssayArt;
   alternate?: string;
   relatedPosts: CollectionEntry<"blog">[];
 };
 
-const { alternate, data, relatedPosts } = Astro.props;
+const { alternate, art, data, relatedPosts } = Astro.props;
 const t = getTranslation("blog");
+const navigation = {
+  alternate,
+  title: getTranslation("home").building.writing(),
+  back: { href: getLocalHref("/blog"), text: t.viewAll() },
+} as const;
+const date = new Intl.DateTimeFormat(
+  ensureLang(Astro.params.lang) === "de" ? "de-DE" : "en-GB",
+  {
+    dateStyle: "long",
+    timeZone: "UTC",
+  },
+).format(data.pubDate);
 ---
 
-<Header
-  alternate={alternate}
-  back={{
-    href: getLocalHref("/blog"),
-    text: getTranslation("home").building.writing(),
-  }}
-/>
-<Section
-  _title="blog"
-  class="flex max-w-none flex-col items-center justify-center gap-12 pt-12 pb-12"
->
+<PageNavigation {...navigation} titleTag="p" />
+<Section _title="blog" class="px-5 pt-9 pb-16 sm:px-8 sm:pt-14">
   <Toc {...Astro.props} />
-  <Image
-    src={data.cover}
-    alt={data.coverAlt}
-    widths={[480, 960, 1280, data.cover.width]}
-    sizes="(max-width: 1280px) 100vw, 1280px"
-    class="shadow-gold/10 h-auto w-full max-w-7xl rounded-4xl shadow-xl"
-  />
-  <div class="flex w-full flex-col items-center gap-4">
+  <div class="font-display text-center">
+    <time
+      class="text-gold text-lg italic sm:text-xl"
+      datetime={data.pubDate.toISOString().slice(0, 10)}
+    >
+      {date}
+    </time>
+    <h1
+      class="text-cream mx-auto mt-3 max-w-2xl text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere"
+    >
+      {data.title}
+    </h1>
+    <PublisherSeal art={art} cover={data.cover} coverAlt={data.coverAlt} />
+  </div>
+  <div id="article-opening" class="mx-auto max-w-[38rem]">
     {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
     <ArticleContent {...Astro.props} />
   </div>
@@ -52,8 +62,4 @@ const t = getTranslation("blog");
 <Section _title="newsletter" class="pb-32">
   <Newsletter />
 </Section>
-<Footer
-  alternate={alternate}
-  back={{ href: getLocalHref("/blog"), text: t.viewAll() }}
-/>
-<ScrollTopButton />
+<PageNavigation {...navigation} as="footer" titleTag="p" />

@@ -4,6 +4,11 @@ description: "I'm exploring visual themes and aesthetics for 'Orbit,' my new Rew
 pubDate: 2025-03-11
 cover: "../assets/orbit-moodboard/hero.webp"
 coverAlt: "A spiral shell and red coral on a sandy beach."
+art:
+  line: wave
+  ink: sea
+  left: koi
+  right: star-squat
 tags: ["Orbit", "Design", "Moodboard"]
 reference: "orbit-moodboard"
 ---

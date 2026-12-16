@@ -4,6 +4,11 @@ description: "Build a multi-key shortcut system that lets you trigger different 
 pubDate: 2025-02-10
 cover: "../assets/multi-key-shortcuts/hero.webp"
 coverAlt: "Three golden keys tied together with a red bow."
+art:
+  line: vine
+  ink: garden
+  left: key
+  right: key
 tags: ["MacOS", "Productivity", "Raycast"]
 reference: "multi-key-shortcuts"
 ---

@@ -9,12 +9,12 @@ const t = getTranslation("blog");
 const locale = $lang.get();
 ---
 
-<div class="w-full max-w-2xl">
+<div class="text-fibre mb-5 w-full max-w-2xl">
   <p class="font-medium">
-    <span>{t.autoTranslated()}</span>
+    <span>{t.autoTranslated()}</span>{" "}
     <Link
       href={Astro.props.href}
-      class="p-0 text-base text-zinc-400 underline underline-offset-2 focus-visible:px-2 focus-visible:py-1"
+      class="p-0 text-base text-gold-light hover:text-sun underline underline-offset-2 focus-visible:px-2 focus-visible:py-1"
     >
       {locale === "de" ? t.english() : t.german()}
     </Link>

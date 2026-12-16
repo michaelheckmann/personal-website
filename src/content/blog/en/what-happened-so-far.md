@@ -4,6 +4,11 @@ description: "An honest update on Orbit's development journey: the challenges of
 pubDate: 2025-10-19
 cover: "../assets/what-happened-so-far/hero.webp"
 coverAlt: "A winding path leads over green hills toward a golden sun."
+art:
+  line: wave
+  ink: sun
+  left: sun
+  right: crescent
 tags: ["Orbit", "Development", "Entrepreneur"]
 reference: "what-happened-so-far"
 ---

@@ -4,6 +4,11 @@ description: "Why I've replaced Orbit's search bar with a visual timeline. A loo
 pubDate: 2026-03-20
 cover: "../assets/search-redesign/hero.webp"
 coverAlt: "A hanging lantern surrounded by curls of light against a dark sky."
+art:
+  line: orbit
+  ink: sky
+  left: moth
+  right: evening-star
 tags: ["Development", "Orbit", "Design"]
 reference: "search-redesign"
 ---

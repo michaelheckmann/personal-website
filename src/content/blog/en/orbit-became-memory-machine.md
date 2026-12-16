@@ -4,6 +4,11 @@ description: "How do you find a good name for your product? I share how I came u
 pubDate: 2026-12-04
 cover: "../assets/orbit-became-memory-machine/hero.webp"
 coverAlt: "The Memory Machine emblem framed by a golden circle and stars."
+art:
+  line: orbit
+  ink: orbit
+  left: north-star
+  right: comet
 tags: ["Orbit", "Memory Machine", "Design"]
 reference: "orbit-became-memory-machine"
 ---

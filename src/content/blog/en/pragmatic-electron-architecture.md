@@ -4,6 +4,11 @@ description: "How Orbit for macOS is built: Electron + Swift CLI, narrow typed I
 pubDate: 2025-10-26
 cover: "../assets/pragmatic-electron-architecture/hero.webp"
 coverAlt: "Two swallows circle a stone tower topped by a red flag."
+art:
+  line: vine
+  ink: garden
+  left: songbird
+  right: messenger
 tags: ["Orbit", "Development", "Electron"]
 reference: "pragmatic-electron-architecture"
 ---

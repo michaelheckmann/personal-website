@@ -4,6 +4,11 @@ description: "I show how to build a type-safe IPC layer in Electron using typed 
 pubDate: 2025-12-04
 cover: "../assets/electron-ipc-architecture/hero.webp"
 coverAlt: "A white dove carries a sealed letter through a starry sky."
+art:
+  line: orbit
+  ink: sky
+  left: messenger
+  right: north-star
 tags: ["Orbit", "Development", "Electron"]
 reference: "electron-ipc-architecture"
 ---

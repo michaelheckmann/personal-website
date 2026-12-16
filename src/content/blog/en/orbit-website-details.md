@@ -4,6 +4,11 @@ description: "I break down some of the design choices I'm most proud of on the n
 pubDate: 2025-11-06
 cover: "../assets/orbit-website-details/hero.webp"
 coverAlt: "A magnifying glass enlarges a red flower on a winding vine."
+art:
+  line: vine
+  ink: garden
+  left: rose-side
+  right: rose-open
 tags: ["Orbit", "Development", "Design"]
 reference: "orbit-website-details"
 ---

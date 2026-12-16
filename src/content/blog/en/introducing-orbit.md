@@ -4,6 +4,11 @@ description: "I'm introducing the early access program for Orbit, a Mac app I've
 pubDate: 2025-05-08
 cover: "../assets/introducing-orbit/hero.webp"
 coverAlt: "A ringed planet above clouds in a deep blue sky."
+art:
+  line: orbit
+  ink: sky
+  left: crescent
+  right: comet
 tags: ["MacOS", "Productivity", "Orbit"]
 reference: "introducing-orbit"
 ---

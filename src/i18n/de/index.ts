@@ -35,7 +35,7 @@ const de = {
     metaTitle: "Blog | Michael Heckmann",
     metaDescription:
       "Ich schreibe über Technologie, Design und den Schnittpunkt beider Disziplinen. Mein Ziel ist es, Wissen zu teilen und Gespräche anzuregen.",
-    viewAll: "Alle Beiträge anzeigen",
+    viewAll: "Alle Artikel",
     relatedPosts: "Ähnliche Beiträge",
     copy: "In Zwischenablage kopieren",
     copied: "Kopiert!",

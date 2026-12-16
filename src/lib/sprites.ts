@@ -36,6 +36,9 @@ const cells = {
 
 export type SpriteName = keyof typeof cells;
 
+// Object.keys loses the literal key types of the sprite sheet.
+export const spriteNames = Object.keys(cells) as SpriteName[];
+
 export function spritePosition(name: SpriteName) {
   const columns = 4;
   const rows = 8;

@@ -4,6 +4,11 @@ description: "I'm building my own local-first alternative to Rewind, and in this
 pubDate: 2025-02-28
 cover: "../assets/my-rewind-alternative/hero.webp"
 coverAlt: "A crescent moon above a red and gold hourglass."
+art:
+  line: orbit
+  ink: sky
+  left: sun
+  right: moon
 tags: ["MacOS", "Productivity", "Rewind"]
 reference: "my-rewind-alternative"
 ---

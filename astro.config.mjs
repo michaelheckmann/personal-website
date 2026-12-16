@@ -8,6 +8,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import rehypeExternalLinks from "rehype-external-links";
 
+import { articleOpening } from "./helpers/markdown/article-opening";
 import { addClassnamesPlugin } from "./helpers/markdown/expressive-code-plugins";
 import shikiTheme from "./helpers/markdown/shiki.json";
 import { baseLocale, locales } from "./src/i18n/i18n-util";
@@ -158,7 +159,10 @@ export default defineConfig({
   vite: { plugins: [tailwindcss()] },
   markdown: {
     processor: unified({
-      rehypePlugins: [[rehypeExternalLinks, { target: "_blank" }]],
+      rehypePlugins: [
+        articleOpening,
+        [rehypeExternalLinks, { target: "_blank" }],
+      ],
     }),
   },
   build: {

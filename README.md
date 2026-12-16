@@ -4,6 +4,10 @@ Simple personal website, built with the vanilla-ts vite starter. Design is heavi
 
 <img width="1367" alt="image" src="https://github.com/user-attachments/assets/1f446395-3413-4c54-829a-43982f69ecfa">
 
+## Writing
+
+See [Art for a blog post](docs/BLOG.md) for seal settings, illustrated initials and German translation overrides.
+
 ## Frozen v1 archive
 
 Visit `/v1/` for the English homepage or `/v1/de/` for German. Astro copies

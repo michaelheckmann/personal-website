@@ -33,7 +33,7 @@ const en = {
     metaTitle: "Blog | Michael Heckmann",
     metaDescription:
       "I write about technology, design, and the intersection of the two. My goal is to share knowledge and spark conversations.",
-    viewAll: "View all posts",
+    viewAll: "All articles",
     relatedPosts: "Related posts",
     copy: "Copy",
     copied: "Copied",

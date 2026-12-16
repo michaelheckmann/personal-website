@@ -2,9 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 
 import { getLocalHref } from "@/lib/routing";
-import Header from "@/components/header.astro";
 import Newsletter from "@/components/newsletter/newsletter.astro";
-import ScrollTopButton from "@/components/scroll-top-button.astro";
+import PageNavigation from "@/components/page-navigation.astro";
 import { getTranslation } from "@/i18n/translation";
 
 import ArticleListItem from "./components/article-list-item.astro";
@@ -18,7 +17,7 @@ const eagerPosts = posts.slice(0, 3);
 const years = Map.groupBy(posts, (post) => post.data.pubDate.getUTCFullYear());
 ---
 
-<Header
+<PageNavigation
   back={{ href: getLocalHref("/") }}
   title={getTranslation("home").building.writing()}
 />
@@ -59,4 +58,3 @@ const years = Map.groupBy(posts, (post) => post.data.pubDate.getUTCFullYear());
     ))
   }
 </div>
-<ScrollTopButton />

@@ -1,0 +1,55 @@
+---
+import { getLocalHref } from "@/lib/routing";
+import { getTranslation } from "@/i18n/translation";
+
+import GildedLink from "./gilded-link.astro";
+import LangSwitch from "./lang-switch.astro";
+import Sprite from "./sprite.astro";
+
+interface Props {
+  as?: "header" | "footer";
+  alternate?: string;
+  title?: string;
+  titleTag?: "h1" | "p";
+  back: { text?: string; href: string };
+}
+
+const { as: Tag = "header", back, title, titleTag: Title = "h1" } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "font-display text-gold-light grid min-h-14 grid-cols-2 gap-x-4 px-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-8 sm:px-[3%]",
+    Tag === "footer" ? "items-end pb-3 md:pb-5" : "items-start pt-3 md:pt-5",
+  ]}
+>
+  <GildedLink href={back.href}
+    >{back.text ?? getTranslation("layout").back()}</GildedLink
+  >
+  <div
+    class:list={[
+      "col-span-full flex text-center text-xl leading-tight max-sm:text-lg sm:col-span-1 sm:col-start-2 sm:row-start-1",
+      Tag === "footer"
+        ? "row-start-1 flex-col-reverse"
+        : "row-start-2 flex-col",
+    ]}
+  >
+    <a
+      href={getLocalHref("/")}
+      rel="home"
+      class="text-gold hover:text-gold-pale focus-visible:outline-gold-light inline-flex min-h-11 items-center justify-center [-webkit-text-stroke-width:0.2px]"
+    >
+      <span class="manicule">Michael Heckmann</span>
+    </a>
+    {
+      title && (
+        <Title class="text-cream -mt-1 flex items-center justify-center gap-2 italic">
+          <Sprite name="evening-star" class="w-5" />
+          {title}
+          <Sprite name="evening-star" class="w-5" />
+        </Title>
+      )
+    }
+  </div>
+  <LangSwitch href={Astro.props.alternate} />
+</Tag>

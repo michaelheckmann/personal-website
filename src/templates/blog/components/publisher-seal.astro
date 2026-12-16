@@ -1,0 +1,198 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import type { EssayArt } from "@/lib/essay-art";
+import type { SpriteName } from "@/lib/sprites";
+import Sprite from "@/components/sprite.astro";
+
+type Props = Pick<CollectionEntry<"blog">["data"], "cover" | "coverAlt"> & {
+  art: EssayArt;
+};
+const { cover, coverAlt, art } = Astro.props;
+const { line, left, right } = art;
+
+// Anchor leaves by the stem and flowers by their centres in the SVG's coordinates.
+type Placement = [SpriteName, number, number, number, number];
+const details: Record<typeof line, Placement[]> = {
+  vine: [
+    ["star-squat", 38, 77, 24, -9],
+    ["spark", 82, 58, 12, 12],
+    ["leaf-small", 136, 74, 42, -148],
+    ["bud", 149, 98, 30, -133],
+    ["leaf-curled", 163, 83, 47, 33],
+    [left, 201, 49, 58, -16],
+    ["leaf-straight", 227, 63, 38, -57],
+    ["leaf-torn", 265, 87, 47, 153],
+    ["star-tall", 273, 44, 21, 12],
+    ["spark", 441, 110, 14, -8],
+    ["leaf-curled", 458, 67, 45, -32],
+    ["bud", 495, 44, 32, 38],
+    [right, 503, 94, 55, 20],
+    ["leaf-small", 520, 80, 36, 55],
+    ["leaf-torn", 551, 70, 50, -139],
+    ["leaf-straight", 585, 78, 42, 31],
+    ["star-tall", 627, 54, 18, -11],
+    ["star-squat", 683, 76, 25, 8],
+  ],
+  orbit: [
+    ["spark", 44, 75, 15, 8],
+    ["star-tall", 127, 46, 26, -8],
+    [left, 203, 91, 56, -10],
+    ["spark", 254, 44, 18, 8],
+    ["star-squat", 460, 103, 27, -18],
+    [right, 518, 56, 61, 8],
+    ["spark", 595, 98, 16, -12],
+    ["star-tall", 657, 76, 25, 16],
+  ],
+  wave: [
+    ["spark", 72, 76, 17, -8],
+    [left, 201, 57, 55, -8],
+    ["ripple-narrow", 202, 97, 72, 0],
+    ["star-tall", 260, 45, 17, 7],
+    ["spark", 455, 56, 16, 9],
+    [right, 514, 51, 53, 10],
+    ["ripple-wide", 520, 99, 82, -3],
+    ["spark", 651, 76, 18, 5],
+  ],
+  gaze: [
+    ["star-squat", 75, 76, 23, -10],
+    [left, 200, 74, 73, -6],
+    ["star-tall", 257, 76, 21, 4],
+    ["spark", 458, 76, 16, 0],
+    [right, 520, 76, 74, 3],
+    ["star-squat", 649, 76, 24, 10],
+  ],
+};
+
+const strokes = {
+  orbit: [
+    "M8 77 Q80 70 153 85 C211 97 253 94 300 67 M420 82 C482 49 514 50 571 67 Q635 82 712 75",
+    "M87 89 C159 86 198 30 302 61 M420 92 C488 117 552 87 627 66",
+  ],
+  wave: [
+    "M6 76 C88 80 114 66 153 77 S202 66 231 78 S273 61 302 76 M418 78 C449 61 460 87 490 76 S538 85 564 76 S651 79 713 75",
+    "M84 82 C124 76 147 84 163 86 M231 86 C255 97 274 69 296 84 M423 86 C453 70 456 95 490 84 M553 88 C589 76 611 85 654 81",
+  ],
+  gaze: [
+    "M10 76 Q64 74 105 77 C148 77 163 42 204 44 S258 73 300 75 M420 76 C458 74 484 108 520 106 S581 74 620 76 Q676 78 712 75",
+    "M106 77 C148 78 165 111 202 108 S254 76 291 75 M431 77 C474 74 483 45 515 45 S573 76 618 76",
+  ],
+};
+---
+
+<div class="seal mx-auto mt-5 mb-7 max-w-[45rem] sm:mt-6 sm:mb-9">
+  <div
+    class="relative left-1/2 aspect-[720/152] min-w-[28rem] -translate-x-1/2"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 720 152"
+      class="text-gold absolute inset-0 size-full"
+    >
+      <defs>
+        <filter id="vine-ink" color-interpolation-filters="sRGB">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".12 .18"
+            numOctaves="3"
+            seed="7"
+            result="grain"></feTurbulence>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="grain"
+            scale="2.2"
+            xChannelSelector="R"
+            yChannelSelector="G"></feDisplacementMap>
+        </filter>
+      </defs>
+      <g filter="url(#vine-ink)">
+        {
+          line === "vine" ? (
+            <g>
+              <g fill="currentColor">
+                <path d="M5 77 Q68 76 103 77 C152 78 175 66 202 72 S256 101 303 73 L305 76 C258 105 228 80 201 74 S151 81 104 79 Q49 77 5 77Z" />
+                <path d="M416 74 C456 48 488 89 533 78 S583 78 621 76 Q669 74 715 77 Q672 76 624 78 C575 81 579 69 534 80 S454 51 418 78Z" />
+              </g>
+              <g fill="none" stroke="currentColor" stroke-linecap="round">
+                <path
+                  stroke-width="1.7"
+                  d="M131 76 C172 72 191 96 222 77 C248 62 218 31 200 51 M263 88 Q241 90 223 104 M586 77 C548 80 521 52 493 72 C467 90 487 121 505 94 M458 67 Q479 68 495 44"
+                />
+                <path
+                  stroke-width="1.2"
+                  d="M90 81 Q138 85 169 77 M181 76 Q164 78 149 98 M270 91 Q290 87 302 80 M422 69 Q442 57 465 65 M536 78 Q550 75 555 55 M556 71 Q598 82 640 81"
+                />
+              </g>
+            </g>
+          ) : (
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d={strokes[line][0]} stroke-width="1.9" />
+              <path
+                d={strokes[line][1]}
+                stroke-width="1.3"
+                stroke-dasharray={line === "orbit" ? "2 6" : undefined}
+              />
+            </g>
+          )
+        }
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path
+            stroke-width="1.6"
+            d="M363 9 C401 9 428 39 427 77 S397 143 359 143 C321 142 293 114 293 75 S324 9 363 9Z"
+          ></path>
+          <path
+            stroke-width="1.1"
+            d="M300 75 C296 31 344 -1 385 19 M425 61 C434 94 406 139 361 139 Q325 139 309 110 M320 132 Q289 111 290 76"
+          ></path>
+        </g>
+      </g>
+    </svg>
+    {
+      details[line].map(([name, x, y, size, angle]) => {
+        const anchor = name.startsWith("leaf-") ? 14 : 50;
+        const base = name === "bud" ? 88 : 50;
+        return (
+          <Sprite
+            name={name}
+            class="absolute"
+            style={{
+              left: (x / 720) * 100 + "%",
+              top: (y / 152) * 100 + "%",
+              width: (size / 720) * 100 + "%",
+              transformOrigin: `${anchor}% ${base}%`,
+              transform: `translate(-${anchor}%, -${base}%) rotate(${angle}deg)`,
+            }}
+          />
+        );
+      })
+    }
+    <Image
+      src={cover}
+      alt={coverAlt}
+      width={360}
+      height={360}
+      fit="cover"
+      quality={92}
+      loading="eager"
+      class="impression absolute top-1/2 left-1/2 aspect-square w-[17.3%] -translate-1/2 -rotate-3 object-cover"
+    />
+  </div>
+</div>
+
+<style>
+  .impression {
+    /* The hand-cut disc occupies 274 of the halo sprite’s 512 pixels. */
+    mask: url("../../../assets/halo-mask.webp?inline") center / 180% no-repeat;
+  }
+
+  .seal {
+    overflow: clip;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6% 94%,
+      transparent
+    );
+  }
+</style>

@@ -4,6 +4,11 @@ description: "This post guides you through setting up an Astro project with serv
 pubDate: 2025-02-17
 cover: "../assets/astro-cloudflare-deep-dive/hero.webp"
 coverAlt: "A tree on a cloud above the waves, with a shooting star overhead."
+art:
+  line: wave
+  ink: sea
+  left: sprig
+  right: comet
 tags: ["Astro", "Cloudflare", "Web"]
 reference: "astro-cloudflare-deep-dive"
 ---

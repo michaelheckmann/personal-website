@@ -4,6 +4,11 @@ description: "I explore the space between inspiration and creation, and how expo
 pubDate: 2026-03-06
 cover: "../assets/the-gap/hero.webp"
 coverAlt: "A hand reaches toward a star beneath an eye in a cloud."
+art:
+  line: gaze
+  ink: amber
+  left: eye-open
+  right: eye-closed
 tags: ["Development", "Creativity", "Inspiration"]
 reference: "the-gap"
 ---

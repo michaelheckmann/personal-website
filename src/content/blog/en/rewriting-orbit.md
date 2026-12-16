@@ -4,6 +4,11 @@ description: "A complete rebuild of Orbit. I walk through the new capture engine
 pubDate: 2026-06-25
 cover: "../assets/rewriting-orbit/hero.webp"
 coverAlt: "A snake coils around the stem of a red rose."
+art:
+  line: vine
+  ink: garden
+  left: serpent
+  right: rose-open
 tags: ["Development", "Orbit", "Design"]
 reference: "rewriting-orbit"
 ---
