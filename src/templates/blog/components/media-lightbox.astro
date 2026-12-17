@@ -1,0 +1,165 @@
+<style is:global>
+  .gallery-bunny {
+    --controls-inset: 12px;
+    --controls-bottom: 12px;
+    --controls-padding: 4px;
+    --controls-gap: 8px;
+    --controls-radius: 10px;
+    --controls-bg: #18181b;
+    --controls-opacity: 0.84;
+    --controls-color: #fafafa;
+    --controls-hover-opacity: 0.14;
+    --controls-fade: 0.16s;
+    --control-size: 32px;
+    --control-icon-size: 18px;
+    --seek-track-size: 4px;
+    --seek-thumb-size: 12px;
+    --seek-color: #fafafa;
+
+    position: relative;
+    cursor: pointer;
+    touch-action: manipulation;
+    aspect-ratio: var(--video-aspect-ratio);
+    border-radius: 0.5rem;
+    background: var(--color-zinc-950);
+    width: min(100%, calc(100cqh * (var(--video-aspect-ratio))));
+  }
+  .gallery-bunny iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-zinc-950);
+    pointer-events: none;
+  }
+  .gallery-bunny .video-controls {
+    cursor: default;
+    position: absolute;
+    inset-inline: var(--controls-inset);
+    bottom: var(--controls-bottom);
+    display: flex;
+    align-items: center;
+    gap: var(--controls-gap);
+    padding: var(--controls-padding);
+    border-radius: var(--controls-radius);
+    color: var(--controls-color);
+    background: color-mix(
+      in srgb,
+      var(--controls-bg) calc(var(--controls-opacity) * 100%),
+      transparent
+    );
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .gallery-bunny .video-controls {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--controls-fade) ease;
+    }
+    .gallery-bunny:is(:hover, :has(:focus-visible)) .video-controls {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-bunny .video-controls {
+      transition: none;
+    }
+  }
+  .gallery-bunny .video-controls button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--control-size);
+    height: var(--control-size);
+    border-radius: max(
+      0px,
+      calc(var(--controls-radius) - var(--controls-padding))
+    );
+    cursor: pointer;
+  }
+  .gallery-bunny .video-controls button svg {
+    width: var(--control-icon-size);
+    height: var(--control-icon-size);
+    pointer-events: none;
+  }
+  .gallery-bunny .video-controls button:hover:enabled {
+    background: rgb(255 255 255 / var(--controls-hover-opacity));
+  }
+  .gallery-bunny .video-controls :disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .gallery-bunny [data-video-play][data-playing] .play-icon,
+  .gallery-bunny [data-video-play]:not([data-playing]) .pause-icon {
+    display: none;
+  }
+  .gallery-bunny [data-video-seek] {
+    --seek-progress: 0%;
+    --seek-track: linear-gradient(
+      to right,
+      var(--seek-color) var(--seek-progress),
+      rgb(255 255 255 / 25%) var(--seek-progress)
+    );
+
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: var(--control-size);
+    background: transparent;
+    cursor: pointer;
+  }
+  .gallery-bunny [data-video-seek]:dir(rtl) {
+    --seek-track: linear-gradient(
+      to left,
+      var(--seek-color) var(--seek-progress),
+      rgb(255 255 255 / 25%) var(--seek-progress)
+    );
+  }
+  .gallery-bunny [data-video-seek]::-webkit-slider-runnable-track {
+    height: var(--seek-track-size);
+    border-radius: 999px;
+    background: var(--seek-track);
+  }
+  .gallery-bunny [data-video-seek]::-moz-range-track {
+    height: var(--seek-track-size);
+    border-radius: 999px;
+    background: var(--seek-track);
+  }
+  .gallery-bunny [data-video-seek]::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--seek-thumb-size);
+    height: var(--seek-thumb-size);
+    margin-top: calc((var(--seek-track-size) - var(--seek-thumb-size)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--seek-color);
+  }
+  .gallery-bunny [data-video-seek]::-moz-range-thumb {
+    width: var(--seek-thumb-size);
+    height: var(--seek-thumb-size);
+    border: 0;
+    border-radius: 50%;
+    background: var(--seek-color);
+  }
+</style>
+
+<script>
+  function initGallery() {
+    const media = Array.from(
+      document.querySelectorAll<
+        HTMLImageElement | HTMLVideoElement | HTMLDivElement
+      >(".prose img, .prose video, .prose [data-bunny-preview]"),
+    ).filter(
+      (item) =>
+        item instanceof HTMLDivElement ||
+        !item.closest("a, button, [data-no-lightbox]"),
+    );
+    if (!media.length) return;
+    void import("./article-gallery").then(({ mountGallery }) => {
+      if (media[0].isConnected) mountGallery(media);
+    });
+  }
+
+  initGallery();
+  document.addEventListener("astro:after-swap", initGallery);
+</script>

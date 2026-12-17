@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 
 import CopyButton from "./copy-button.astro";
-import ImageLightbox from "./image-lightbox.astro";
+import MediaLightbox from "./media-lightbox.astro";
 
 type Props = CollectionEntry<"blog">;
 
@@ -29,7 +29,7 @@ const { Content } = await render(post);
   <Content />
   <CopyButton />
 </article>
-<ImageLightbox />
+<MediaLightbox />
 
 <style is:global>
   :root {
@@ -136,6 +136,26 @@ const { Content } = await render(post);
     scrollbar-color: var(--code-scroll-thumb) transparent;
     scrollbar-width: thin;
     hyphens: none;
+  }
+  .prose .gallery-source {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .prose .gallery-source > picture {
+    margin: 0;
+  }
+  .prose .gallery-source:hover img {
+    opacity: 0.9;
+  }
+
+  .prose video[aria-haspopup="dialog"] {
+    cursor: zoom-in;
+    transition: opacity 0.2s ease;
+  }
+  .prose video[aria-haspopup="dialog"]:hover {
+    opacity: 0.9;
   }
 </style>
 
@@ -556,26 +576,5 @@ const { Content } = await render(post);
     :where(.prose > :last-child) {
       margin-bottom: 0;
     }
-  }
-
-  .prose .gallery-source {
-    position: relative;
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-  }
-  .prose .gallery-source > picture {
-    margin: 0;
-  }
-  .prose .gallery-source:hover img {
-    opacity: 0.9;
-  }
-
-  .prose video[role="button"] {
-    transition: opacity 0.2s ease;
-  }
-
-  .prose video[role="button"]:hover {
-    opacity: 0.9;
   }
 </style>

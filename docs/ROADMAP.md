@@ -56,3 +56,17 @@ Write one sequence with a cause, a visible consequence and a way back. Reuse ear
 ## Keeping scope small
 
 Keep new possibilities in IDEAS.md until selected. A pin preserves an idea for review. It does not put it on the release checklist. Defer a general simulation engine, visitor accounts, shared storage and a full set of animated assets until a concrete feature needs them.
+
+## Article to-do list
+
+Continuing the numbering from the newsletter and article design discussion.
+
+- [x] 9. Integrate Ramka for article images, Bunny Stream embeds and inline videos.
+- [ ] 10. Theme the lightbox.
+- [ ] 11. Animate the article opening.
+- [ ] 12. Build themed video controls.
+- [ ] 13. Align text link colors and hover colors across the site.
+- [ ] 14. Review one-off colors and replace them with shared theme colors where appropriate.
+- [ ] 15. Style bullet points in articles.
+- [ ] 16. Bring related posts into the site's illustrated theme.
+- [ ] 17. Review “Writing,” “Articles” and “Posts” across navigation, headings and related content. Agree on consistent wording in English and German.
