@@ -107,41 +107,50 @@ const strokes = {
         </filter>
       </defs>
       <g filter="url(#vine-ink)">
-        {
-          line === "vine" ? (
-            <g>
-              <g fill="currentColor">
-                <path d="M5 77 Q68 76 103 77 C152 78 175 66 202 72 S256 101 303 73 L305 76 C258 105 228 80 201 74 S151 81 104 79 Q49 77 5 77Z" />
-                <path d="M416 74 C456 48 488 89 533 78 S583 78 621 76 Q669 74 715 77 Q672 76 624 78 C575 81 579 69 534 80 S454 51 418 78Z" />
+        <g class="branches">
+          {
+            line === "vine" ? (
+              <g>
+                <g fill="currentColor">
+                  <path d="M5 77 Q68 76 103 77 C152 78 175 66 202 72 S256 101 303 73 L305 76 C258 105 228 80 201 74 S151 81 104 79 Q49 77 5 77Z" />
+                  <path d="M416 74 C456 48 488 89 533 78 S583 78 621 76 Q669 74 715 77 Q672 76 624 78 C575 81 579 69 534 80 S454 51 418 78Z" />
+                </g>
+                <g fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path
+                    stroke-width="1.7"
+                    d="M131 76 C172 72 191 96 222 77 C248 62 218 31 200 51 M263 88 Q241 90 223 104 M586 77 C548 80 521 52 493 72 C467 90 487 121 505 94 M458 67 Q479 68 495 44"
+                  />
+                  <path
+                    stroke-width="1.2"
+                    d="M90 81 Q138 85 169 77 M181 76 Q164 78 149 98 M270 91 Q290 87 302 80 M422 69 Q442 57 465 65 M536 78 Q550 75 555 55 M556 71 Q598 82 640 81"
+                  />
+                </g>
               </g>
+            ) : (
               <g fill="none" stroke="currentColor" stroke-linecap="round">
+                <path d={strokes[line][0]} stroke-width="1.9" />
                 <path
-                  stroke-width="1.7"
-                  d="M131 76 C172 72 191 96 222 77 C248 62 218 31 200 51 M263 88 Q241 90 223 104 M586 77 C548 80 521 52 493 72 C467 90 487 121 505 94 M458 67 Q479 68 495 44"
-                />
-                <path
-                  stroke-width="1.2"
-                  d="M90 81 Q138 85 169 77 M181 76 Q164 78 149 98 M270 91 Q290 87 302 80 M422 69 Q442 57 465 65 M536 78 Q550 75 555 55 M556 71 Q598 82 640 81"
+                  d={strokes[line][1]}
+                  stroke-width="1.3"
+                  stroke-dasharray={line === "orbit" ? "2 6" : undefined}
                 />
               </g>
-            </g>
-          ) : (
-            <g fill="none" stroke="currentColor" stroke-linecap="round">
-              <path d={strokes[line][0]} stroke-width="1.9" />
-              <path
-                d={strokes[line][1]}
-                stroke-width="1.3"
-                stroke-dasharray={line === "orbit" ? "2 6" : undefined}
-              />
-            </g>
-          )
-        }
-        <g fill="none" stroke="currentColor" stroke-linecap="round">
+            )
+          }
+        </g>
+        <g
+          class="seal-ring"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+        >
           <path
+            pathLength="1"
             stroke-width="1.6"
             d="M363 9 C401 9 428 39 427 77 S397 143 359 143 C321 142 293 114 293 75 S324 9 363 9Z"
           ></path>
           <path
+            pathLength="1"
             stroke-width="1.1"
             d="M300 75 C296 31 344 -1 385 19 M425 61 C434 94 406 139 361 139 Q325 139 309 110 M320 132 Q289 111 290 76"
           ></path>
@@ -155,13 +164,17 @@ const strokes = {
         return (
           <Sprite
             name={name}
-            class="absolute"
+            class="detail absolute"
             style={{
               left: (x / 720) * 100 + "%",
               top: (y / 152) * 100 + "%",
               width: (size / 720) * 100 + "%",
               transformOrigin: `${anchor}% ${base}%`,
-              transform: `translate(-${anchor}%, -${base}%) rotate(${angle}deg)`,
+              translate: `-${anchor}% -${base}%`,
+              transform: `rotate(${angle}deg)`,
+              // Follow the advancing branches from the edge of the ring.
+              "--arrival": `${250 + Math.abs(x - 360) * 1.5}ms`,
+              "--turn": x < 360 ? "14deg" : "-14deg",
             }}
           />
         );
@@ -194,5 +207,65 @@ const strokes = {
       black 6% 94%,
       transparent
     );
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .impression {
+      animation: print-disc 440ms ease-out 140ms backwards;
+    }
+
+    .seal-ring path {
+      animation: trace 540ms ease-in-out 110ms backwards;
+    }
+
+    .seal-ring path + path {
+      animation-delay: 220ms;
+    }
+
+    /* Match the detail delays above at 1.5ms per SVG unit from the centre. */
+    .branches {
+      animation: spread 540ms linear 250ms backwards;
+    }
+
+    .seal :global(.detail) {
+      animation: unfurl 420ms cubic-bezier(0.22, 0.75, 0.3, 1.12) var(--arrival)
+        backwards;
+    }
+  }
+
+  @keyframes print-disc {
+    from {
+      clip-path: circle(0%);
+    }
+    to {
+      clip-path: circle(52%);
+    }
+  }
+
+  @keyframes trace {
+    from {
+      stroke-dasharray: 1 1.1;
+      stroke-dashoffset: 1.05;
+    }
+    to {
+      stroke-dasharray: 1 1.1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spread {
+    from {
+      clip-path: inset(0 50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes unfurl {
+    from {
+      scale: 0;
+      rotate: var(--turn);
+    }
   }
 </style>

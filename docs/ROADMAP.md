@@ -63,7 +63,7 @@ Continuing the numbering from the newsletter and article design discussion.
 
 - [x] 9. Integrate Ramka for article images, Bunny Stream embeds and inline videos.
 - [x] 10. Theme the lightbox.
-- [ ] 11. Animate the article opening.
+- [x] 11. Animate the article opening.
 - [x] 12. Build themed video controls for Bunny Stream in the lightbox.
 - [ ] 13. Align text link colors and hover colors across the site.
 - [ ] 14. Review one-off colors and replace them with shared theme colors where appropriate.

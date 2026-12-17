@@ -40,18 +40,20 @@ const date = new Intl.DateTimeFormat(
 <Section _title="blog" class="px-5 pt-12 pb-16 sm:px-8 sm:pt-14">
   <Toc {...Astro.props} />
   <div class="font-display text-center">
-    <time
-      class="text-gold text-lg italic sm:text-xl"
-      datetime={data.pubDate.toISOString().slice(0, 10)}
-    >
-      {date}
-    </time>
-    <h1
-      class="text-cream mx-auto mt-3 max-w-2xl max-sm:mt-4 max-sm:px-1 max-sm:leading-[1.16] text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere"
-    >
-      {data.title}
-    </h1>
-    {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
+    <header>
+      <time
+        class="text-gold text-lg italic sm:text-xl"
+        datetime={data.pubDate.toISOString().slice(0, 10)}
+      >
+        {date}
+      </time>
+      <h1
+        class="text-cream mx-auto mt-3 max-w-2xl text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere max-sm:mt-4 max-sm:px-1 max-sm:leading-[1.16]"
+      >
+        {data.title}
+      </h1>
+      {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
+    </header>
     <PublisherSeal art={art} cover={data.cover} coverAlt={data.coverAlt} />
   </div>
   <div id="article-opening" class="mx-auto max-w-[36rem]">
@@ -63,3 +65,34 @@ const date = new Intl.DateTimeFormat(
   <Newsletter />
 </Section>
 <PageNavigation {...navigation} as="footer" titleTag="p" />
+
+<style>
+  @media screen and (prefers-reduced-motion: no-preference) {
+    header {
+      animation: set-title 480ms cubic-bezier(0.2, 0.7, 0.25, 1);
+    }
+
+    /* Let the initial keep growing as the first lines become readable. */
+    #article-opening {
+      animation: ink-in 480ms ease-out 320ms backwards;
+    }
+
+    :is(header, #article-opening):focus-within,
+    #article-opening:has(:target) {
+      animation: none;
+    }
+  }
+
+  @keyframes set-title {
+    from {
+      opacity: 0.4;
+      translate: 0 0.2rem;
+    }
+  }
+
+  @keyframes ink-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
