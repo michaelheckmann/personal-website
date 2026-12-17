@@ -1,27 +1,172 @@
 <style is:global>
+  .gallery-backdrop {
+    background:
+      radial-gradient(
+        ellipse at 18% 22%,
+        var(--color-sky-blue),
+        transparent 46%
+      ),
+      radial-gradient(
+        ellipse at 88% 85%,
+        var(--color-sky-violet),
+        transparent 50%
+      ),
+      var(--color-midnight);
+  }
+
+  .gallery-viewer {
+    --gallery-icon: 20px;
+    --gallery-color: var(--color-fibre);
+    --gallery-fill: color-mix(
+      in srgb,
+      var(--color-night-blue) 52%,
+      var(--color-midnight)
+    );
+    --gallery-frame: 0.32;
+    --player-inset: 2px;
+    --seek-track-size: 3px;
+    --seek-thumb-size: 10px;
+  }
+
+  .gallery-control {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--gallery-color);
+    cursor: pointer;
+  }
+
+  .gallery-control::before,
+  .gallery-control .gallery-icon {
+    grid-area: 1 / 1;
+    pointer-events: none;
+  }
+
+  .gallery-control::before {
+    content: "";
+    place-self: stretch;
+    background: var(--gallery-fill);
+  }
+
+  .gallery-control::after {
+    grid-area: 1 / 1;
+    place-self: stretch;
+    margin: -1px;
+  }
+
+  .gallery-control::after,
+  .gallery-bunny .video-controls::after {
+    content: "";
+    pointer-events: none;
+    border: 12px solid transparent;
+    border-image: url("../../../assets/ink-frame.svg") 16 stretch;
+    opacity: var(--gallery-frame);
+  }
+
+  .gallery-control:enabled:is(:hover, :focus-visible) {
+    --gallery-fill: var(--color-dusk);
+    --gallery-frame: 0.7;
+    color: var(--color-gold-pale);
+  }
+
+  .gallery-control:disabled {
+    --gallery-frame: 0.13;
+    cursor: default;
+  }
+
+  .gallery-control:disabled .gallery-icon,
+  .gallery-viewer:not([data-zoomed]) .gallery-control:disabled::before {
+    opacity: 0.4;
+  }
+
+  .gallery-icon {
+    width: var(--gallery-icon);
+    height: var(--gallery-icon);
+    background: currentColor;
+    mask: url("../../../assets/gallery-icons.png") var(--icon-position) center /
+      700% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  /* Seven equal cells, from zoom in to pause. */
+  .gallery-icon.icon-plus {
+    --icon-position: 0%;
+  }
+  .gallery-icon.icon-minus {
+    --icon-position: calc(100% / 6);
+  }
+  .gallery-icon.icon-close {
+    --icon-position: calc(200% / 6);
+  }
+  .gallery-icon.icon-previous {
+    --icon-position: 50%;
+  }
+  .gallery-icon.icon-next {
+    --icon-position: calc(400% / 6);
+  }
+  .gallery-icon.play-icon {
+    --icon-position: calc(500% / 6);
+  }
+  .gallery-icon.pause-icon {
+    --icon-position: 100%;
+  }
+
+  /* Roughen only the paint, leaving icons, text and focus rings intact. */
+  .gallery-control::before,
+  .gallery-viewer[data-zoomed] .gallery-label::before,
+  .gallery-bunny .video-controls::before,
+  .gallery-bunny .video-controls button::before {
+    mask: url("../../../assets/gallery-edge.svg") center / 100% 100% no-repeat;
+  }
+
+  .gallery-label,
+  .gallery-bunny .video-controls {
+    isolation: isolate;
+  }
+
+  .gallery-viewer[data-zoomed] .gallery-label::before,
+  .gallery-bunny .video-controls::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-midnight);
+    opacity: 0.95;
+    pointer-events: none;
+  }
+
+  /* Tuck the counter under each button so the torn edges meet. */
+  .gallery-viewer[data-zoomed] .gallery-zoom::before {
+    inset-inline: 1.375rem;
+  }
+
+  .gallery-bunny .video-controls::before {
+    inset-block: var(--player-inset);
+    opacity: 0.85;
+  }
+
+  .gallery-bunny .video-controls::after {
+    position: absolute;
+    inset: calc(var(--player-inset) - 1px) -1px;
+  }
+
   .gallery-bunny {
     --controls-inset: 12px;
     --controls-bottom: 12px;
-    --controls-padding: 4px;
+    --controls-padding: 6px;
     --controls-gap: 8px;
-    --controls-radius: 10px;
-    --controls-bg: #18181b;
-    --controls-opacity: 0.84;
-    --controls-color: #fafafa;
-    --controls-hover-opacity: 0.14;
     --controls-fade: 0.16s;
     --control-size: 32px;
-    --control-icon-size: 18px;
-    --seek-track-size: 4px;
-    --seek-thumb-size: 12px;
-    --seek-color: #fafafa;
+    --seek-color: var(--gallery-color);
+    --seek-remaining: var(--color-twine);
 
     position: relative;
     cursor: pointer;
     touch-action: manipulation;
     aspect-ratio: var(--video-aspect-ratio);
     border-radius: 0.5rem;
-    background: var(--color-zinc-950);
+    background: var(--color-ink);
     width: min(100%, calc(100cqh * (var(--video-aspect-ratio))));
   }
   .gallery-bunny iframe {
@@ -29,7 +174,7 @@
     width: 100%;
     height: 100%;
     border-radius: inherit;
-    background: var(--color-zinc-950);
+    background: var(--color-ink);
     pointer-events: none;
   }
   .gallery-bunny .video-controls {
@@ -40,14 +185,9 @@
     display: flex;
     align-items: center;
     gap: var(--controls-gap);
-    padding: var(--controls-padding);
-    border-radius: var(--controls-radius);
-    color: var(--controls-color);
-    background: color-mix(
-      in srgb,
-      var(--controls-bg) calc(var(--controls-opacity) * 100%),
-      transparent
-    );
+    padding: var(--controls-padding) 14px var(--controls-padding)
+      var(--controls-padding);
+    color: var(--gallery-color);
   }
   @media (hover: hover) and (pointer: fine) {
     .gallery-bunny .video-controls {
@@ -71,19 +211,21 @@
     place-items: center;
     width: var(--control-size);
     height: var(--control-size);
-    border-radius: max(
-      0px,
-      calc(var(--controls-radius) - var(--controls-padding))
-    );
+    position: relative;
+    isolation: isolate;
     cursor: pointer;
   }
-  .gallery-bunny .video-controls button svg {
-    width: var(--control-icon-size);
-    height: var(--control-icon-size);
-    pointer-events: none;
+  .gallery-bunny .video-controls button:enabled:is(:hover, :focus-visible) {
+    color: var(--color-gold-pale);
   }
-  .gallery-bunny .video-controls button:hover:enabled {
-    background: rgb(255 255 255 / var(--controls-hover-opacity));
+  .gallery-bunny
+    .video-controls
+    button:enabled:is(:hover, :focus-visible)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-dusk);
   }
   .gallery-bunny .video-controls :disabled {
     opacity: 0.5;
@@ -98,7 +240,7 @@
     --seek-track: linear-gradient(
       to right,
       var(--seek-color) var(--seek-progress),
-      rgb(255 255 255 / 25%) var(--seek-progress)
+      var(--seek-remaining) var(--seek-progress)
     );
 
     appearance: none;
@@ -112,7 +254,7 @@
     --seek-track: linear-gradient(
       to left,
       var(--seek-color) var(--seek-progress),
-      rgb(255 255 255 / 25%) var(--seek-progress)
+      var(--seek-remaining) var(--seek-progress)
     );
   }
   .gallery-bunny [data-video-seek]::-webkit-slider-runnable-track {
@@ -131,15 +273,17 @@
     height: var(--seek-thumb-size);
     margin-top: calc((var(--seek-track-size) - var(--seek-thumb-size)) / 2);
     border: 0;
-    border-radius: 50%;
-    background: var(--seek-color);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: var(--color-gold-pale);
   }
   .gallery-bunny [data-video-seek]::-moz-range-thumb {
     width: var(--seek-thumb-size);
     height: var(--seek-thumb-size);
     border: 0;
-    border-radius: 50%;
-    background: var(--seek-color);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: var(--color-gold-pale);
   }
 </style>
 

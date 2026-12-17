@@ -105,8 +105,6 @@ export function mountGallery(media: ArticleMedia[]) {
     return { element, source, host, caption, id };
   });
   const root = createRoot(document.createDocumentFragment());
-  const controls =
-    "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-black/60 text-2xl hover:text-sun disabled:cursor-default disabled:opacity-40";
   // The article and slide definitions are fixed for the lifetime of the page.
   const itemIds = items.map(({ id }) => id);
   const triggers = items.map(({ element, host, caption, id, preview }) => {
@@ -147,7 +145,7 @@ export function mountGallery(media: ArticleMedia[]) {
       {items.map(({ id, element, caption, preview }, index) => (
         <Lightbox.Slide
           key={id}
-          className="basis-full shrink-0 px-3 pt-16 pb-20 sm:px-16"
+          className="basis-full shrink-0 px-3 pt-21 pb-24 sm:px-16 sm:pb-22"
           onPointerDownCapture={(event) => {
             backdropPress =
               event.isPrimary && event.button === 0 && isBackdrop(event.target)
@@ -248,59 +246,63 @@ export function mountGallery(media: ArticleMedia[]) {
       >
         {triggers}
         <Lightbox.Portal>
-          <Lightbox.Backdrop className="fixed inset-0 z-[100] bg-zinc-950/95" />
+          <Lightbox.Backdrop className="fixed inset-0 z-[100] gallery-backdrop" />
           <Lightbox.Content
             aria-label={de ? "Medienansicht" : "Media viewer"}
-            className="fixed inset-0 z-[101] text-white"
+            className="gallery-viewer fixed inset-0 z-[101] text-gold-light text-[0.9375rem] sm:text-base"
           >
             <Lightbox.Close
-              className={controls + " absolute top-3 right-3 z-10"}
+              className="gallery-control absolute top-5 right-5 z-10"
               aria-label={de ? "Schließen" : "Close"}
             >
-              ×
+              <span aria-hidden="true" className="gallery-icon icon-close" />
             </Lightbox.Close>
             <GalleryOpen.Provider value={open}>{slides}</GalleryOpen.Provider>
             {items.length > 1 && (
               <>
                 <Lightbox.Previous
                   aria-label={de ? "Zurück" : "Previous item"}
-                  className={
-                    controls +
-                    " absolute left-2 bottom-5 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
-                  }
+                  className="gallery-control absolute left-3 bottom-5 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
                 >
-                  ‹
+                  <span
+                    aria-hidden="true"
+                    className="gallery-icon icon-previous"
+                  />
                 </Lightbox.Previous>
                 <Lightbox.Next
                   aria-label={de ? "Weiter" : "Next item"}
-                  className={
-                    controls +
-                    " absolute right-2 bottom-5 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
-                  }
+                  className="gallery-control absolute right-3 bottom-5 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
                 >
-                  ›
+                  <span aria-hidden="true" className="gallery-icon icon-next" />
                 </Lightbox.Next>
               </>
             )}
-            <div className="pointer-events-none absolute inset-x-16 bottom-5 flex min-h-11 items-center justify-center text-center">
-              <Lightbox.Caption className="pointer-events-auto mx-auto line-clamp-2 max-w-prose select-text text-zinc-300" />
+            <div className="pointer-events-none absolute inset-x-16 bottom-3 flex min-h-15 items-center justify-center text-center sm:bottom-5 sm:min-h-11">
+              <div className="gallery-label relative max-w-prose px-4 py-2 empty:hidden sm:px-5 sm:py-2.5">
+                <Lightbox.Caption className="pointer-events-auto line-clamp-3 text-balance leading-tight text-fibre select-text sm:line-clamp-2" />
+              </div>
             </div>
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-3">
+            <div className="gallery-label gallery-zoom absolute top-5 left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-4">
               {zoom && (
                 <Lightbox.ZoomOut
-                  className={controls}
+                  className="gallery-control"
                   aria-label={de ? "Verkleinern" : "Zoom out"}
                 >
-                  −
+                  <span
+                    aria-hidden="true"
+                    className="gallery-icon icon-minus"
+                  />
                 </Lightbox.ZoomOut>
               )}
-              {media.length > 1 && <Lightbox.Counter />}
+              {media.length > 1 && (
+                <Lightbox.Counter className="tabular-nums text-ivory" />
+              )}
               {zoom && (
                 <Lightbox.ZoomIn
-                  className={controls}
+                  className="gallery-control"
                   aria-label={de ? "Vergrößern" : "Zoom in"}
                 >
-                  +
+                  <span aria-hidden="true" className="gallery-icon icon-plus" />
                 </Lightbox.ZoomIn>
               )}
             </div>
