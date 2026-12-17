@@ -65,8 +65,8 @@ Continuing the numbering from the newsletter and article design discussion.
 - [x] 10. Theme the lightbox.
 - [x] 11. Animate the article opening.
 - [x] 12. Build themed video controls for Bunny Stream in the lightbox.
-- [ ] 13. Align text link colors and hover colors across the site.
-- [ ] 14. Review one-off colors and replace them with shared theme colors where appropriate.
-- [ ] 15. Style bullet points in articles.
-- [ ] 16. Bring related posts into the site's illustrated theme.
-- [ ] 17. Review “Writing,” “Articles” and “Posts” across navigation, headings and related content. Agree on consistent wording in English and German.
+- [x] 13. Align text link colors and hover colors across the site.
+- [x] 14. Review one-off colors and replace them with shared theme colors where appropriate.
+- [x] 15. Style bullet points in articles.
+- [x] 16. Bring related posts into the site's illustrated theme.
+- [x] 17. Review “Writing,” “Articles” and “Posts” across navigation, headings and related content. Agree on consistent wording in English and German.

@@ -158,7 +158,7 @@ export default defineConfig({
       prefixDefaultLocale: true,
       redirectToDefaultLocale: true,
     },
-    fallback: { de: "en" },
+    // A locale fallback also redirects unknown German URLs before the 404 renders.
   },
   trailingSlash: "always",
   vite: {

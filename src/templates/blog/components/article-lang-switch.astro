@@ -11,11 +11,7 @@ const original = $lang.get() === "de" ? "en" : "de";
 <p class="text-twine mt-3 text-base italic max-sm:mt-4">
   {t.autoTranslated()}
   <span class="mx-1" aria-hidden="true">·</span>
-  <a
-    href={Astro.props.href}
-    hreflang={original}
-    class="hover:text-sun underline underline-offset-4 transition-[color]"
-  >
+  <a href={Astro.props.href} hreflang={original} class="ink-underline">
     {original === "en" ? t.english() : t.german()}
   </a>
 </p>

@@ -8,6 +8,7 @@ import { ensureLang } from "@/i18n/translation";
 interface Props {
   post: CollectionEntry<"blog">;
   eager: boolean;
+  showYear?: boolean;
 }
 
 const { post, eager } = Astro.props;
@@ -16,6 +17,7 @@ const lang = ensureLang(Astro.params.lang);
 const date = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
   day: "numeric",
   month: "short",
+  year: Astro.props.showYear ? "numeric" : undefined,
   timeZone: "UTC",
 });
 ---
@@ -38,7 +40,7 @@ const date = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
       class="border-gold-light shadow-card col-start-1 row-span-2 row-start-1 mt-1 aspect-5/7 w-10.5 rotate-(--tilt,-2deg) rounded-sm border-2 object-cover group-hover:scale-105 group-hover:rotate-0 group-focus-visible:scale-105 group-focus-visible:rotate-0 motion-safe:transition-transform sm:w-15"
     />
     <h3
-      class="font-display text-ivory group-hover:text-sun group-focus-visible:text-sun col-start-2 row-start-2 text-xl leading-tight text-pretty wrap-anywhere sm:row-start-1 sm:text-2xl pointer-fine:pr-11"
+      class="font-display col-start-2 row-start-2 text-xl leading-tight text-pretty wrap-anywhere sm:row-start-1 sm:text-2xl pointer-fine:pr-11"
     >
       <span class="manicule">{title}</span>
     </h3>

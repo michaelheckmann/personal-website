@@ -22,6 +22,24 @@ type RootTranslation = {
      */
     back: string;
   };
+  notFound: {
+    /**
+     * 4​0​4​ ​—​ ​P​a​g​e​ ​n​o​t​ ​f​o​u​n​d
+     */
+    title: string;
+    /**
+     * P​a​g​e​ ​n​o​t​ ​f​o​u​n​d
+     */
+    heading: string;
+    /**
+     * T​h​e​ ​p​a​g​e​ ​y​o​u​’​r​e​ ​l​o​o​k​i​n​g​ ​f​o​r​ ​m​a​y​ ​h​a​v​e​ ​m​o​v​e​d​ ​o​r​ ​b​e​e​n​ ​d​e​l​e​t​e​d​.
+     */
+    description: string;
+    /**
+     * B​a​c​k​ ​h​o​m​e
+     */
+    home: string;
+  };
   home: {
     /**
      * M​i​c​h​a​e​l​ ​H​e​c​k​m​a​n​n
@@ -94,7 +112,7 @@ type RootTranslation = {
   };
   blog: {
     /**
-     * B​l​o​g​ ​|​ ​M​i​c​h​a​e​l​ ​H​e​c​k​m​a​n​n
+     * W​r​i​t​i​n​g​ ​|​ ​M​i​c​h​a​e​l​ ​H​e​c​k​m​a​n​n
      */
     metaTitle: string;
     /**
@@ -102,11 +120,11 @@ type RootTranslation = {
      */
     metaDescription: string;
     /**
-     * V​i​e​w​ ​a​l​l​ ​p​o​s​t​s
+     * A​l​l​ ​a​r​t​i​c​l​e​s
      */
     viewAll: string;
     /**
-     * R​e​l​a​t​e​d​ ​p​o​s​t​s
+     * R​e​l​a​t​e​d​ ​a​r​t​i​c​l​e​s
      */
     relatedPosts: string;
     /**
@@ -118,23 +136,23 @@ type RootTranslation = {
      */
     copied: string;
     /**
-     * A​I​ ​t​r​a​n​s​l​a​t​i​o​n​ ​f​r​o​m
+     * T​r​a​n​s​l​a​t​e​d​ ​w​i​t​h​ ​A​I
      */
     autoTranslated: string;
     /**
-     * E​n​g​l​i​s​h
+     * E​n​g​l​i​s​h​ ​o​r​i​g​i​n​a​l
      */
     english: string;
     /**
-     * G​e​r​m​a​n
+     * G​e​r​m​a​n​ ​o​r​i​g​i​n​a​l
      */
     german: string;
     /**
-     * S​h​a​l​l​ ​I​ ​*​e​m​a​i​l​ ​y​o​u​*​ ​w​h​e​n​ ​M​i​c​h​a​e​l​ ​p​o​s​t​s​?
+     * S​h​a​l​l​ ​I​ ​*​e​m​a​i​l​ ​y​o​u​*​ ​w​h​e​n​ ​M​i​c​h​a​e​l​ ​p​u​b​l​i​s​h​e​s​ ​a​n​ ​a​r​t​i​c​l​e​?
      */
     newsletterTitle: string;
     /**
-     * *​E​m​a​i​l​ ​y​o​u​*​ ​a​b​o​u​t​ ​n​e​w​ ​p​o​s​t​s​?
+     * *​E​m​a​i​l​ ​y​o​u​*​ ​a​b​o​u​t​ ​n​e​w​ ​a​r​t​i​c​l​e​s​?
      */
     newsletterShort: string;
     /**
@@ -198,6 +216,24 @@ export type TranslationFunctions = {
      * Back
      */
     back: () => LocalizedString;
+  };
+  notFound: {
+    /**
+     * 404 — Page not found
+     */
+    title: () => LocalizedString;
+    /**
+     * Page not found
+     */
+    heading: () => LocalizedString;
+    /**
+     * The page you’re looking for may have moved or been deleted.
+     */
+    description: () => LocalizedString;
+    /**
+     * Back home
+     */
+    home: () => LocalizedString;
   };
   home: {
     /**
@@ -269,7 +305,7 @@ export type TranslationFunctions = {
   };
   blog: {
     /**
-     * Blog | Michael Heckmann
+     * Writing | Michael Heckmann
      */
     metaTitle: () => LocalizedString;
     /**
@@ -277,11 +313,11 @@ export type TranslationFunctions = {
      */
     metaDescription: () => LocalizedString;
     /**
-     * View all posts
+     * All articles
      */
     viewAll: () => LocalizedString;
     /**
-     * Related posts
+     * Related articles
      */
     relatedPosts: () => LocalizedString;
     /**
@@ -293,23 +329,23 @@ export type TranslationFunctions = {
      */
     copied: () => LocalizedString;
     /**
-     * AI translation from
+     * Translated with AI
      */
     autoTranslated: () => LocalizedString;
     /**
-     * English
+     * English original
      */
     english: () => LocalizedString;
     /**
-     * German
+     * German original
      */
     german: () => LocalizedString;
     /**
-     * Shall I *email you* when Michael posts?
+     * Shall I *email you* when Michael publishes an article?
      */
     newsletterTitle: () => LocalizedString;
     /**
-     * *Email you* about new posts?
+     * *Email you* about new articles?
      */
     newsletterShort: () => LocalizedString;
     /**

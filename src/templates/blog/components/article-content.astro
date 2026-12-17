@@ -165,20 +165,20 @@ const { Content } = await render(post);
     --tw-prose-body: var(--color-parchment);
     --tw-prose-headings: var(--color-ivory);
     --tw-prose-lead: var(--color-fibre);
-    --tw-prose-links: var(--color-gold-light);
     --tw-prose-bold: var(--color-ivory);
-    --tw-prose-counters: var(--color-fibre);
-    --tw-prose-bullets: oklch(0.442 0.017 285.786);
-    --tw-prose-hr: oklch(0.37 0.013 285.805);
-    --tw-prose-quotes: oklch(0.967 0.001 286.375);
-    --tw-prose-quote-borders: oklch(0.37 0.013 285.805);
+    --tw-prose-counters: var(--color-gold);
+    --tw-prose-bullets: var(--color-gold);
+    --rule: color-mix(in srgb, var(--color-twine) 45%, transparent);
+    --tw-prose-hr: var(--rule);
+    --tw-prose-quotes: var(--color-ivory);
+    --tw-prose-quote-borders: var(--color-twine);
     --tw-prose-captions: var(--color-fibre);
     --tw-prose-kbd: var(--color-ivory);
     --tw-prose-kbd-shadows: 255 255 255;
     --tw-prose-code: var(--color-ivory);
     --tw-prose-pre-code: var(--color-parchment);
-    --tw-prose-th-borders: oklch(0.442 0.017 285.786);
-    --tw-prose-td-borders: oklch(0.37 0.013 285.805);
+    --tw-prose-th-borders: var(--color-twine);
+    --tw-prose-td-borders: var(--rule);
 
     /* Styles */
     color: var(--tw-prose-body);
@@ -224,22 +224,14 @@ const { Content } = await render(post);
       margin-bottom: 1.2em;
     }
     :where(a) {
-      color: var(--tw-prose-links);
       text-decoration: underline;
       text-underline-offset: 0.125em;
       text-decoration-color: var(--color-twine);
       font-weight: 500;
       border-radius: 0.25rem;
-      transition:
-        color 0.3s ease,
-        text-decoration-color 0.3s ease;
     }
-    :where(a):hover {
-      color: var(--color-sun);
-      text-decoration-color: var(--color-ivory);
-    }
-    :where(a):focus-visible {
-      color: var(--color-gold-light);
+    :where(a):is(:hover, :focus-visible) {
+      text-decoration-color: currentColor;
     }
     :where(strong) {
       color: var(--tw-prose-bold);
@@ -289,9 +281,13 @@ const { Content } = await render(post);
     }
     :where(ul) {
       list-style-type: disc;
+      list-style-type: "✦";
       margin-top: 1.25em;
       margin-bottom: 1.25em;
       padding-inline-start: 1.625em;
+    }
+    :where(ul ul) {
+      list-style-type: circle;
     }
     :where(ol > li)::marker {
       font-weight: 400;
@@ -299,6 +295,7 @@ const { Content } = await render(post);
     }
     :where(ul > li)::marker {
       color: var(--tw-prose-bullets);
+      font-size: 0.8em;
     }
     :where(dt) {
       color: var(--tw-prose-headings);
@@ -506,7 +503,7 @@ const { Content } = await render(post);
       padding-inline-start: 0.375em;
     }
     :where(ul > li) {
-      padding-inline-start: 0.375em;
+      padding-inline-start: 0.6em;
     }
     :where(.prose > ul > li p) {
       margin-top: 0.75em;

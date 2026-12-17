@@ -9,11 +9,7 @@ interface Props {
 
 <a
   href={Astro.props.href}
-  class={cn(
-    "rounded px-2 py-1 font-medium text-sm text-zinc-500",
-    "transition-[color] duration-300 hover:text-zinc-300",
-    Astro.props.class,
-  )}
+  class={cn("rounded px-2 py-1 text-sm font-medium", Astro.props.class)}
 >
   <slot />
 </a>

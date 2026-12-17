@@ -133,7 +133,7 @@ const links = [
                 />
               ))}
           </span>
-          <span class="manicule text-cream">{label}</span>
+          <span class="manicule text-ivory transition-[color] duration-150">{label}</span>
         </a>
       ))
     }
@@ -141,6 +141,17 @@ const links = [
 </nav>
 
 <style>
+  /* Match the label to its bird on interaction. */
+  a:focus-visible .manicule {
+    color: inherit;
+  }
+
+  @media (hover: hover) {
+    a:hover .manicule {
+      color: inherit;
+    }
+  }
+
   nav {
     --star: clamp(24px, 4vw, 36px);
     --bird: clamp(52px, 8vw, 68px);

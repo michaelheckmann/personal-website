@@ -4,6 +4,12 @@ const en = {
   layout: {
     back: "Back",
   },
+  notFound: {
+    title: "404 — Page not found",
+    heading: "Page not found",
+    description: "The page you’re looking for may have moved or been deleted.",
+    home: "Back home",
+  },
   home: {
     metaTitle: "Michael Heckmann",
     metaDescription:
@@ -30,18 +36,18 @@ const en = {
     },
   },
   blog: {
-    metaTitle: "Blog | Michael Heckmann",
+    metaTitle: "Writing | Michael Heckmann",
     metaDescription:
       "I write about technology, design, and the intersection of the two. My goal is to share knowledge and spark conversations.",
     viewAll: "All articles",
-    relatedPosts: "Related posts",
+    relatedPosts: "Related articles",
     copy: "Copy",
     copied: "Copied",
     autoTranslated: "Translated with AI",
     english: "English original",
     german: "German original",
-    newsletterTitle: "Shall I *email you* when Michael posts?",
-    newsletterShort: "*Email you* about new posts?",
+    newsletterTitle: "Shall I *email you* when Michael publishes an article?",
+    newsletterShort: "*Email you* about new articles?",
     emailPlaceholder: "Your email",
     subscribe: "Subscribe",
     newsletterMissing: "What’s your email address?",

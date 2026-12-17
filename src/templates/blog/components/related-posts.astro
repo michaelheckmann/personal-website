@@ -1,10 +1,10 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
-import { getLocalHref, removeLocaleFromPath } from "@/lib/routing";
 import Section from "@/components/section.astro";
 import { getTranslation } from "@/i18n/translation";
+
+import ArticleListItem from "./article-list-item.astro";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
@@ -16,41 +16,15 @@ const t = getTranslation("blog");
 
 {
   posts.length > 0 && (
-    <Section _title="related-posts" class="pb-32">
-      <h2 class="font-display text-fibre mb-8 text-xl italic">
+    <Section _title="related-posts" class="px-5 pb-32 sm:px-8">
+      <h2 class="font-display text-sun after:bg-twine/40 flex items-center gap-4 text-3xl italic after:h-px after:grow">
         {t.relatedPosts()}
       </h2>
-      <ul class="grid gap-8 sm:grid-cols-3 sm:gap-2 md:gap-4 lg:gap-8">
-        {posts.map(({ id, data }) => (
-          <li>
-            <a
-              href={getLocalHref(`/blog/${removeLocaleFromPath(id)}`)}
-              class="group block rounded-lg"
-            >
-              <Image
-                src={data.cover}
-                alt={data.coverAlt}
-                width={640}
-                height={360}
-                class="aspect-video w-full rounded-lg object-cover shadow-lg"
-              />
-              <h3 class="text-ivory group-hover:text-sun group-focus-visible:text-sun mt-4 text-pretty pointer-fine:pr-11">
-                <span class="manicule">{data.title}</span>
-              </h3>
-              <p class="text-parchment/90 mt-2 line-clamp-3 text-pretty">
-                {data.description}
-              </p>
-            </a>
-          </li>
+      <ul class="divide-twine/20 divide-y">
+        {posts.map((post) => (
+          <ArticleListItem post={post} eager={false} showYear />
         ))}
       </ul>
     </Section>
   )
 }
-
-<style>
-  .manicule::after {
-    /* Center the hand on the last line of the smaller card titles. */
-    bottom: -0.625rem;
-  }
-</style>

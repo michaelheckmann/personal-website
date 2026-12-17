@@ -1,68 +1,62 @@
 ---
-import { cn } from "@/lib/utils";
 import Layout from "@/components/layout/layout.astro";
+import Sprite from "@/components/sprite.astro";
+import de from "@/i18n/de";
+import en from "@/i18n/en";
+
+const messages = { en: en.notFound, de: de.notFound };
 ---
 
 <Layout
   lang="en"
-  title="404 - Page Not Found"
-  description="The page you're looking for doesn't exist. Return to the homepage."
+  title={messages.en.title}
+  description={messages.en.description}
+  translationLinks={[]}
 >
-  <div class="h-screen flex-1">
-    <section
-      class="mx-auto flex size-full max-w-6xl flex-1 flex-col items-center justify-center gap-10 px-6 text-center max-sm:pt-20 max-sm:pb-12"
+  <section
+    class="mx-auto flex min-h-svh max-w-lg flex-col items-center justify-center px-6 py-16 text-center"
+  >
+    <div
+      aria-hidden="true"
+      class="font-display text-gold flex items-center gap-2 text-[7rem] leading-none"
     >
-      <div class="space-y-4 text-center">
-        <div
-          class={cn(
-            "text-4xl font-semibold text-neutral-200 tabular-nums sm:text-4xl",
-            "motion-opacity-in-20 motion-blur-in-lg motion-translate-y-in-100 motion-duration-500",
-          )}
-        >
-          404
+      4
+      <span class="relative inline-block w-24">
+        <Sprite name="moon" class="block w-full" />
+        <Sprite name="spark" class="absolute -top-1 -right-2 w-5" />
+        <Sprite name="ripple-wide" class="absolute top-1/2 left-0 w-full" />
+      </span>
+      4
+    </div>
+    {
+      Object.entries(messages).map(([lang, message]) => (
+        <div lang={lang} class="mt-10">
+          <h1 class="font-display text-ivory text-4xl">
+            <span class="sr-only">404 — </span>
+            {message.heading}
+          </h1>
+          <p class="mt-4 text-xl text-balance">{message.description}</p>
+          <a
+            href={`/${lang}/`}
+            class="font-display mt-6 inline-flex min-h-11 items-center text-xl"
+          >
+            <span class="ink-underline">{message.home}</span>
+          </a>
         </div>
-        <h1
-          class={cn(
-            "text-xl tracking-[-0.01em] text-neutral-200 sm:text-2xl",
-            "motion-opacity-in-20 motion-blur-in-lg motion-translate-y-in-100 motion-duration-500 motion-delay-75",
-          )}
-        >
-          Page not found
-        </h1>
-        <p
-          class={cn(
-            "mx-auto max-w-md text-balance text-neutral-400",
-            "motion-opacity-in-20 motion-blur-in-lg motion-translate-y-in-100 motion-duration-500 motion-delay-150",
-          )}
-        >
-          Couldn't find the page you're looking for. It might have been moved or
-          deleted.
-        </p>
-      </div>
-
-      <div
-        class={cn(
-          "motion-opacity-in-20 motion-blur-in-md motion-translate-y-in-100 motion-duration-500 motion-delay-200",
-        )}
-      >
-        <a
-          id="home-link"
-          href="/en/"
-          class={cn(
-            "relative cursor-pointer rounded-lg border border-neutral-800 bg-clip-padding px-7 py-2 align-middle",
-            "text-sm text-shadow-sm",
-            "shadow-xs inset-shadow-sm inset-shadow-white/2",
-            "bg-neutral-850",
-            "hover:bg-neutral-800",
-            "active:scale-[98%]",
-            "disabled:cursor-not-allowed disabled:border-neutral-900 disabled:bg-neutral-900 disabled:text-neutral-600",
-            "ease-snappy transition-[background-color,scale] duration-200",
-            "min-w-40 whitespace-nowrap max-sm:w-full",
-          )}
-        >
-          Return to Home
-        </a>
-      </div>
-    </section>
-  </div>
+      ))
+    }
+  </section>
+  <!-- A single static error page serves both locales. Without JS both exits work. -->
+  <script is:inline define:vars={{ messages }}>
+    const prefix = location.pathname.split("/")[1];
+    const german =
+      prefix === "de" ||
+      (prefix !== "en" && navigator.language.startsWith("de"));
+    const locale = german ? "de" : "en";
+    document.documentElement.lang = locale;
+    document.title = messages[locale].title;
+    document.querySelector(
+      "section > div[lang]:not([lang=" + locale + "])",
+    ).hidden = true;
+  </script>
 </Layout>

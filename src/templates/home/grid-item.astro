@@ -74,12 +74,12 @@ const external = href.startsWith("https:");
     href={href}
     target={external ? "_blank" : undefined}
     rel={external ? "noopener" : undefined}
-    class="block rounded-sm"
+    class="text-ivory block rounded-sm hover:text-inherit focus-visible:text-inherit"
   >
     <h3
       class="font-display w-fit text-xl md:text-2xl pointer-fine:max-w-[calc(100%-2.75rem)]"
     >
-      <span class="manicule text-ivory">{title}</span>
+      <span class="manicule">{title}</span>
     </h3>
     <p class="text-parchment mt-1 text-[1.1875rem] leading-6 text-pretty">
       {description}
