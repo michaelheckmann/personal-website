@@ -1,10 +1,4 @@
 ---
-interface Props {
-  /** Selector used to find media in the post that should open in the lightbox */
-  selector?: string;
-}
-
-const { selector = ".prose img, .prose video" } = Astro.props;
 const german = Astro.params.lang === "de";
 const playLabel = german ? "Abspielen" : "Play";
 const pauseLabel = german ? "Pausieren" : "Pause";
@@ -12,14 +6,13 @@ const pauseLabel = german ? "Pausieren" : "Pause";
 
 <dialog
   id="img-lightbox"
-  data-media-selector={selector}
-  class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-zinc-950/95 backdrop-blur-sm outline-none"
+  class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-zinc-950/95 backdrop-blur-sm"
   aria-label="Media lightbox"
 >
   <button
     type="button"
     id="img-lightbox-close"
-    class="absolute top-4 z-10 rounded-md p-1 text-zinc-400 backdrop-blur-md transition-colors hover:bg-zinc-800 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+    class="absolute top-4 z-10 rounded-md p-1 text-zinc-400 backdrop-blur-md transition-[color] hover:bg-zinc-800 hover:text-zinc-100"
     aria-label="Close lightbox"
   >
     <svg
@@ -45,12 +38,6 @@ const pauseLabel = german ? "Pausieren" : "Pause";
     <div
       class="relative flex max-h-[85vh] w-full max-w-5xl items-center justify-center"
     >
-      <img
-        id="img-lightbox-image"
-        src=""
-        alt=""
-        class="max-h-[85vh] max-w-full rounded-lg object-contain"
-      />
       <video
         id="img-lightbox-video"
         class="hidden max-h-[85vh] max-w-full rounded-lg object-contain"
@@ -291,30 +278,13 @@ const pauseLabel = german ? "Pausieren" : "Pause";
 </style>
 
 <style is:global>
-  .prose :is(img, video)[data-lightbox-bound="true"] {
+  .prose video[data-lightbox-bound="true"] {
     cursor: zoom-in;
-    outline: none;
-    transition:
-      scale 0.15s ease,
-      box-shadow 0.15s ease;
+    transition: scale 0.15s ease;
   }
 
-  .prose :is(img, video)[data-lightbox-bound="true"]:hover {
+  .prose video[data-lightbox-bound="true"]:hover {
     scale: 1.02;
-  }
-
-  .prose
-    :is(img, video)[data-lightbox-bound="true"]:focus-visible:not(
-      [data-lightbox-restored-focus="true"]
-    ) {
-    outline: none;
-    box-shadow:
-      0px 5.5px 3.6px rgba(0, 0, 0, 0.024),
-      0px 15.2px 10px rgba(0, 0, 0, 0.035),
-      0px 36.5px 24.1px rgba(0, 0, 0, 0.046),
-      0px 121px 80px rgba(0, 0, 0, 0.07),
-      0 0 0 calc(5px + 0px) #101012,
-      0 0 0 calc(7px + 0px) oklch(84.95% 0.00558 286.029);
   }
 </style>
 
@@ -323,14 +293,10 @@ const pauseLabel = german ? "Pausieren" : "Pause";
 
   function initImageLightbox() {
     const dialog = document.querySelector<HTMLDialogElement>("#img-lightbox");
-    const selector = dialog?.dataset.mediaSelector;
-    if (!dialog || !selector || dialog.dataset.initialized) return;
+    if (!dialog || dialog.dataset.initialized) return;
     const lightbox = dialog;
     lightbox.dataset.initialized = "true";
 
-    const lightboxImage = lightbox.querySelector<HTMLImageElement>(
-      "#img-lightbox-image",
-    )!;
     const lightboxVideo = lightbox.querySelector<HTMLVideoElement>(
       "#img-lightbox-video",
     )!;
@@ -353,14 +319,17 @@ const pauseLabel = german ? "Pausieren" : "Pause";
     let previousOverflow = "";
     let cleanupBunny: (() => void) | undefined;
 
-    const media = Array.from(
-      document.querySelectorAll<HTMLImageElement | HTMLVideoElement>(selector),
-    ).filter((item) => {
-      if (item.closest("a")) return false; // don't hijack intentional links
-      if (item.closest("[data-no-lightbox]")) return false;
-      if (item.hasAttribute("data-no-lightbox")) return false;
-      return true;
-    });
+    const images = Array.from(
+      document.querySelectorAll<HTMLImageElement>(".prose img"),
+    ).filter((image) => !image.closest("a, button, [data-no-lightbox]"));
+    if (images.length) {
+      void import("./article-gallery").then(({ mountGallery }) =>
+        mountGallery(images),
+      );
+    }
+    const videos = document.querySelectorAll<HTMLVideoElement>(
+      ".prose video:not(a *, [data-no-lightbox], [data-no-lightbox] *)",
+    );
 
     async function openBunny(src: string) {
       const controller = new AbortController();
@@ -493,9 +462,7 @@ const pauseLabel = german ? "Pausieren" : "Pause";
       }
     }
 
-    function openLightbox(
-      item: HTMLButtonElement | HTMLImageElement | HTMLVideoElement,
-    ) {
+    function openLightbox(item: HTMLButtonElement | HTMLVideoElement) {
       if (lightbox.open) return;
       lastFocusedMedia = item;
       const bunnySrc = item.dataset.bunnyLightbox;
@@ -508,10 +475,6 @@ const pauseLabel = german ? "Pausieren" : "Pause";
         item.dataset.videoTitle ||
         "";
 
-      lightboxImage.classList.toggle(
-        "hidden",
-        Boolean(bunnySrc) || item instanceof HTMLVideoElement,
-      );
       lightboxVideo.classList.toggle(
         "hidden",
         !(item instanceof HTMLVideoElement),
@@ -534,9 +497,6 @@ const pauseLabel = german ? "Pausieren" : "Pause";
         lightboxVideo.src = item.currentSrc || item.src;
         lightboxVideo.poster = item.poster;
         lightboxVideo.currentTime = item.currentTime;
-      } else if (item instanceof HTMLImageElement) {
-        lightboxImage.src = item.currentSrc || item.src;
-        lightboxImage.alt = item.alt || "";
       }
 
       lightboxCaption.textContent = caption;
@@ -567,14 +527,12 @@ const pauseLabel = german ? "Pausieren" : "Pause";
       lightboxVideo.pause();
       lightboxVideo.removeAttribute("src");
       lightboxVideo.load();
-      lightboxImage.removeAttribute("src");
       cleanupBunny?.();
       cleanupBunny = undefined;
       lightbox.close();
       document.body.style.overflow = previousOverflow;
       sourceVideo = null;
       sourceVideoWasPlaying = false;
-      lastFocusedMedia?.setAttribute("data-lightbox-restored-focus", "true");
       lastFocusedMedia?.focus();
       lastFocusedMedia?.dispatchEvent(new Event("lightbox:close"));
       lastFocusedMedia = null;
@@ -582,20 +540,15 @@ const pauseLabel = german ? "Pausieren" : "Pause";
 
     // Wire up each qualifying media element (dataset flag guards against
     // double-binding the same element on repeated init calls).
-    media.forEach((item) => {
+    videos.forEach((item) => {
       if (item.dataset.lightboxBound === "true") return;
       item.dataset.lightboxBound = "true";
       item.tabIndex = 0;
       item.setAttribute("role", "button");
       const description =
-        item.getAttribute("alt") ||
-        item.getAttribute("aria-label") ||
-        (item instanceof HTMLVideoElement ? "video" : "image");
+        item.getAttribute("alt") || item.getAttribute("aria-label") || "video";
       item.dataset.lightboxDescription = description;
       item.setAttribute("aria-label", `View full size: ${description}`);
-      item.addEventListener("blur", () => {
-        item.removeAttribute("data-lightbox-restored-focus");
-      });
 
       item.addEventListener("click", () => openLightbox(item));
       item.addEventListener("keydown", (e) => {
@@ -615,12 +568,11 @@ const pauseLabel = german ? "Pausieren" : "Pause";
 
     closeBtn?.addEventListener("click", closeLightbox);
 
-    // Click anywhere outside the image/caption/close button closes it.
+    // Click anywhere outside the video/caption/close button closes it.
     lightbox.addEventListener("click", (e) => {
       const target = e.target;
       if (!(target instanceof Node)) return;
       if (target === closeBtn || closeBtn?.contains(target)) return;
-      if (target === lightboxImage) return;
       if (target === lightboxVideo) return;
       if (bunny.contains(target)) return;
       if (infoPanel?.contains(target) || target === infoPanel) return;

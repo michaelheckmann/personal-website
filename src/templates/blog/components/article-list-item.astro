@@ -22,7 +22,7 @@ const date = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
 
 <li class="even:[--tilt:2deg]">
   <a
-    class="group focus-visible:outline-gold-light grid grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto] items-start gap-x-3 gap-y-1 py-5 outline-offset-4 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-none sm:gap-x-5 sm:py-6"
+    class="group grid grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto] items-start gap-x-3 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-none sm:gap-x-5 sm:py-6"
     href={getLocalHref(`/blog/${removeLocaleFromPath(post.id)}`)}
   >
     <Image

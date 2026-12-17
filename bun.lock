@@ -12,11 +12,14 @@
         "@fontsource-variable/crimson-pro": "^5.3.1",
         "@fontsource/im-fell-english": "^5.3.1",
         "@fontsource/monaspace-xenon": "^5.3.1",
+        "@ramka/react": "^0.2.0",
         "@tailwindcss/vite": "^4.3.3",
         "astro": "7.3.2",
         "clsx": "^2.1.1",
         "lodash.get": "^4.4.2",
         "nanostores": "^0.11.3",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
         "tailwind-merge": "^2.5.5",
         "tailwindcss": "^4.3.3",
         "typesafe-i18n": "^5.26.2",
@@ -44,8 +47,6 @@
         "prettier": "^3.4.2",
         "prettier-plugin-astro": "^0.14.1",
         "prettier-plugin-tailwindcss": "^0.6.11",
-        "react": "^19.3.1",
-        "react-dom": "^19.3.1",
         "rehype-external-links": "^3.0.0",
         "sharp": "0.35.4",
         "wrangler": "^4.79.0",
@@ -372,6 +373,8 @@
     "@poppinss/dumper": ["@poppinss/dumper@0.6.5", "", { "dependencies": { "@poppinss/colors": "^4.1.5", "@sindresorhus/is": "^7.0.2", "supports-color": "^10.0.0" } }, "sha512-NBdYIb90J7LfOI32dOewKI1r7wnkiH6m920puQ3qHUeZkxNkQiFnXVWoE6YtFSv6QOiPPf7ys6i+HWWecDz7sw=="],
 
     "@poppinss/exception": ["@poppinss/exception@1.2.3", "", {}, "sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw=="],
+
+    "@ramka/react": ["@ramka/react@0.2.0", "", { "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-/eXdvpSE7850XqvvRfJ1rR4AYroHRxyiJN32bQQgO6qj8NCLi2777r2cvN60lfWK12IjgeTnoGEmVXvlAVfc6g=="],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.8", "", { "os": "android", "cpu": "arm" }, "sha512-tN5aztYkKCte4i5SIrrz5yK/HMjEuCqCSCJa418jOV8tZ1cBY3YF2otxB1ktPxzsLA1BeTqwapK0bfjxNvHJVw=="],
 

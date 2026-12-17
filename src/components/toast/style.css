@@ -124,7 +124,6 @@
       cursor: pointer;
       vertical-align: middle;
       border-radius: var(--radius);
-      outline: none;
       border: 1px solid var(--button-border);
       transition: all 0.2s ease;
 

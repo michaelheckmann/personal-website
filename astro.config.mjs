@@ -161,7 +161,11 @@ export default defineConfig({
     fallback: { de: "en" },
   },
   trailingSlash: "always",
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: { dedupe: ["react", "react-dom"] },
+    optimizeDeps: { include: ["@ramka/react/lightbox"] },
+  },
   markdown: {
     processor: unified({
       rehypePlugins: [

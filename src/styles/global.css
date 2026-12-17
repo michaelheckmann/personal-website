@@ -36,6 +36,20 @@
   --color-cream: #ffe2b3;
 }
 
+/* Draw the dotted border outside the box so focus never moves content. */
+:root {
+  --focus-border: 2px dotted var(--color-sun);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--focus-border);
+  outline-offset: 3px;
+}
+
 @layer base {
   *::selection {
     color: var(--color-zinc-50);

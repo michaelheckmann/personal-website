@@ -40,11 +40,11 @@ const t = getTranslation("blog");
   </div>
   <button
     type="button"
-    class="invite group/invite focus-visible:outline-gold h-full min-h-11 cursor-pointer px-3"
+    class="invite group/invite h-full min-h-11 cursor-pointer px-3"
     aria-controls="newsletter-signup"
     aria-expanded="false"
   >
-    <span class="inline-block px-0.75 py-px">
+    <span class="inline-block px-0.75 py-px text-balance">
       {
         [t.newsletterTitle(), t.newsletterShort()].map((line, i) => (
           <span class={i === 0 ? "max-[541px]:hidden" : "min-[541px]:hidden"}>
@@ -86,7 +86,7 @@ const t = getTranslation("blog");
       class="ink relative min-w-0 flex-1 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-px after:h-2.5 after:opacity-50 focus-within:after:opacity-100"
     >
       <input
-        class="caret-sun placeholder:text-fibre block h-11 w-full px-0.75 pb-0.5 tracking-[0.015em] outline-none placeholder:font-(family-name:--crimson-pro)"
+        class="caret-sun placeholder:text-fibre block h-11 w-full px-0.75 pb-0.5 tracking-[0.015em] placeholder:font-(family-name:--crimson-pro)"
         type="email"
         pattern=".+@.+[.]([A-Za-z]{2,}|[xX][nN]--.+)"
         name="email"
@@ -106,12 +106,12 @@ const t = getTranslation("blog");
     />
     <button
       type="submit"
-      class="text-gold-light hover:text-sun focus-visible:outline-gold min-h-11 cursor-pointer disabled:cursor-wait disabled:opacity-55"
+      class="text-gold-light hover:text-sun min-h-11 cursor-pointer disabled:cursor-wait disabled:opacity-55"
       ><span class="inline-block px-0.75 py-px">{t.subscribe()}</span></button
     >
   </form>
   <p
-    class="success text-parchment px-3 text-[19px] text-balance outline-none max-[541px]:text-[17px]"
+    class="success text-parchment px-3 text-[19px] text-balance max-[541px]:text-[17px]"
     tabindex="-1"
     hidden
   >
@@ -123,8 +123,13 @@ const t = getTranslation("blog");
   .bubble-outline {
     filter: url(#messenger-ink);
   }
+  .invite,
   .bubble-outline::before {
     border-radius: 34px 31px 35px 32px / 24px 23px 24px 22px;
+  }
+  form :is(input, button):focus-visible {
+    border-radius: 1rem;
+    outline-offset: 0;
   }
   .ink::after {
     background: url("../../assets/ink-underline.svg") left bottom/100% 106px

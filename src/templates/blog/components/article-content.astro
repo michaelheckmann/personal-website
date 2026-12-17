@@ -56,7 +56,13 @@ const { Content } = await render(post);
   }
 
   /* Keep the ink outside the mask so the two edges can drift apart. */
-  .prose :is(.expressive-code, p:has(> img:only-child), picture) {
+  .prose
+    :is(
+      .expressive-code,
+      p:has(> img:only-child),
+      picture,
+      .gallery-source:not(:has(picture))
+    ) {
     position: relative;
 
     &::after {
@@ -74,18 +80,28 @@ const { Content } = await render(post);
     }
   }
 
-  .prose :is(p:has(> img:only-child), picture) {
+  .prose
+    :is(p:has(> img:only-child), picture, .gallery-source:not(:has(picture))) {
     width: fit-content;
     max-width: 100%;
     margin-block: 2em;
   }
 
-  .prose :is(.expressive-code pre, p > img:only-child, picture > img) {
+  .prose
+    :is(
+      .expressive-code pre,
+      p > img:only-child,
+      picture > img,
+      .gallery-source > img
+    ) {
     mask: url("../../../assets/paper-edge.svg") center / 100% 100% no-repeat;
   }
 
-  .prose :is(p:has(> img:only-child), picture):has(img:focus-visible) {
-    outline: 2px solid var(--color-gold-light);
+  /* The paper mask clips the indicator on the focused element itself. */
+  .prose .expressive-code pre:focus-visible,
+  .prose .expressive-code:has(pre:focus-visible),
+  .prose .gallery-source > button:focus-visible {
+    outline: var(--focus-border);
     outline-offset: 8px;
   }
 
@@ -193,7 +209,6 @@ const { Content } = await render(post);
       text-underline-offset: 0.125em;
       text-decoration-color: var(--color-twine);
       font-weight: 500;
-      outline: none;
       border-radius: 0.25rem;
       transition:
         color 0.3s ease,
@@ -205,9 +220,6 @@ const { Content } = await render(post);
     }
     :where(a):focus-visible {
       color: var(--color-gold-light);
-      outline: none;
-      padding: 0.25em 0.5em;
-      box-shadow: 0 0 0 calc(1px + 0px) oklch(0.92 0.004 286.32);
     }
     :where(strong) {
       color: var(--tw-prose-bold);
@@ -401,10 +413,6 @@ const { Content } = await render(post);
       padding-bottom: 0.8571429em;
       padding-inline-start: 1.1428571em;
     }
-    :where(pre:not(.expressive-code *)):focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 calc(1px + 0px) oklch(0.92 0.004 286.32);
-    }
     :where(pre:not(.expressive-code *) code) {
       background-color: transparent;
       border-width: 0;
@@ -550,11 +558,24 @@ const { Content } = await render(post);
     }
   }
 
-  .prose :is(img, video)[role="button"] {
+  .prose .gallery-source {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .prose .gallery-source > picture {
+    margin: 0;
+  }
+  .prose .gallery-source:hover img {
+    opacity: 0.9;
+  }
+
+  .prose video[role="button"] {
     transition: opacity 0.2s ease;
   }
 
-  .prose :is(img, video)[role="button"]:hover {
+  .prose video[role="button"]:hover {
     opacity: 0.9;
   }
 </style>

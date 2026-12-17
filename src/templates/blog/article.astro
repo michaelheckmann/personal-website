@@ -37,7 +37,7 @@ const date = new Intl.DateTimeFormat(
 ---
 
 <PageNavigation {...navigation} titleTag="p" />
-<Section _title="blog" class="px-5 pt-9 pb-16 sm:px-8 sm:pt-14">
+<Section _title="blog" class="px-5 pt-12 pb-16 sm:px-8 sm:pt-14">
   <Toc {...Astro.props} />
   <div class="font-display text-center">
     <time
@@ -47,14 +47,14 @@ const date = new Intl.DateTimeFormat(
       {date}
     </time>
     <h1
-      class="text-cream mx-auto mt-3 max-w-2xl text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere"
+      class="text-cream mx-auto mt-3 max-w-2xl max-sm:mt-4 max-sm:px-1 max-sm:leading-[1.16] text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere"
     >
       {data.title}
     </h1>
+    {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
     <PublisherSeal art={art} cover={data.cover} coverAlt={data.coverAlt} />
   </div>
   <div id="article-opening" class="mx-auto max-w-[36rem]">
-    {data.translated && alternate && <ArticleLangSwitch href={alternate} />}
     <ArticleContent {...Astro.props} />
   </div>
 </Section>

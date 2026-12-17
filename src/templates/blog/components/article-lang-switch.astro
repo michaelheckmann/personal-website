@@ -1,22 +1,21 @@
 ---
-import Link from "@/components/link.astro";
 import { $lang, getTranslation } from "@/i18n/translation";
 
 interface Props {
   href: string;
 }
 const t = getTranslation("blog");
-const locale = $lang.get();
+const original = $lang.get() === "de" ? "en" : "de";
 ---
 
-<div class="text-fibre mb-5 w-full max-w-2xl">
-  <p class="font-medium">
-    <span>{t.autoTranslated()}</span>{" "}
-    <Link
-      href={Astro.props.href}
-      class="p-0 text-base text-gold-light hover:text-sun underline underline-offset-2 focus-visible:px-2 focus-visible:py-1"
-    >
-      {locale === "de" ? t.english() : t.german()}
-    </Link>
-  </p>
-</div>
+<p class="text-twine mt-3 text-base italic max-sm:mt-4">
+  {t.autoTranslated()}
+  <span class="mx-1" aria-hidden="true">·</span>
+  <a
+    href={Astro.props.href}
+    hreflang={original}
+    class="hover:text-sun underline underline-offset-4 transition-[color]"
+  >
+    {original === "en" ? t.english() : t.german()}
+  </a>
+</p>
