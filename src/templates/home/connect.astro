@@ -20,7 +20,6 @@ const links = [
     href: "https://x.com/mt_heckmann",
     ink: "blue",
     color: "text-cornflower",
-    accessory: "crown",
   },
   {
     label: "Letterboxd",
@@ -32,7 +31,7 @@ const links = [
 ];
 ---
 
-<nav class="mx-auto max-w-220 pb-36" aria-label={t.title()}>
+<nav data-wire class="mx-auto max-w-220" aria-label={t.title()}>
   <div
     class="font-display relative grid grid-cols-2 gap-y-20 text-center text-xl leading-tight min-[520px]:grid-cols-4 md:text-2xl"
   >
@@ -117,30 +116,143 @@ const links = [
           <span class="bird absolute left-1/2 w-(--bird) -translate-x-1/2">
             <Sprite
               name="songbird"
-              class="block w-full"
-              style={ink ? { filter: `url(#${ink})` } : undefined}
+              class="relative block w-full"
+              style={ink ? { "--bird-ink": `url(#${ink})` } : undefined}
             />
-            {accessory &&
-              (accessory === "crown" ? (
-                <Sprite
-                  name="crown"
-                  class="absolute top-[-6%] left-[46.5%] w-[32%] -rotate-6"
-                />
-              ) : (
-                <Sprite
-                  name="key"
-                  class="absolute top-1/5 left-[65%] w-[33%]"
-                />
-              ))}
+            {accessory && (
+              <Sprite
+                name="key"
+                class="key absolute top-1/5 left-[65%] w-[33%]"
+              />
+            )}
           </span>
-          <span class="manicule text-ivory transition-[color] duration-150">{label}</span>
+          <span class="manicule text-ivory transition-[color] duration-150">
+            {label}
+          </span>
         </a>
       ))
     }
   </div>
 </nav>
 
+<div class="pool relative mx-auto mt-12 h-34 w-44" aria-hidden="true">
+  <Sprite name="ripple-narrow" class="narrow absolute top-2 left-8 w-24" />
+  <div class="absolute inset-x-0 top-0 h-20 overflow-hidden">
+    <div class="catch absolute inset-0">
+      <Sprite name="lobster" class="absolute top-8 left-12 w-20" />
+      <Sprite
+        name="key"
+        class="key absolute top-[43px] left-[49px] w-7 -rotate-45"
+      />
+    </div>
+  </div>
+  <Sprite name="ripple-wide" class="wide absolute -top-6 left-2 w-40" />
+</div>
+
 <style>
+  nav:not([data-holder="bird"]) :global(.key),
+  nav:not([data-holder="lobster"]) + .pool :global(.key) {
+    display: none;
+  }
+
+  .pool .catch {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pool[data-diving] .catch {
+      animation: dive 340ms ease-in forwards;
+    }
+    @keyframes dive {
+      to {
+        transform: translateY(60px) rotate(7deg);
+      }
+    }
+
+    .bird {
+      transform-origin: 50% 70%;
+      transition: scale 180ms ease-out;
+    }
+    .bird[data-asleep] {
+      scale: 1 0.87;
+    }
+    a:last-of-type .bird[data-asleep] {
+      scale: -1 0.87;
+    }
+    .bird[data-asleep] :global(.paint)::after {
+      content: "";
+      position: absolute;
+      left: 57%;
+      top: 18%;
+      width: 12%;
+      height: 11%;
+      background: var(--color-vermilion);
+      border-radius: 50%;
+    }
+    .bird[data-asleep] :global(.paint)::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 58%;
+      top: 19%;
+      width: 10%;
+      height: 7%;
+      border-bottom: 1.3px solid var(--color-ink);
+      border-radius: 50%;
+    }
+    nav a .bird[data-listening="left"] {
+      scale: -1 1;
+    }
+    nav a .bird[data-listening="right"] {
+      scale: 1 1;
+    }
+    .bird[data-listening] {
+      rotate: -8deg;
+      transform-origin: 50% 70%;
+    }
+
+    .pool[data-waiting] .catch {
+      transform: translateY(60px);
+    }
+
+    .pool[data-surfacing] .catch {
+      animation: surface 1200ms 750ms backwards;
+    }
+
+    @keyframes surface {
+      from {
+        transform: translateY(60px) rotate(-8deg);
+      }
+      75% {
+        transform: translateY(-3px) rotate(2deg);
+      }
+      to {
+        transform: none;
+      }
+    }
+
+    .bird[data-hop],
+    a:focus-visible .bird {
+      animation: hop 420ms ease-out;
+    }
+    @media (hover: hover) {
+      a:hover .bird {
+        animation: hop 420ms ease-out;
+      }
+    }
+    @keyframes hop {
+      40% {
+        transform: translateY(-9px);
+        rotate: -5deg;
+        animation-timing-function: ease-in;
+      }
+      80% {
+        transform: translateY(0);
+        rotate: 2deg;
+      }
+    }
+  }
+
   /* Match the label to its bird on interaction. */
   a:focus-visible .manicule {
     color: inherit;
@@ -196,3 +308,36 @@ const links = [
     }
   }
 </style>
+
+<script>
+  import { keyHolder } from "@/lib/reading";
+
+  import { disturb } from "./pool";
+  import { perch } from "./wire";
+
+  // Keep the static illustration visible without JS or with reduced motion.
+  const wire = document.querySelector<HTMLElement>("[data-wire]");
+  if (wire) perch(wire);
+  const pool = document.querySelector<HTMLElement>(".pool");
+  if (pool) disturb(pool);
+  if (pool && "IntersectionObserver" in window) {
+    pool.setAttribute("data-waiting", "");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.75) return;
+        observer.disconnect();
+        pool.removeAttribute("data-waiting");
+        pool.setAttribute("data-surfacing", "");
+      },
+      { threshold: 0.75 },
+    );
+    observer.observe(pool);
+  }
+
+  function moveKey() {
+    if (wire) wire.dataset.holder = keyHolder();
+  }
+  moveKey();
+  window.addEventListener("pageshow", moveKey);
+  window.addEventListener("storage", moveKey);
+</script>

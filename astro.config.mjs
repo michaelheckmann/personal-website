@@ -21,6 +21,7 @@ const sitemapLocales = Object.fromEntries(
 export default defineConfig({
   site: "https://heckmann.app",
   session: false,
+  devToolbar: { enabled: false },
   fonts: [
     {
       name: "Crimson Pro",

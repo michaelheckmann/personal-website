@@ -15,9 +15,9 @@ reference: "orbit-became-memory-machine"
 
 # How Orbit became Memory Machine
 
-Orbit is now [Memory Machine](https://memorymachine.app/).
+Orbit is now [Memory Machine](https://memorymachine.app/). If you haven't [followed the app's development](/en/blog/rewriting-orbit/), Memory Machine is a Mac app that quietly takes snapshots of your screen in the background and lets you search through them later.
 
-If you haven't [followed the app's development](/en/blog/rewriting-orbit/), Memory Machine is a Mac app that quietly takes snapshots of your screen in the background and lets you search through them later. Say you baked a cake a while ago and want to make it again. The only thing you remember about the recipe is that it called for brown butter. You can search for those words and pull up the page as it looked when you had it open, even if you have no idea which site it was on.
+Say you baked a cake a while ago and want to make it again. The only thing you remember about the recipe is that it called for brown butter. You can search for those words and pull up the page as it looked when you had it open, even if you have no idea which site it was on.
 
 I picked _Orbit_ as a working name because it was short and I liked that it was thematically tied to the product, albeit rather tangentially.
 

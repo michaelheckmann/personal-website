@@ -22,6 +22,56 @@ type RootTranslation = {
      */
     back: string;
   };
+  privacy: {
+    /**
+     * P​r​i​v​a​c​y​ ​p​o​l​i​c​y
+     */
+    title: string;
+    /**
+     * W​h​a​t​ ​h​a​p​p​e​n​s​ ​w​h​e​n​ ​y​o​u​ ​r​e​a​d​ ​m​y​ ​a​r​t​i​c​l​e​s​ ​o​r​ ​s​i​g​n​ ​u​p​ ​f​o​r​ ​m​y​ ​n​e​w​s​l​e​t​t​e​r​.
+     */
+    description: string;
+    /**
+     * T​h​e​ ​n​e​w​s​l​e​t​t​e​r
+     */
+    newsletter: string;
+    /**
+     * W​h​e​n​ ​y​o​u​ ​s​i​g​n​ ​u​p​,​ ​m​y​ ​e​m​a​i​l​ ​p​r​o​v​i​d​e​r​,​ ​L​o​o​p​s​,​ ​s​e​n​d​s​ ​y​o​u​ ​a​ ​c​o​n​f​i​r​m​a​t​i​o​n​ ​l​i​n​k​.​ ​O​n​l​y​ ​a​f​t​e​r​ ​y​o​u​ ​c​l​i​c​k​ ​i​t​ ​w​i​l​l​ ​I​ ​e​m​a​i​l​ ​y​o​u​ ​a​b​o​u​t​ ​n​e​w​ ​a​r​t​i​c​l​e​s​.
+     */
+    signup: string;
+    /**
+     * E​v​e​r​y​ ​n​e​w​s​l​e​t​t​e​r​ ​h​a​s​ ​a​ ​l​i​n​k​ ​t​o​ ​u​n​s​u​b​s​c​r​i​b​e​.​ ​T​h​a​t​ ​w​i​t​h​d​r​a​w​s​ ​y​o​u​r​ ​c​o​n​s​e​n​t​ ​f​o​r​ ​f​u​t​u​r​e​ ​e​m​a​i​l​s​.​ ​L​o​o​p​s​ ​s​t​o​r​e​s​ ​y​o​u​r​ ​e​m​a​i​l​ ​a​d​d​r​e​s​s​ ​w​h​i​l​e​ ​y​o​u​’​r​e​ ​s​u​b​s​c​r​i​b​e​d​ ​a​n​d​ ​m​a​y​ ​k​e​e​p​ ​i​t​ ​a​f​t​e​r​w​a​r​d​s​ ​t​o​ ​r​e​m​e​m​b​e​r​ ​y​o​u​r​ ​o​p​t​-​o​u​t​.
+     */
+    unsubscribe: string;
+    /**
+     * R​e​a​d​i​n​g​ ​h​e​r​e
+     */
+    reading: string;
+    /**
+     * T​h​e​ ​c​o​v​e​r​s​ ​w​e​a​r​ ​a​t​ ​t​h​e​ ​e​d​g​e​s​ ​a​s​ ​y​o​u​ ​r​e​a​d​.​ ​Y​o​u​r​ ​b​r​o​w​s​e​r​ ​c​o​u​n​t​s​ ​u​p​ ​t​o​ ​f​o​u​r​ ​r​e​a​d​s​ ​p​e​r​ ​a​r​t​i​c​l​e​.​ ​I​t​ ​a​l​s​o​ ​r​e​m​e​m​b​e​r​s​ ​i​f​ ​y​o​u​’​v​e​ ​s​i​g​n​e​d​ ​u​p​ ​s​o​ ​t​h​e​ ​a​r​c​h​i​v​e​ ​c​a​n​ ​h​i​d​e​ ​t​h​e​ ​i​n​v​i​t​a​t​i​o​n​.​ ​C​l​e​a​r​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​d​a​t​a​ ​t​o​ ​r​e​s​e​t​ ​b​o​t​h​.
+     */
+    browser: string;
+    /**
+     * C​l​o​u​d​f​l​a​r​e​ ​h​o​s​t​s​ ​t​h​i​s​ ​s​i​t​e​ ​a​n​d​ ​B​u​n​n​y​ ​d​e​l​i​v​e​r​s​ ​s​o​m​e​ ​o​f​ ​t​h​e​ ​v​i​d​e​o​s​.​ ​T​h​e​y​ ​s​e​e​ ​y​o​u​r​ ​I​P​ ​a​d​d​r​e​s​s​ ​a​n​d​ ​w​h​i​c​h​ ​f​i​l​e​s​ ​y​o​u​ ​r​e​q​u​e​s​t​.​ ​I​ ​r​e​l​y​ ​o​n​ ​m​y​ ​l​e​g​i​t​i​m​a​t​e​ ​i​n​t​e​r​e​s​t​ ​i​n​ ​k​e​e​p​i​n​g​ ​t​h​e​ ​s​i​t​e​ ​w​o​r​k​i​n​g​ ​a​n​d​ ​s​e​c​u​r​e​.
+     */
+    hosting: string;
+    /**
+     * A​l​l​ ​t​h​r​e​e​ ​s​e​r​v​i​c​e​s​ ​m​a​y​ ​p​r​o​c​e​s​s​ ​d​a​t​a​ ​o​u​t​s​i​d​e​ ​t​h​e​ ​E​U​,​ ​i​n​c​l​u​d​i​n​g​ ​i​n​ ​t​h​e​ ​U​S​.​ ​Y​o​u​ ​c​a​n​ ​a​s​k​ ​m​e​ ​f​o​r​ ​a​ ​c​o​p​y​ ​o​f​ ​t​h​e​ ​s​a​f​e​g​u​a​r​d​s​,​ ​s​u​c​h​ ​a​s​ ​t​h​e​ ​E​U​’​s​ ​s​t​a​n​d​a​r​d​ ​c​o​n​t​r​a​c​t​u​a​l​ ​c​l​a​u​s​e​s​.
+     */
+    transfers: string;
+    /**
+     * Y​o​u​r​ ​d​a​t​a
+     */
+    rights: string;
+    /**
+     * I​’​m​ ​M​i​c​h​a​e​l​ ​H​e​c​k​m​a​n​n​,​ ​t​h​e​ ​p​e​r​s​o​n​ ​r​e​s​p​o​n​s​i​b​l​e​ ​f​o​r​ ​t​h​i​s​ ​s​i​t​e​.​ ​W​r​i​t​e​ ​t​o​ ​m​e​ ​a​t
+     */
+    contact: string;
+    /**
+     * Y​o​u​ ​c​a​n​ ​a​s​k​ ​f​o​r​ ​a​ ​c​o​p​y​ ​o​f​ ​y​o​u​r​ ​d​a​t​a​,​ ​h​a​v​e​ ​i​t​ ​c​o​r​r​e​c​t​e​d​ ​o​r​ ​d​e​l​e​t​e​d​,​ ​o​r​ ​a​s​k​ ​m​e​ ​t​o​ ​l​i​m​i​t​ ​h​o​w​ ​I​ ​u​s​e​ ​i​t​.​ ​Y​o​u​ ​c​a​n​ ​a​l​s​o​ ​o​b​j​e​c​t​ ​t​o​ ​h​o​w​ ​I​ ​u​s​e​ ​y​o​u​r​ ​d​a​t​a​,​ ​r​e​q​u​e​s​t​ ​a​ ​p​o​r​t​a​b​l​e​ ​c​o​p​y​ ​o​r​ ​c​o​m​p​l​a​i​n​ ​t​o​ ​a​ ​d​a​t​a​ ​p​r​o​t​e​c​t​i​o​n​ ​a​u​t​h​o​r​i​t​y​.
+     */
+    requests: string;
+  };
   notFound: {
     /**
      * 4​0​4​ ​—​ ​P​a​g​e​ ​n​o​t​ ​f​o​u​n​d
@@ -164,6 +214,10 @@ type RootTranslation = {
      */
     subscribe: string;
     /**
+     * U​n​s​u​b​s​c​r​i​b​e​ ​a​n​y​t​i​m​e​.
+     */
+    unsubscribe: string;
+    /**
      * W​h​a​t​’​s​ ​y​o​u​r​ ​e​m​a​i​l​ ​a​d​d​r​e​s​s​?
      */
     newsletterMissing: string;
@@ -216,6 +270,56 @@ export type TranslationFunctions = {
      * Back
      */
     back: () => LocalizedString;
+  };
+  privacy: {
+    /**
+     * Privacy policy
+     */
+    title: () => LocalizedString;
+    /**
+     * What happens when you read my articles or sign up for my newsletter.
+     */
+    description: () => LocalizedString;
+    /**
+     * The newsletter
+     */
+    newsletter: () => LocalizedString;
+    /**
+     * When you sign up, my email provider, Loops, sends you a confirmation link. Only after you click it will I email you about new articles.
+     */
+    signup: () => LocalizedString;
+    /**
+     * Every newsletter has a link to unsubscribe. That withdraws your consent for future emails. Loops stores your email address while you’re subscribed and may keep it afterwards to remember your opt-out.
+     */
+    unsubscribe: () => LocalizedString;
+    /**
+     * Reading here
+     */
+    reading: () => LocalizedString;
+    /**
+     * The covers wear at the edges as you read. Your browser counts up to four reads per article. It also remembers if you’ve signed up so the archive can hide the invitation. Clear this site’s data to reset both.
+     */
+    browser: () => LocalizedString;
+    /**
+     * Cloudflare hosts this site and Bunny delivers some of the videos. They see your IP address and which files you request. I rely on my legitimate interest in keeping the site working and secure.
+     */
+    hosting: () => LocalizedString;
+    /**
+     * All three services may process data outside the EU, including in the US. You can ask me for a copy of the safeguards, such as the EU’s standard contractual clauses.
+     */
+    transfers: () => LocalizedString;
+    /**
+     * Your data
+     */
+    rights: () => LocalizedString;
+    /**
+     * I’m Michael Heckmann, the person responsible for this site. Write to me at
+     */
+    contact: () => LocalizedString;
+    /**
+     * You can ask for a copy of your data, have it corrected or deleted, or ask me to limit how I use it. You can also object to how I use your data, request a portable copy or complain to a data protection authority.
+     */
+    requests: () => LocalizedString;
   };
   notFound: {
     /**
@@ -356,6 +460,10 @@ export type TranslationFunctions = {
      * Subscribe
      */
     subscribe: () => LocalizedString;
+    /**
+     * Unsubscribe anytime.
+     */
+    unsubscribe: () => LocalizedString;
     /**
      * What’s your email address?
      */

@@ -1,0 +1,44 @@
+<svg aria-hidden="true" class="absolute size-0">
+  <filter id="printed-ink" color-interpolation-filters="sRGB">
+    <feTurbulence
+      type="fractalNoise"
+      baseFrequency=".48"
+      numOctaves="2"
+      seed="42"
+      result="fibres"></feTurbulence>
+    <feDisplacementMap
+      in="SourceGraphic"
+      in2="fibres"
+      xChannelSelector="R"
+      yChannelSelector="G"
+      scale=".3"
+      result="impression"></feDisplacementMap>
+    <feTurbulence
+      type="fractalNoise"
+      baseFrequency="0.065"
+      numOctaves="2"
+      seed="7"></feTurbulence>
+    <feComponentTransfer result="pressure">
+      <feFuncA type="linear" slope="1" intercept=".5"></feFuncA>
+    </feComponentTransfer>
+    <feComposite in="impression" in2="pressure" operator="in" result="ink"
+    ></feComposite>
+    <feFlood flood-color="var(--color-gold-shadow)" flood-opacity=".8"
+    ></feFlood>
+    <feComposite in2="ink" operator="in"></feComposite>
+    <feOffset result="offset" dx=".5" dy=".38"></feOffset>
+    <feComposite in="ink" operator="over" in2="offset"></feComposite>
+  </filter>
+</svg>
+<script>
+  // Give each impression a different grain without moving the letters.
+  for (const layer of document.querySelectorAll("#printed-ink feTurbulence")) {
+    layer.setAttribute("seed", String(Math.floor(Math.random() * 65536)));
+  }
+</script>
+
+<style>
+  :global(.printed) {
+    filter: url(#printed-ink);
+  }
+</style>

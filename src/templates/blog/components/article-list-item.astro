@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
 import { getLocalHref, removeLocaleFromPath } from "@/lib/routing";
+import Sprite from "@/components/sprite.astro";
 import { ensureLang } from "@/i18n/translation";
 
 interface Props {
@@ -27,18 +28,30 @@ const date = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
     class="group grid grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto] items-start gap-x-3 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-none sm:gap-x-5 sm:py-6"
     href={getLocalHref(`/blog/${removeLocaleFromPath(post.id)}`)}
   >
-    <Image
-      src={cover}
-      width={120}
-      height={168}
-      fit="cover"
-      quality={87}
-      alt=""
-      widths={[60, 120]}
-      sizes="(min-width: 640px) 60px, 42px"
-      loading={eager ? "eager" : "lazy"}
-      class="border-gold-light shadow-card col-start-1 row-span-2 row-start-1 mt-1 aspect-5/7 w-10.5 rotate-(--tilt,-2deg) rounded-sm border-2 object-cover group-hover:scale-105 group-hover:rotate-0 group-focus-visible:scale-105 group-focus-visible:rotate-0 motion-safe:transition-transform sm:w-15"
-    />
+    <span
+      data-cover={post.data.reference}
+      class="relative col-start-1 row-span-2 row-start-1 mt-1 w-10.5 rotate-(--tilt,-2deg) group-hover:scale-105 group-hover:rotate-0 group-focus-visible:scale-105 group-focus-visible:rotate-0 motion-safe:transition-transform sm:w-15"
+    >
+      <Image
+        src={cover}
+        width={120}
+        height={168}
+        fit="cover"
+        quality={87}
+        alt=""
+        widths={[60, 120]}
+        sizes="(min-width: 640px) 60px, 42px"
+        loading={eager ? "eager" : "lazy"}
+        class="border-gold-light shadow-card aspect-5/7 w-full rounded-sm border-2 object-cover"
+      />
+      <span
+        aria-hidden="true"
+        class="absolute -right-2 -bottom-2 size-6 sm:size-7"
+      >
+        <Sprite name="bud" class="bud absolute inset-0 w-full rotate-12" />
+        <Sprite name="rose-open" class="bloom absolute inset-0 w-full" />
+      </span>
+    </span>
     <h3
       class="font-display col-start-2 row-start-2 text-xl leading-tight text-pretty wrap-anywhere sm:row-start-1 sm:text-2xl pointer-fine:pr-11"
     >
@@ -57,3 +70,52 @@ const date = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
     </p>
   </a>
 </li>
+
+<style>
+  [data-cover]:not([data-read]) :global(.bloom),
+  [data-read] :global(.bud) {
+    display: none;
+  }
+
+  [data-read] img,
+  [data-read]::after {
+    border-radius: calc(2px + var(--wear) * 0.6px) calc(2px + var(--wear) * 2px);
+  }
+
+  [data-read] img {
+    filter: saturate(calc(1 - var(--wear) * 0.17))
+      contrast(calc(1 - var(--wear) * 0.08)) sepia(calc(var(--wear) * 0.1));
+  }
+
+  [data-read]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../../assets/cover-wear.svg") center / cover;
+    opacity: calc(var(--wear) / 3);
+    pointer-events: none;
+  }
+
+  li:nth-child(even) [data-read]::after {
+    transform: rotate(180deg);
+  }
+
+  [data-read] > span {
+    z-index: 1;
+  }
+</style>
+
+<script>
+  import { readings } from "@/lib/reading";
+
+  function refreshCovers() {
+    for (const card of document.querySelectorAll<HTMLElement>("[data-cover]")) {
+      const count = readings(card.dataset.cover!);
+      card.toggleAttribute("data-read", count > 0);
+      card.style.setProperty("--wear", String(Math.max(0, count - 1)));
+    }
+  }
+  refreshCovers();
+  window.addEventListener("pageshow", refreshCovers);
+  window.addEventListener("storage", refreshCovers);
+</script>

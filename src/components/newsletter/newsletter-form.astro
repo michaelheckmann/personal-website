@@ -1,4 +1,5 @@
 ---
+import { getLocalHref } from "@/lib/routing";
 import { getTranslation } from "@/i18n/translation";
 
 const t = getTranslation("blog");
@@ -118,8 +119,22 @@ const t = getTranslation("blog");
     {t.newsletterSuccess()}
   </p>
 </div>
+<p
+  class="text-twine col-start-2 mt-1 -mb-4 text-center text-[15px]/6 text-balance max-[397px]:col-span-full"
+>
+  {t.unsubscribe()}
+  <a
+    class="text-fibre/85 hover:text-sun focus-visible:text-sun decoration-twine/60 ms-1.5 inline-block underline underline-offset-3"
+    target="_blank"
+    rel="noopener"
+    href={getLocalHref("/privacy")}>{getTranslation("privacy").title()}</a
+  >
+</p>
 
 <style>
+  .speech:has(form[hidden]) + p {
+    visibility: hidden;
+  }
   .bubble-outline {
     filter: url(#messenger-ink);
   }
@@ -130,6 +145,9 @@ const t = getTranslation("blog");
   form :is(input, button):focus-visible {
     border-radius: 1rem;
     outline-offset: 0;
+  }
+  input[data-pointer-focus]:focus {
+    outline: none;
   }
   .ink::after {
     background: url("../../assets/ink-underline.svg") left bottom/100% 106px
@@ -169,7 +187,13 @@ const t = getTranslation("blog");
       const success = this.querySelector<HTMLElement>(".success")!;
       const { missing, check, error, limit } = form.dataset;
 
-      invite.onclick = () => {
+      // Text fields match :focus-visible even when clicked.
+      email.onpointerdown = () =>
+        email.toggleAttribute("data-pointer-focus", true);
+      email.onblur = () => email.removeAttribute("data-pointer-focus");
+
+      invite.onclick = (event) => {
+        email.toggleAttribute("data-pointer-focus", event.detail > 0);
         invite.setAttribute("aria-expanded", "true");
         invite.hidden = true;
         form.hidden = false;

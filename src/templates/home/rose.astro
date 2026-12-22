@@ -9,7 +9,7 @@ const { eye = false } = Astro.props;
 
 <span
   aria-hidden="true"
-  class={eye ? "absolute inset-0" : "absolute -top-3 left-2 size-6"}
+  class={eye ? "watcher absolute inset-0" : "absolute -top-3 left-2 size-6"}
 >
   {
     eye && (
@@ -32,9 +32,12 @@ const { eye = false } = Astro.props;
   />
   {
     eye && (
-      <span class="eye bg-midnight absolute inset-0">
-        <Sprite name="eye-open" class="absolute inset-0 w-full" />
-      </span>
+      <>
+        <span class="eye bg-midnight absolute inset-0">
+          <Sprite name="eye-open" class="absolute inset-0 w-full" />
+        </span>
+        <Sprite name="eye-closed" class="lid absolute inset-0 w-full" />
+      </>
     )
   }
 </span>
@@ -52,4 +55,61 @@ const { eye = false } = Astro.props;
       32% 63%
     );
   }
+
+  .watcher :global(.lid) {
+    translate: 0 -7%;
+    opacity: 0;
+  }
+  .watcher[data-closed] .eye {
+    transform: scaleY(0);
+  }
+  .watcher[data-closed] :global(.lid) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .watcher :global(.lid) {
+      transition: opacity 110ms ease-out 60ms;
+    }
+    .eye {
+      transition: transform 160ms ease-in-out;
+      animation: blink 13s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,
+      52%,
+      54%,
+      100% {
+        scale: 1 1;
+      }
+      53% {
+        scale: 1 0.06;
+      }
+    }
+  }
 </style>
+
+<script>
+  const rose = document.querySelector<HTMLElement>(".watcher");
+  if (rose) {
+    let timer: number;
+    rose.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      clearTimeout(timer);
+      timer = window.setTimeout(
+        () => rose.setAttribute("data-closed", ""),
+        3000,
+      );
+    });
+    function open() {
+      clearTimeout(timer);
+      timer = window.setTimeout(
+        () => rose?.removeAttribute("data-closed"),
+        550,
+      );
+    }
+    rose.addEventListener("pointerleave", open);
+    rose.addEventListener("pointercancel", open);
+    window.addEventListener("blur", open);
+  }
+</script>

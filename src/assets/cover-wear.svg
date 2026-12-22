@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168">
+  <defs>
+    <filter id="rub" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="3" seed="12"/>
+      <feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="paper">
+      <stop offset="0" stop-color="#fff5da"/>
+      <stop offset="1" stop-color="#ffdfaa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Exposed paper at the corners and along the edges. -->
+  <g filter="url(#rub)">
+    <g fill="url(#paper)">
+      <ellipse cx="115" cy="5" rx="29" ry="37"/>
+      <ellipse cx="3" cy="165" rx="33" ry="21"/>
+      <ellipse cx="117" cy="117" rx="13" ry="41"/>
+    </g>
+    <g fill="none" stroke="#fff1cd">
+      <path stroke-width="5" d="M4 62V4H23 M63 4H116V45 M116 100V159 M59 164H4V131"/>
+      <path stroke-width="2" d="M9 10L7 101M5 120L8 156L42 160M88 8L112 7L111 30M112 98L113 134"/>
+    </g>
+  </g>
+  <!-- A crease through the print with one raised, light edge. -->
+  <path d="M83 3L97 16L117 40M4 136L29 164" fill="none" stroke="#43240f" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M82 3L96 16L117 42M4 134L31 164" fill="none" stroke="#fff2cd" stroke-width="1.7"/>
+</svg>

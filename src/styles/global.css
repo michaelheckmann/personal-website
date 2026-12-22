@@ -97,7 +97,7 @@
       bottom: -0.1875rem;
       width: 2.375rem;
       height: 2.375rem;
-      background: url("../assets/marginalia.svg") center / contain no-repeat;
+      background: url("../assets/manicule.webp") center / contain no-repeat;
     }
 
     a:is(:hover, :focus-visible) .manicule::after {

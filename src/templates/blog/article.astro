@@ -48,7 +48,7 @@ const date = new Intl.DateTimeFormat(
         {date}
       </time>
       <h1
-        class="text-ivory mx-auto mt-3 max-w-2xl text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere max-sm:mt-4 max-sm:px-1 max-sm:leading-[1.16]"
+        class="printed text-ivory mx-auto mt-3 max-w-2xl text-[clamp(2rem,4.3vw,2.75rem)] leading-[1.1] tracking-tight text-balance wrap-anywhere max-sm:mt-4 max-sm:px-1 max-sm:leading-[1.16]"
       >
         {data.title}
       </h1>
@@ -58,6 +58,7 @@ const date = new Intl.DateTimeFormat(
   </div>
   <div id="article-opening" class="mx-auto max-w-[36rem]">
     <ArticleContent {...Astro.props} />
+    <div data-ending={data.reference} aria-hidden="true" class="h-px"></div>
   </div>
 </Section>
 <RelatedPosts posts={relatedPosts} />
@@ -96,3 +97,17 @@ const date = new Intl.DateTimeFormat(
     }
   }
 </style>
+
+<script>
+  import { finish } from "@/lib/reading";
+
+  const ending = document.querySelector<HTMLElement>("[data-ending]");
+  if (ending) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      finish(ending.dataset.ending!);
+    });
+    observer.observe(ending);
+  }
+</script>

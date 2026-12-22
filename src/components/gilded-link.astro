@@ -4,24 +4,28 @@ import type { Locales } from "@/i18n/i18n-types";
 interface Props {
   href: string;
   language?: Locales;
+  right?: boolean;
+  newTab?: boolean;
 }
 
-const { href, language } = Astro.props;
+const { href, language, right = !!language, newTab } = Astro.props;
 ---
 
 <div
   class:list={[
     "font-display before:border-twine after:from-twine flex min-w-0 items-center before:-mb-12 before:h-12 before:w-[clamp(18px,3vw,26px)] before:rounded-tl-2xl before:border-t before:border-l before:mask-b-from-0% after:h-px after:grow after:bg-linear-to-r after:to-transparent [footer_&]:before:-mt-12 [footer_&]:before:mb-0 [footer_&]:before:-scale-y-100",
-    language && "flex-row-reverse before:-scale-x-100 after:-scale-x-100",
+    right && "flex-row-reverse before:-scale-x-100 after:-scale-x-100",
   ]}
 >
   <a
     href={href}
+    target={newTab ? "_blank" : undefined}
+    rel={newTab ? "noopener" : undefined}
     lang={language}
     hreflang={language}
     class="grid min-h-11 place-items-center px-2.5 text-base tracking-[0.04em]"
   >
-    <span class:list={["ink-underline", language && "[--ink-position:-1.6em]"]}
+    <span class:list={["ink-underline", right && "[--ink-position:-1.6em]"]}
       ><slot /></span
     >
   </a>

@@ -1,0 +1,66 @@
+---
+import { getLocalHref } from "@/lib/routing";
+import Layout from "@/components/layout/layout.astro";
+import PageNavigation from "@/components/page-navigation.astro";
+import Sprite from "@/components/sprite.astro";
+import { locales } from "@/i18n/i18n-util";
+import { ensureLang, getTranslation, setLanguage } from "@/i18n/translation";
+
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+
+const lang = ensureLang(Astro.params.lang);
+setLanguage(lang);
+const t = getTranslation("privacy");
+const email = "hello@heckmann.app";
+---
+
+<Layout
+  lang={lang}
+  title={`${t.title()} | Michael Heckmann`}
+  description={t.description()}
+>
+  <PageNavigation
+    back={{
+      href: getLocalHref("/blog"),
+      text: getTranslation("blog").viewAll(),
+    }}
+    title={t.title()}
+  />
+  <article
+    class="mx-auto max-w-[40rem] px-5 pt-9 pb-24 text-xl/7.5 sm:px-8 sm:pt-14"
+  >
+    <h2>{t.newsletter()}</h2>
+    <p>{t.signup()}</p>
+    <p>{t.unsubscribe()}</p>
+
+    <h2>{t.reading()}</h2>
+    <p>{t.browser()}</p>
+    <p>{t.hosting()}</p>
+    <p>{t.transfers()}</p>
+
+    <h2>{t.rights()}</h2>
+    <p>
+      {t.contact()}{" "}
+      <a
+        class="ink-underline text-gold-light hover:text-sun"
+        href={`mailto:${email}`}>{email}</a
+      >.
+    </p>
+    <p>{t.requests()}</p>
+    <Sprite name="messenger" class="mx-auto mt-10 block w-16" />
+  </article>
+</Layout>
+
+<style>
+  h2 {
+    font: italic 1.875rem/1.2 var(--font-display);
+    color: var(--color-sun);
+  }
+  p {
+    margin-top: 1rem;
+  }
+  p + h2 {
+    margin-top: 2.5rem;
+  }
+</style>

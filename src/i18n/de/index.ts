@@ -4,6 +4,28 @@ const de = {
   layout: {
     back: "Zurück",
   },
+  privacy: {
+    title: "Datenschutz",
+    description:
+      "Was passiert, wenn du meine Artikel liest oder meinen Newsletter abonnierst.",
+    newsletter: "Der Newsletter",
+    signup:
+      "Wenn du von neuen Artikeln erfahren möchtest, gib deine E-Mail-Adresse ein. Loops schickt dir einen Bestätigungslink. Erst wenn du darauf klickst, schreibe ich dir bei neuen Artikeln.",
+    unsubscribe:
+      "Über den Abmeldelink in jedem Newsletter kannst du deine Einwilligung jederzeit widerrufen. Loops speichert deine Adresse und deinen Abostatus für die Dauer des Abos. Danach kann Loops deine Abmeldung speichern, damit du keine weiteren Newsletter bekommst.",
+    reading: "Beim Lesen",
+    browser:
+      "Mit jedem Lesen nutzen sich die Buchkanten ein wenig ab. Dafür zählt dein Browser pro Artikel bis zu viermal mit, wenn du ihn zu Ende liest. Er merkt sich auch, ob du dich angemeldet hast, damit ich die Einladung im Archiv ausblenden kann. Wenn du die Websitedaten löschst, setzt du beides zurück.",
+    hosting:
+      "Cloudflare hostet diese Seite und Bunny liefert einige Videos aus. Beide erhalten deine IP-Adresse und Angaben dazu, was du aufrufst. Mein berechtigtes Interesse daran ist, dass die Seite zuverlässig lädt und sicher bleibt.",
+    transfers:
+      "Diese Dienste und Loops können Daten außerhalb der EU verarbeiten, auch in den USA. Eine Kopie der Schutzmaßnahmen wie der EU-Standardvertragsklauseln bekommst du auf Anfrage bei mir.",
+    rights: "Deine Daten",
+    contact:
+      "Ich bin Michael Heckmann und für diese Seite verantwortlich. Schreib mir an",
+    requests:
+      "Du kannst Auskunft verlangen, deine Daten berichtigen oder löschen lassen und die Verarbeitung einschränken lassen. Du kannst ihr auch widersprechen, eine übertragbare Kopie anfordern oder dich bei einer Datenschutzbehörde beschweren.",
+  },
   notFound: {
     title: "404 — Seite nicht gefunden",
     heading: "Seite nicht gefunden",
@@ -55,6 +77,7 @@ const de = {
       "Soll ich dir bei neuen\u00a0Artikeln *eine Mail schicken*?",
     emailPlaceholder: "Deine E-Mail",
     subscribe: "Abonnieren",
+    unsubscribe: "Abmelden geht jederzeit.",
     newsletterMissing: "Wie lautet deine E-Mail-Adresse?",
     newsletterCheck: "Bitte im Format name@example.com.",
     newsletterRateLimit: "Bitte warte einen Moment.",

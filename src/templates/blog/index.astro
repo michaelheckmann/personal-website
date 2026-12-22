@@ -47,7 +47,7 @@ const years = Map.groupBy(posts, (post) => post.data.pubDate.getUTCFullYear());
     Array.from(years, ([year, entries]) => (
       <section class="[&+section]:mt-9 sm:[&+section]:mt-12">
         <h2 class="font-display text-sun after:bg-twine/40 flex items-center gap-4 text-3xl italic after:h-px after:grow">
-          {year}
+          <span class="printed">{year}</span>
         </h2>
         <ol class="divide-twine/20 divide-y">
           {entries.map((post) => (

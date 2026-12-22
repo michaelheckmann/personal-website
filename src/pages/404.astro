@@ -14,7 +14,7 @@ const messages = { en: en.notFound, de: de.notFound };
   translationLinks={[]}
 >
   <section
-    class="mx-auto flex min-h-svh max-w-lg flex-col items-center justify-center px-6 py-16 text-center"
+    class="mx-auto flex min-h-[calc(100svh-4rem)] max-w-lg flex-col items-center justify-center px-6 py-16 text-center"
   >
     <div
       aria-hidden="true"
@@ -31,7 +31,7 @@ const messages = { en: en.notFound, de: de.notFound };
     {
       Object.entries(messages).map(([lang, message]) => (
         <div lang={lang} class="mt-10">
-          <h1 class="font-display text-ivory text-4xl">
+          <h1 class="printed font-display text-ivory text-4xl">
             <span class="sr-only">404 — </span>
             {message.heading}
           </h1>

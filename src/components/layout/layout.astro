@@ -4,6 +4,8 @@ import "@/styles/global.css";
 import type { SiteConfig } from "@/lib/types";
 
 import Fade from "../fade.astro";
+import PrintedInk from "../printed-ink.astro";
+import PrivacyLink from "../privacy-link.astro";
 import Head from "./head.astro";
 import NightSky from "./night-sky.astro";
 import TailwindIndicator from "./tailwind-indicator.astro";
@@ -16,17 +18,41 @@ type Props = SiteConfig;
   <head>
     <Head {...Astro.props} />
   </head>
-  <body class="relative isolate min-h-screen overflow-x-hidden text-parchment">
-    <NightSky />
+  <body class="text-parchment relative isolate min-h-screen overflow-x-hidden">
+    <PrintedInk />
+    <NightSky isIndex={Astro.props.isIndex} />
     <main class="relative z-10">
       <slot />
+      {
+        !Astro.props.blogPost && (
+          <footer class="mr-3 ml-auto w-[min(48%,15rem)] pb-3 sm:mr-[3%] md:pb-5">
+            <PrivacyLink />
+          </footer>
+        )
+      }
       <Fade />
     </main>
     <TailwindIndicator />
-    <script>
-      if (import.meta.env.DEV) {
-        void import("../dev-tools");
-      }
-    </script>
   </body>
 </html>
+
+<script>
+  const calendar = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Berlin",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  function updateCalendar() {
+    const now = new Date();
+    const main = document.querySelector("main");
+    main?.toggleAttribute(
+      "data-night",
+      now.getHours() < 6 || now.getHours() >= 18,
+    );
+    main?.toggleAttribute("data-celebrate", calendar.format(now) === "13/11");
+  }
+  updateCalendar();
+  window.addEventListener("pageshow", updateCalendar);
+  document.addEventListener("visibilitychange", updateCalendar);
+  window.setInterval(updateCalendar, 60000);
+</script>

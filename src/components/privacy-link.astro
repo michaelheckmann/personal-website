@@ -1,0 +1,28 @@
+---
+import de from "@/i18n/de";
+import en from "@/i18n/en";
+
+import GildedLink from "./gilded-link.astro";
+
+// The shared 404 page chooses its language in the browser.
+const labels = { en: en.privacy.title, de: de.privacy.title };
+---
+
+{
+  Object.entries(labels).map(([lang, label]) =>
+    !Astro.params.lang || Astro.params.lang === lang ? (
+      <div
+        lang={lang}
+        class={
+          lang === "en"
+            ? "in-[html[lang=de]]:hidden"
+            : "in-[html[lang=en]]:hidden"
+        }
+      >
+        <GildedLink href={`/${lang}/privacy/`} right newTab>
+          {label}
+        </GildedLink>
+      </div>
+    ) : null,
+  )
+}

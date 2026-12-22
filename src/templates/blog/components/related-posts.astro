@@ -18,7 +18,7 @@ const t = getTranslation("blog");
   posts.length > 0 && (
     <Section _title="related-posts" class="px-5 pb-32 sm:px-8">
       <h2 class="font-display text-sun after:bg-twine/40 flex items-center gap-4 text-3xl italic after:h-px after:grow">
-        {t.relatedPosts()}
+        <span class="printed">{t.relatedPosts()}</span>
       </h2>
       <ul class="divide-twine/20 divide-y">
         {posts.map((post) => (

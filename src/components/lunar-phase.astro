@@ -1,0 +1,40 @@
+<span class="block size-full" data-lunar></span>
+
+<style>
+  [data-lunar] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-lunar]::before,
+  [data-lunar]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../assets/moon-phases.webp") left center / 800% 100%
+      no-repeat;
+  }
+
+  [data-lunar]::before {
+    /* Full moon is the fifth of eight frames. */
+    background-position-x: calc(400% / 7);
+    opacity: 0.16;
+  }
+
+  [data-lunar]::after {
+    background-position-x: var(--phase-position, 0%);
+  }
+</style>
+
+<script>
+  import { paintMoon } from "@/lib/moon";
+
+  function refresh() {
+    for (const moon of document.querySelectorAll<HTMLElement>("[data-lunar]"))
+      paintMoon(moon);
+  }
+  refresh();
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  window.setInterval(refresh, 60 * 60 * 1000);
+</script>

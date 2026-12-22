@@ -38,7 +38,7 @@ export function composeWreath() {
       name,
       style: {
         left: project(x) / 4 + "%",
-        top: project(y) / 4 + "%",
+        "--y": project(y) / 4 + "%",
         width: (size * scale) / 4 + "%",
         transformOrigin: `${ax}% ${ay}%`,
         transform: `translate(-${ax}%, -${ay}%) rotate(${angle}deg) scale(${mirror === "x" ? -1 : 1}, ${mirror === "y" ? -1 : 1})`,

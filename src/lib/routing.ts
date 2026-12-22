@@ -1,7 +1,7 @@
 import { locales } from "@/i18n/i18n-util";
 import { $lang } from "@/i18n/translation";
 
-type Href = "" | "blog" | `blog/${string}`;
+type Href = "" | "privacy" | "blog" | `blog/${string}`;
 
 /**
  * Adds a trailing slash to a route while preserving its query string or hash.

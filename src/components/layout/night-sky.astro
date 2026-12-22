@@ -1,6 +1,10 @@
 ---
 import Sprite from "../sprite.astro";
 
+interface Props {
+  isIndex?: boolean;
+}
+
 // Sprite, x and y (% of viewport), maximum width (px), rotation (degrees).
 const stars = [
   ["star-tall", 4.5, 12, 24, -12],
@@ -21,7 +25,7 @@ const stars = [
   aria-hidden="true"
   class="sky pointer-events-none absolute inset-0 overflow-hidden"
 >
-  <div class="constellations absolute inset-0">
+  <div class="constellations absolute inset-0" data-home={Astro.props.isIndex}>
     <div class="band relative h-lvh">
       {
         stars.map(([name, x, y, size, angle], index) => (
@@ -59,6 +63,15 @@ const stars = [
         transparent 50%
       ),
       var(--color-midnight);
+  }
+
+  /* Keep the moving stars clear of the homepage privacy link. */
+  .constellations[data-home] {
+    mask-image: radial-gradient(
+      ellipse 10rem 8rem at right calc(3vw + 5rem) bottom 3rem,
+      transparent 60%,
+      black
+    );
   }
 
   .band:nth-child(even) {

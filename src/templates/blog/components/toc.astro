@@ -27,14 +27,8 @@ if (sections.length) {
             style={`--level:${depth - 2}`}
           >
             <span class="marker" aria-hidden="true">
-              <svg class="star" viewBox="0 0 24 24">
-                <path d="M12 1Q13 11 22 12Q13 13 12 23Q11 13 2 12Q11 11 12 1Z" />
-              </svg>
-              <svg class="eye" viewBox="0 0 40 30">
-                <path d="M2 15Q20 -4 38 15Q20 34 2 15ZM20 1v4M9 4l2 4M31 4l-2 4M20 25v4M9 26l2-4M31 26l-2-4" />
-                <circle cx="20" cy="15" r="5.5" stroke-width="3" />
-                <circle cx="22" cy="13" r="1.4" fill="currentColor" />
-              </svg>
+              <span class="star"></span>
+              <span class="eye"></span>
             </span>
             <span class="label">{text}</span>
           </a>
@@ -189,11 +183,12 @@ if (sections.length) {
   a:only-child .marker {
     background: none;
   }
-  svg {
+  .star,
+  .eye {
     grid-area: 1/1;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
+    aspect-ratio: 1;
+    background: currentColor;
+    mask: url("../../../assets/toc.png") left center / 200% 100% no-repeat;
     transition:
       opacity 160ms,
       transform 220ms ease-out;
@@ -203,6 +198,7 @@ if (sections.length) {
   }
   .eye {
     width: 2.45rem;
+    mask-position: right center;
   }
   a:not([aria-current]) .eye,
   [aria-current] .star {

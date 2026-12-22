@@ -2,6 +2,8 @@
 import { spritePosition, type SpriteName } from "@/lib/sprites";
 import atlas from "@/assets/garden-omens.webp";
 
+import LunarPhase from "./lunar-phase.astro";
+
 interface Props {
   name: SpriteName;
   class?: string;
@@ -9,13 +11,71 @@ interface Props {
 }
 
 const { name, class: className, style } = Astro.props;
+const leaf = name.startsWith("leaf-");
+const bird = name === "songbird" || name === "messenger";
+const paint = (sprite: SpriteName) => ({
+  backgroundImage: `url("${atlas.src}")`,
+  ...spritePosition(sprite),
+});
 ---
 
 <span
   aria-hidden="true"
-  class:list={["inline-block aspect-square bg-no-repeat", className]}
+  class:list={[
+    "inline-block aspect-square bg-no-repeat",
+    leaf ? "leaf" : "pointer-events-none",
+    bird && "plumed",
+    className,
+  ]}
   style={{
-    backgroundImage: `url("${atlas.src}")`,
-    ...spritePosition(name),
+    ...(!leaf && !bird && name !== "crescent" && paint(name)),
     ...style,
-  }}></span>
+  }}
+>
+  {name === "crescent" && <LunarPhase />}
+  {
+    (leaf || bird) && (
+      <span class="paint block size-full bg-no-repeat" style={paint(name)} />
+    )
+  }
+  {
+    bird && (
+      <span
+        class:list={[
+          "crown absolute aspect-square bg-no-repeat",
+          name === "songbird"
+            ? "top-[-6%] left-[46.5%] w-[32%] -rotate-6"
+            : "top-[22%] left-[54%] w-[30%] rotate-12",
+        ]}
+        style={paint("crown")}
+      />
+    )
+  }
+</span>
+
+<style>
+  .plumed .paint {
+    filter: var(--bird-ink, none);
+  }
+  :global(main:not([data-celebrate])) .crown {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .leaf .paint {
+      pointer-events: none;
+      transform-origin: 14% 50%;
+      transition: rotate 850ms cubic-bezier(0.2, 1.65, 0.35, 1);
+    }
+    .leaf[data-bend] .paint {
+      rotate: 14deg;
+      transition: rotate 110ms ease-out;
+    }
+    @media (hover: hover) {
+      .leaf:hover .paint {
+        rotate: 14deg;
+        transition: rotate 110ms ease-out;
+      }
+    }
+  }
+</style>

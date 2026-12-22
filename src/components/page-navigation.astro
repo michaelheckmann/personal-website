@@ -4,6 +4,7 @@ import { getTranslation } from "@/i18n/translation";
 
 import GildedLink from "./gilded-link.astro";
 import LangSwitch from "./lang-switch.astro";
+import PrivacyLink from "./privacy-link.astro";
 import Sprite from "./sprite.astro";
 
 interface Props {
@@ -39,17 +40,24 @@ const { as: Tag = "header", back, title, titleTag: Title = "h1" } = Astro.props;
       rel="home"
       class="inline-flex min-h-11 items-center justify-center [-webkit-text-stroke-width:0.2px]"
     >
-      <span class="manicule">Michael Heckmann</span>
+      <span class="manicule"><span class="printed">Michael Heckmann</span></span
+      >
     </a>
     {
       title && (
         <Title class="text-ivory -mt-1 flex items-center justify-center gap-2 italic">
           <Sprite name="evening-star" class="w-5" />
-          {title}
+          <span class="printed">{title}</span>
           <Sprite name="evening-star" class="w-5" />
         </Title>
       )
     }
   </div>
-  <LangSwitch href={Astro.props.alternate} />
+  {
+    Tag === "footer" ? (
+      <PrivacyLink />
+    ) : (
+      <LangSwitch href={Astro.props.alternate} />
+    )
+  }
 </Tag>

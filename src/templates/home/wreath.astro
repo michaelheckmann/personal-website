@@ -39,7 +39,11 @@ const { stems, sprites } = composeWreath();
   <div aria-hidden="true">
     {
       sprites.map(({ name, style }) => (
-        <Sprite name={name} class="absolute" style={style} />
+        <Sprite
+          name={name}
+          class={`absolute ${name}`}
+          style={{ ...style, top: "var(--position, var(--y))" }}
+        />
       ))
     }
   </div>
@@ -49,5 +53,9 @@ const { stems, sprites } = composeWreath();
   /* The gold disc's alpha, in the same 512 × 512 cell as the halo. */
   .portrait-mask {
     mask: url("../../assets/halo-mask.webp?inline") center / contain no-repeat;
+  }
+
+  :global(main[data-night]) figure :global(:is(.sun, .crescent)) {
+    --position: calc(100% - var(--y));
   }
 </style>
